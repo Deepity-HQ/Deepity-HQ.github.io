@@ -67,7 +67,6 @@ function Hero() {
           3.13.
         </p>
       </div>
-
     </section>
   );
 }
@@ -113,9 +112,9 @@ function Results() {
               Faster than the other predictive coding libraries.
             </h2>
             <p className="mb-0 mt-6 max-w-md text-base leading-relaxed text-white/60">
-              The same <Dims sizes={[784, 512, 512, 10]} /> network, 20 settling steps, batch size 250
-              and 100 epochs, on one laptop CPU. A PyTorch backprop run is there
-              for reference.
+              The same <Dims sizes={[784, 512, 512, 10]} /> network, 20 settling
+              steps, batch size 250 and 100 epochs, on one laptop CPU. A PyTorch
+              backprop run is there for reference.
             </p>
             <ButtonSecondary to="/benchmarks" className="mt-8">
               Read the full benchmarks
@@ -266,10 +265,7 @@ function Why() {
         </ScrollRise>
         <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 md:grid-cols-3">
           {reasons.map((r) => (
-            <ScrollRise
-              key={r.title}
-              className="bg-[#08080a] p-7 md:p-8"
-            >
+            <ScrollRise key={r.title} className="bg-[#08080a] p-7 md:p-8">
               <h3 className="m-0 text-lg font-semibold tracking-[-0.02em] text-white">
                 {r.title}
               </h3>
@@ -376,7 +372,7 @@ function Demo() {
       <div className="mx-auto max-w-[1000px]">
         <ScrollRise className="max-w-2xl">
           <p className="mono m-0 mb-5 text-xs uppercase tracking-[0.12em] text-[#a99bff]">
-            Try it
+            Demo
           </p>
           <h2 className="m-0 text-balance text-3xl font-semibold leading-[1.1] tracking-[-0.035em] text-white md:text-5xl">
             Watch a predictive coding network learn.
@@ -400,10 +396,14 @@ function Demo() {
             },
           ].map((c, i) => (
             <div key={c.name} className="bg-[#08080a] p-6 md:p-8">
-              <div className={`mono text-xs uppercase tracking-[0.12em] ${i ? "text-[#a99bff]" : "text-white/40"}`}>
+              <div
+                className={`mono text-xs uppercase tracking-[0.12em] ${i ? "text-[#a99bff]" : "text-white/40"}`}
+              >
                 {c.name}
               </div>
-              <p className="mb-0 mt-3 text-base leading-relaxed text-white/65">{c.text}</p>
+              <p className="mb-0 mt-3 text-base leading-relaxed text-white/65">
+                {c.text}
+              </p>
             </div>
           ))}
         </ScrollRise>
@@ -506,11 +506,16 @@ function LaptopStage() {
   }, []);
 
   return (
-    <div ref={stageRef} className="relative h-[220vh] w-full border-t border-white/10">
+    <div
+      ref={stageRef}
+      className="relative h-[220vh] w-full border-t border-white/10"
+    >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <div className="absolute inset-0">
           <WebGLBoundary fallback={null}>
-            <Suspense fallback={null}>{near && <LaptopScene progress={progress} linkRefs={linkRefs} />}</Suspense>
+            <Suspense fallback={null}>
+              {near && <LaptopScene progress={progress} linkRefs={linkRefs} />}
+            </Suspense>
           </WebGLBoundary>
         </div>
         {[
@@ -544,7 +549,12 @@ export default function App() {
       </Suspense>
       <Hero />
       <FlyStage>
-        {[<Results key="r" />, <HowItWorks key="h" />, <Why key="w" />, <Code key="c" />]}
+        {[
+          <Results key="r" />,
+          <HowItWorks key="h" />,
+          <Why key="w" />,
+          <Code key="c" />,
+        ]}
       </FlyStage>
       <Demo />
       <Stack />

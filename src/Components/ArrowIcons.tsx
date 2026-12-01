@@ -1,5 +1,5 @@
-import { HiArrowLongLeft, HiArrowUpRight } from "react-icons/hi2";
-import { RiArrowRightWideFill } from "react-icons/ri";
+import { HiArrowUpRight } from "react-icons/hi2";
+import { RiArrowLeftWideFill, RiArrowRightWideFill } from "react-icons/ri";
 
 // Inline arrow icons that sit on the text baseline and inherit its colour
 const cls = "inline-block h-[1.15em] w-[1.15em] shrink-0";
@@ -9,7 +9,7 @@ export const ArrowRight = ({ className = "" }: { className?: string }) => (
 );
 
 export const ArrowLeft = ({ className = "" }: { className?: string }) => (
-  <HiArrowLongLeft aria-hidden="true" className={`${cls} ${className}`} />
+  <RiArrowLeftWideFill aria-hidden="true" className={`${cls} ${className}`} />
 );
 
 export const ArrowUpRight = ({ className = "" }: { className?: string }) => (
