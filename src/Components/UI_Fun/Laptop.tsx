@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
-import { HiArrowLongRight } from "react-icons/hi2";
+import { RiArrowRightWideFill } from "react-icons/hi2";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -70,7 +70,7 @@ let arrowPath: Path2D | null = null;
 
 function drawArrow(ctx: CanvasRenderingContext2D, x: number, y: number, color: string) {
   if (!arrowPath) {
-    const svg = renderToStaticMarkup(createElement(HiArrowLongRight));
+    const svg = renderToStaticMarkup(createElement(RiArrowRightWideFill));
     arrowPath = new Path2D(/ d="([^"]+)"/.exec(svg)?.[1] ?? "");
   }
   const size = 40;

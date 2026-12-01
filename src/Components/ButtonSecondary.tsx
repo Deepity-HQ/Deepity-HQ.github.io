@@ -5,13 +5,9 @@ import { ArrowLeft, ArrowRight } from "./ArrowIcons.tsx";
 type Props = {
   children: ReactNode;
   className?: string;
-  // Internal route
   to?: string;
-  // External address, such as PyPI or GitHub. Opens in a new tab.
   href?: string;
-  // Defaults to a right arrow so buttons side by side always match
   arrow?: "right" | "left" | "none";
-  // Without `to` or `href` this renders a button
   onClick?: () => void;
 };
 
@@ -42,7 +38,11 @@ export default function ButtonSecondary({
 
   const content = (
     <>
-      {kind === "left" && <ArrowLeft className={arrowClass.replace("translate-x-0.5", "-translate-x-0.5")} />}
+      {kind === "left" && (
+        <ArrowLeft
+          className={arrowClass.replace("translate-x-0.5", "-translate-x-0.5")}
+        />
+      )}
       {children}
       {kind === "right" && <ArrowRight className={arrowClass} />}
     </>
@@ -68,7 +68,11 @@ export default function ButtonSecondary({
     );
   }
   return (
-    <button type="button" onClick={onClick} className={`${classes} cursor-pointer`}>
+    <button
+      type="button"
+      onClick={onClick}
+      className={`${classes} cursor-pointer`}
+    >
       {content}
     </button>
   );
