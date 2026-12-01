@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
-import { RiArrowRightWideFill } from "react-icons/hi2";
+import { RiArrowRightWideFill } from "react-icons/ri";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -57,7 +57,14 @@ function drawWallpaper(ctx: CanvasRenderingContext2D, W: number, H: number) {
   ctx.fillStyle = "#020205";
   ctx.fillRect(0, 0, W, H);
 
-  const haze = ctx.createRadialGradient(W * 0.5, H * 1.0, 0, W * 0.5, H * 1.0, W * 0.65);
+  const haze = ctx.createRadialGradient(
+    W * 0.5,
+    H * 1.0,
+    0,
+    W * 0.5,
+    H * 1.0,
+    W * 0.65,
+  );
   haze.addColorStop(0, "rgba(120, 100, 255, 0.28)");
   haze.addColorStop(0.5, "rgba(70, 50, 160, 0.1)");
   haze.addColorStop(1, "rgba(0, 0, 0, 0)");
@@ -68,7 +75,12 @@ function drawWallpaper(ctx: CanvasRenderingContext2D, W: number, H: number) {
 // The arrow outline comes from the react-icons glyph, so the canvas matches the site's icons
 let arrowPath: Path2D | null = null;
 
-function drawArrow(ctx: CanvasRenderingContext2D, x: number, y: number, color: string) {
+function drawArrow(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  color: string,
+) {
   if (!arrowPath) {
     const svg = renderToStaticMarkup(createElement(RiArrowRightWideFill));
     arrowPath = new Path2D(/ d="([^"]+)"/.exec(svg)?.[1] ?? "");
@@ -422,7 +434,7 @@ export default function Laptop({ scrollProgress, linkRefs }: LaptopProps) {
     // Attach high-res display plane to Screen node
     const screenNode = cloned.getObjectByName("Screen");
     if (screenNode) {
-      const displayPlaneGeo = new THREE.PlaneGeometry(0.302, 0.200);
+      const displayPlaneGeo = new THREE.PlaneGeometry(0.302, 0.2);
       const displayPlaneMat = new THREE.MeshBasicMaterial({
         map: screenCanvasTexture,
         toneMapped: false,
@@ -556,7 +568,7 @@ export default function Laptop({ scrollProgress, linkRefs }: LaptopProps) {
     const camX = Math.sin(angle) * radius;
     const camZ = Math.cos(angle) * radius;
     const camY =
-      (THREE.MathUtils.lerp(2.2, 1.40, camT) + Math.sin(Math.PI * camT) * 0.4) *
+      (THREE.MathUtils.lerp(2.2, 1.4, camT) + Math.sin(Math.PI * camT) * 0.4) *
       responsiveFactor *
       LENS_DISTANCE;
 
@@ -601,8 +613,16 @@ export default function Laptop({ scrollProgress, linkRefs }: LaptopProps) {
           el.style.display = "none";
           return;
         }
-        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-        [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]].forEach(([px, py]) => {
+        let minX = Infinity,
+          minY = Infinity,
+          maxX = -Infinity,
+          maxY = -Infinity;
+        [
+          [b.x, b.y],
+          [b.x + b.w, b.y],
+          [b.x, b.y + b.h],
+          [b.x + b.w, b.y + b.h],
+        ].forEach(([px, py]) => {
           const v = new THREE.Vector3(
             (px / SCREEN_W - 0.5) * 0.302,
             (0.5 - py / SCREEN_H) * 0.2,
@@ -612,8 +632,10 @@ export default function Laptop({ scrollProgress, linkRefs }: LaptopProps) {
           v.project(camera);
           const sx = (v.x * 0.5 + 0.5) * size.width;
           const sy = (-v.y * 0.5 + 0.5) * size.height;
-          minX = Math.min(minX, sx); maxX = Math.max(maxX, sx);
-          minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
+          minX = Math.min(minX, sx);
+          maxX = Math.max(maxX, sx);
+          minY = Math.min(minY, sy);
+          maxY = Math.max(maxY, sy);
         });
         el.style.display = "block";
         el.style.left = `${minX}px`;
