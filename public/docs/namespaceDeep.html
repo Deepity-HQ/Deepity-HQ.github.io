@@ -127,6 +127,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespaceDeep.
 Namespaces</h2></td></tr>
 <tr class="memitem:detail" id="r_detail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespaceDeep_1_1detail.html">detail</a></td></tr>
 <tr class="memitem:HWY_5FNAMESPACE" id="r_HWY_5FNAMESPACE"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespaceDeep_1_1HWY__NAMESPACE.html">HWY_NAMESPACE</a></td></tr>
+<tr class="memitem:io" id="r_io"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespaceDeep_1_1io.html">io</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -135,7 +136,7 @@ Classes</h2></td></tr>
 <tr class="memitem:AttentionScoresLayer" id="r_AttentionScoresLayer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1AttentionScoresLayer.html">AttentionScoresLayer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Causal attention-weights node: mu[b,i,j] = (Q[b,i,:] . K[b,j,:]) / sqrt(headDim), causally masked, settled via the categorical/KL energy against its own belief z (the attention weights themselves).  <a href="classDeep_1_1AttentionScoresLayer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ConvPCLayer" id="r_ConvPCLayer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1ConvPCLayer.html">ConvPCLayer</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convolutional Predictive Coding layer (im2col-based), precision-weighted, routed through <a class="el" href="#a24f44e5368f10174045be9658b125eb4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a> for GPU portability.  <a href="classDeep_1_1ConvPCLayer.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convolutional Predictive Coding layer (im2col-based), precision-weighted, routed through <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a> for GPU portability.  <a href="classDeep_1_1ConvPCLayer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ConvPCLayerT" id="r_ConvPCLayerT"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1ConvPCLayerT.html">ConvPCLayerT</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Templated counterpart to <a class="el" href="classDeep_1_1ConvPCLayer.html" title="Convolutional Predictive Coding layer (im2col-based), precision-weighted, routed through IComputeBack...">ConvPCLayer</a>.  <a href="classDeep_1_1ConvPCLayerT.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ConvPCNetwork" id="r_ConvPCNetwork"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1ConvPCNetwork.html">ConvPCNetwork</a></td></tr>
@@ -143,15 +144,13 @@ Classes</h2></td></tr>
 <tr class="memitem:ConvPCNetworkT" id="r_ConvPCNetworkT"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1ConvPCNetworkT.html">ConvPCNetworkT</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Templated counterpart to <a class="el" href="classDeep_1_1ConvPCNetwork.html" title="Convolutional Predictive Coding Network built from ConvPCLayer, precision-weighted,...">ConvPCNetwork</a>.  <a href="classDeep_1_1ConvPCNetworkT.html#details">More...</a><br /></td></tr>
 <tr class="memitem:CPUBackend" id="r_CPUBackend"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1CPUBackend.html">CPUBackend</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CPU implementation of <a class="el" href="#a24f44e5368f10174045be9658b125eb4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a>: SIMD (via <a class="el" href="Activations_8h.html" title="Defines the activation functions of a predictive coding model.">Activations.h</a>) for elementwise ops, BLAS for GEMM. Graph capture/replay are no-ops (there's no async device queue to record).  <a href="classDeep_1_1CPUBackend.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CPU implementation of <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a>: SIMD (via <a class="el" href="Activations_8h.html" title="Defines the activation functions of a predictive coding model.">Activations.h</a>) for elementwise ops, BLAS for GEMM. Graph capture/replay are no-ops (there's no async device queue to record).  <a href="classDeep_1_1CPUBackend.html#details">More...</a><br /></td></tr>
 <tr class="memitem:CPUBackendT" id="r_CPUBackendT"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1CPUBackendT.html">CPUBackendT</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Templated CPU implementation of <a class="el" href="classDeep_1_1IComputeBackendT.html" title="Device-agnostic compute backend interface: every numerical primitive a layer/network needs,...">IComputeBackendT&lt;T, AccumT&gt;</a>, used by templated layers/networks (<a class="el" href="classDeep_1_1FullPCLayerT.html" title="Templated counterpart to FullPCLayer.">FullPCLayerT</a>, <a class="el" href="classDeep_1_1SimplePCLayerT.html" title="Templated counterpart to SimplePCLayer.">SimplePCLayerT</a>, <a class="el" href="classDeep_1_1GaussSeidelPCLayerT.html" title="Templated counterpart to GaussSeidelPCLayer.">GaussSeidelPCLayerT</a>, <a class="el" href="classDeep_1_1DirectKPPCLayerT.html" title="Templated counterpart to DirectKPPCLayer.">DirectKPPCLayerT</a>, and the conv family). Separate from, and not a drop-in replacement for, the non-templated <a class="el" href="classDeep_1_1CPUBackend.html" title="CPU implementation of IComputeBackend: SIMD (via Activations.h) for elementwise ops,...">CPUBackend</a>, which <a class="el" href="classDeep_1_1DiscriminativePCLayer.html" title="Precision-weighted dense Predictive Coding layer, routed through IComputeBackend for GPU portability.">DiscriminativePCLayer</a> and non-templated layers still use.  <a href="classDeep_1_1CPUBackendT.html#details">More...</a><br /></td></tr>
 <tr class="memitem:CUDABackend" id="r_CUDABackend"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1CUDABackend.html">CUDABackend</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CUDA implementation of <a class="el" href="#a24f44e5368f10174045be9658b125eb4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a>: device kernels for elementwise ops, cuBLAS for GEMM, CUTLASS for the fused forward path, CUDA graphs for capture/replay. See src/backend/cuda/ for the implementation, split by concern to mirror this interface's own section grouping.  <a href="classDeep_1_1CUDABackend.html#details">More...</a><br /></td></tr>
-<tr class="memitem:CUDABackendT" id="r_CUDABackendT"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1CUDABackendT.html">CUDABackendT</a></td></tr>
-<tr class="memitem:CUDABackendT_3C_20float_2C_20float_20_3E" id="r_CUDABackendT_3C_20float_2C_20float_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1CUDABackendT_3_01float_00_01float_01_4.html">CUDABackendT&lt; float, float &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CUDA implementation of <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a>: device kernels for elementwise ops, cuBLAS for GEMM, CUTLASS for the fused forward path, CUDA graphs for capture/replay. See src/backend/cuda/ for the implementation, split by concern to mirror this interface's own section grouping.  <a href="classDeep_1_1CUDABackend.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DeviceMemoryArenaT" id="r_DeviceMemoryArenaT"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1DeviceMemoryArenaT.html">DeviceMemoryArenaT</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A 64-byte-aligned bump-pointer allocator over a single contiguous block of device memory, obtained via a supplied <a class="el" href="classDeep_1_1IComputeBackendT.html" title="Device-agnostic compute backend interface: every numerical primitive a layer/network needs,...">IComputeBackendT&lt;T, AccumT&gt;</a> (expected to be a CUDABackend/ <a class="el" href="classDeep_1_1CUDABackendT.html">CUDABackendT</a> in practice, though this class itself doesn't hard-require that specific type).  <a href="classDeep_1_1DeviceMemoryArenaT.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A 64-byte-aligned bump-pointer allocator over a single contiguous block of device memory, obtained via a supplied <a class="el" href="classDeep_1_1IComputeBackendT.html" title="Device-agnostic compute backend interface: every numerical primitive a layer/network needs,...">IComputeBackendT&lt;T, AccumT&gt;</a> (expected to be a CUDABackend/ CUDABackendT in practice, though this class itself doesn't hard-require that specific type).  <a href="classDeep_1_1DeviceMemoryArenaT.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DirectKPPCLayer" id="r_DirectKPPCLayer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1DirectKPPCLayer.html">DirectKPPCLayer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Predictive Coding layer using Direct Kolen-Pollack feedback alignment (DFA): a per-layer feedback matrix Psi, trained to gradually correlate with W's transpose chain, replaces symmetric weight transport for the feedback term. See <a class="el" href="DirectKPPCNetwork_8h.html" title="Orchestrates DirectKPPCLayer&#39;s Direct Kolen-Pollack predictive coding (DKP-PC) phases,...">DirectKPPCNetwork.h</a>'s class docs and the paper's Appendix A.1.  <a href="classDeep_1_1DirectKPPCLayer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DirectKPPCLayerT" id="r_DirectKPPCLayerT"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1DirectKPPCLayerT.html">DirectKPPCLayerT</a></td></tr>
@@ -161,7 +160,7 @@ Classes</h2></td></tr>
 <tr class="memitem:DirectKPPCNetworkT" id="r_DirectKPPCNetworkT"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1DirectKPPCNetworkT.html">DirectKPPCNetworkT</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Templated counterpart to <a class="el" href="classDeep_1_1DirectKPPCNetwork.html" title="Predictive Coding network built from DirectKPPCLayer, using Direct Kolen-Pollack feedback alignment (...">DirectKPPCNetwork</a>.  <a href="classDeep_1_1DirectKPPCNetworkT.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DiscriminativePCLayer" id="r_DiscriminativePCLayer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1DiscriminativePCLayer.html">DiscriminativePCLayer</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Precision-weighted dense Predictive Coding layer, routed through <a class="el" href="#a24f44e5368f10174045be9658b125eb4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a> for GPU portability.  <a href="classDeep_1_1DiscriminativePCLayer.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Precision-weighted dense Predictive Coding layer, routed through <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a> for GPU portability.  <a href="classDeep_1_1DiscriminativePCLayer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DiscriminativePCNetwork" id="r_DiscriminativePCNetwork"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1DiscriminativePCNetwork.html">DiscriminativePCNetwork</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An abstracted class for an array of <span class="tt"><a class="el" href="classDeep_1_1DiscriminativePCLayer.html" title="Precision-weighted dense Predictive Coding layer, routed through IComputeBackend for GPU portability.">DiscriminativePCLayer</a></span>, device-aware.  <a href="classDeep_1_1DiscriminativePCNetwork.html#details">More...</a><br /></td></tr>
 <tr class="memitem:DTypeTag" id="r_DTypeTag"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDeep_1_1DTypeTag.html">DTypeTag</a></td></tr>
@@ -219,7 +218,7 @@ Classes</h2></td></tr>
 <tr class="memitem:ScopedTimer" id="r_ScopedTimer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1ScopedTimer.html">ScopedTimer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">No-op stand-in for the PCN_PROFILE build of <a class="el" href="classDeep_1_1ScopedTimer.html" title="No-op stand-in for the PCN_PROFILE build of ScopedTimer above, so PCN_TIME() call sites compile ident...">ScopedTimer</a> above, so <a class="el" href="Profile_8h.html#a0c74b93e21c61e2f23b7e718e91beee1" title="No-op unless PCN_PROFILE is defined, see the PCN_PROFILE branch above.">PCN_TIME()</a> call sites compile identically either way.  <a href="classDeep_1_1ScopedTimer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SimpleConvPCLayer" id="r_SimpleConvPCLayer"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1SimpleConvPCLayer.html">SimpleConvPCLayer</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convolutional PC layer, precision-free, AdamW-capable, routed through <a class="el" href="#a24f44e5368f10174045be9658b125eb4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a> for GPU portability.  <a href="classDeep_1_1SimpleConvPCLayer.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convolutional PC layer, precision-free, AdamW-capable, routed through <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a> for GPU portability.  <a href="classDeep_1_1SimpleConvPCLayer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SimpleConvPCLayerT" id="r_SimpleConvPCLayerT"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1SimpleConvPCLayerT.html">SimpleConvPCLayerT</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Templated counterpart to <a class="el" href="classDeep_1_1SimpleConvPCLayer.html" title="Convolutional PC layer, precision-free, AdamW-capable, routed through IComputeBackend for GPU portabi...">SimpleConvPCLayer</a>.  <a href="classDeep_1_1SimpleConvPCLayerT.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SimpleConvPCNetwork" id="r_SimpleConvPCNetwork"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1SimpleConvPCNetwork.html">SimpleConvPCNetwork</a></td></tr>
@@ -245,8 +244,8 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:a24f44e5368f10174045be9658b125eb4" id="r_a24f44e5368f10174045be9658b125eb4"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> = <a class="el" href="classDeep_1_1IComputeBackendT.html">IComputeBackendT</a>&lt;float, float&gt;</td></tr>
-<tr class="memdesc:a24f44e5368f10174045be9658b125eb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-templated alias: <span class="tt"><a class="el" href="#a24f44e5368f10174045be9658b125eb4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a></span> is <span class="tt"><a class="el" href="classDeep_1_1IComputeBackendT.html" title="Device-agnostic compute backend interface: every numerical primitive a layer/network needs,...">IComputeBackendT</a>&lt;float,
+<tr class="memitem:ab437dd37ef5f53101b387ae0c68e44b4" id="r_ab437dd37ef5f53101b387ae0c68e44b4"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> = <a class="el" href="classDeep_1_1IComputeBackendT.html">IComputeBackendT</a>&lt;float, float&gt;</td></tr>
+<tr class="memdesc:ab437dd37ef5f53101b387ae0c68e44b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-templated alias: <span class="tt"><a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a></span> is <span class="tt"><a class="el" href="classDeep_1_1IComputeBackendT.html" title="Device-agnostic compute backend interface: every numerical primitive a layer/network needs,...">IComputeBackendT</a>&lt;float,
 float&gt;</span>.  <br /></td></tr>
 <tr class="memitem:af368ffd96032e26abb78d0d5be981c10" id="r_af368ffd96032e26abb78d0d5be981c10"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#af368ffd96032e26abb78d0d5be981c10">ActivationFn</a> = void (*)(float*, size_t)</td></tr>
 <tr class="memdesc:af368ffd96032e26abb78d0d5be981c10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to an in-place activation function: f(buf, n).  <br /></td></tr>
@@ -295,7 +294,7 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:adbf28d6c5ab6068262a813d7ba3725ff" id="r_adbf28d6c5ab6068262a813d7ba3725ff"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adbf28d6c5ab6068262a813d7ba3725ff">CreateBackend</a> (<a class="el" href="#a79fb20681fc8065313ded67ba70f02f3">DeviceType</a> device)</td></tr>
+<tr class="memitem:adbf28d6c5ab6068262a813d7ba3725ff" id="r_adbf28d6c5ab6068262a813d7ba3725ff"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adbf28d6c5ab6068262a813d7ba3725ff">CreateBackend</a> (<a class="el" href="#a79fb20681fc8065313ded67ba70f02f3">DeviceType</a> device)</td></tr>
 <tr class="memdesc:adbf28d6c5ab6068262a813d7ba3725ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Factory function to create the appropriate backend.  <br /></td></tr>
 <tr class="memitem:a3141805f394c55ff2e1913cf72088741" id="r_a3141805f394c55ff2e1913cf72088741"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3141805f394c55ff2e1913cf72088741">AddBiasPerChannelDispatch</a> (float *buf, const float *bias, size_t channels, size_t spatialSize) noexcept</td></tr>
 <tr class="memdesc:a3141805f394c55ff2e1913cf72088741"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convolutional bias-add: buf[c*spatialSize + s] += bias[c] for all c in [0,channels), s in [0,spatialSize). Per-channel broadcast across spatial positions. For a shared bias across a batch, fold batchSize into <code class="param">spatialSize</code>; for a per-batch-item bias, call once per item with <code class="param">buf</code> offset to that item's slice.     <br /></td></tr>
@@ -331,13 +330,15 @@ Functions</h2></td></tr>
 <tr class="memdesc:abf75e9b18ac9f002463a2776e221e301"><td class="mdescLeft">&#160;</td><td class="mdescRight">Two-buffer variant of ActivationDerivative(): reads src (the pre-activation value), writes the derivative into dst.     <br /></td></tr>
 <tr class="memitem:a45353daf106a7935018960cc41e3d692" id="r_a45353daf106a7935018960cc41e3d692"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a45353daf106a7935018960cc41e3d692">ActivationDerivativeIntoAccumF16Dispatch</a> (<a class="el" href="#a4b7606ca838be34029bd134f319e0f61">ActivationType</a> dType, float *dst, const hwy::float16_t *src, size_t n) noexcept</td></tr>
 <tr class="memdesc:a45353daf106a7935018960cc41e3d692"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same operation as ActivationDerivativeInto(), but writes into an AccumT* buffer instead of T*.     <br /></td></tr>
-<tr class="memitem:a8d66fb62625fef5233c43c0401df831e" id="r_a8d66fb62625fef5233c43c0401df831e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8d66fb62625fef5233c43c0401df831e">TryLibxsmmMatMul</a> (bool transA, bool transB, int M, int N, int K, const float *A, int lda, const float *B, int ldb, float *C, int ldc, const float *bias=nullptr) noexcept</td></tr>
-<tr class="memdesc:a8d66fb62625fef5233c43c0401df831e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attempts C = A @ B(^T) via libxsmm's JIT-dispatched small-GEMM kernel (row-major, same calling convention as <a class="el" href="classDeep_1_1CPUBackend.html#a521d21de7784a2d38eb64321f3ba9baa" title="C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching...">CPUBackend::MatMul()</a>). Returns false if libxsmm can't dispatch a kernel for this shape (the caller falls back to MatMul()) &ndash; notably, libxsmm's kernels bake alpha=1 in at dispatch time, so this always returns false for any other alpha; callers needing alpha!=1 should try oneDNN first.  <br /></td></tr>
+<tr class="memitem:af9d6a6d8daa04bcdda15130ce7610014" id="r_af9d6a6d8daa04bcdda15130ce7610014"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af9d6a6d8daa04bcdda15130ce7610014">LoadCUDABackendPlugin</a> ()</td></tr>
+<tr class="memdesc:af9d6a6d8daa04bcdda15130ce7610014"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the DeepityCUDA plugin (if present) and constructs its <a class="el" href="classDeep_1_1CUDABackend.html" title="CUDA implementation of IComputeBackend: device kernels for elementwise ops, cuBLAS for GEMM,...">CUDABackend</a>.  <br /></td></tr>
 <tr class="memitem:af156ca864c061432e51113530b15cee0" id="r_af156ca864c061432e51113530b15cee0"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#af156ca864c061432e51113530b15cee0">ProtectFPU</a> ()</td></tr>
 <tr class="memdesc:af156ca864c061432e51113530b15cee0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes denormal floats to zero on both input and output of SSE FP ops, avoiding the severe slowdown x86 FPUs hit computing with denormals, settling can drive values arbitrarily close to zero over many steps.  <br /></td></tr>
 <tr class="memitem:a348ceadc3b61e6a1b937b72582291411" id="r_a348ceadc3b61e6a1b937b72582291411"><td class="memTemplParams" colspan="2">template&lt;typename T, typename AccumT = T&gt; </td></tr>
 <tr class="memitem:a348ceadc3b61e6a1b937b72582291411 template"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="classDeep_1_1IComputeBackendT.html">IComputeBackendT</a>&lt; T, AccumT &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a348ceadc3b61e6a1b937b72582291411">CreateBackendT</a> (<a class="el" href="#a79fb20681fc8065313ded67ba70f02f3">DeviceType</a> device)</td></tr>
 <tr class="memdesc:a348ceadc3b61e6a1b937b72582291411"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the appropriate backend for a given T/AccumT and device.  <br /></td></tr>
+<tr class="memitem:a509c3408f2b54187e2fcd5dfc43bbabd" id="r_a509c3408f2b54187e2fcd5dfc43bbabd"><td class="memItemLeft">bool &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a509c3408f2b54187e2fcd5dfc43bbabd">ForceDeviceStaging</a> () noexcept</td></tr>
+<tr class="memdesc:a509c3408f2b54187e2fcd5dfc43bbabd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test switch: makes layers on the CPU report their state as "device" memory too, so <a class="el" href="classDeep_1_1ModelIO.html" title="Static save/load helpers for any network type exposing GetLayers(), templated so it works across ever...">ModelIO</a>'s staging path (the one a GPU network takes) runs without a GPU.  <br /></td></tr>
 <tr class="memitem:afe21b337070f137f0c8df915734dcd60" id="r_afe21b337070f137f0c8df915734dcd60"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#afe21b337070f137f0c8df915734dcd60">ActivationScalar</a> (<a class="el" href="#a4b7606ca838be34029bd134f319e0f61">ActivationType</a> type, float z) noexcept</td></tr>
 <tr class="memdesc:afe21b337070f137f0c8df915734dcd60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single-element forward activation, for hot loops that need f(z) inline, one element at a time, rather than through a whole-buffer ActivationFn/ActivationInto call. Mirrors each family's own vectorized forward formula exactly.  <br /></td></tr>
 <tr class="memitem:a85b4d148559610f59a63d4ba637358c4" id="r_a85b4d148559610f59a63d4ba637358c4"><td class="memItemLeft">static float&#160;</td><td class="memItemRight"><a class="el" href="#a85b4d148559610f59a63d4ba637358c4">ActivationDerivativeScalar</a> (<a class="el" href="#a4b7606ca838be34029bd134f319e0f61">ActivationType</a> dType, float z) noexcept</td></tr>
@@ -457,11 +458,20 @@ Functions</h2></td></tr>
 <tr class="memdesc:a0dbe430b93930a2b8d3c04be012d0017"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rearranges a single (channels, height, width) input image into a (channels*kH*kW, outH*outW) column matrix, where each column holds one flattened receptive-field patch, the standard im2col transform that lets convolution be computed as a single GEMM against a (outChannels, channels*kH*kW) weight matrix.  <br /></td></tr>
 <tr class="memitem:a4159753931479670feba6d8e6b227e74" id="r_a4159753931479670feba6d8e6b227e74"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4159753931479670feba6d8e6b227e74">Col2Im</a> (const float *columns, int channels, int height, int width, int kH, int kW, int strideH, int strideW, int padH, int padW, float *outputImage) noexcept</td></tr>
 <tr class="memdesc:a4159753931479670feba6d8e6b227e74"><td class="mdescLeft">&#160;</td><td class="mdescRight">The adjoint of <a class="el" href="#a0dbe430b93930a2b8d3c04be012d0017" title="Rearranges a single (channels, height, width) input image into a (channels*kH*kW, outH*outW) column m...">Im2Col()</a>: scatters a (channels*kH*kW, outH*outW) column-gradient buffer back into a (channels, height, width) image.  <br /></td></tr>
+<tr class="memitem:ab8be028a2c65e7967d521d3be7be895e" id="r_ab8be028a2c65e7967d521d3be7be895e"><td class="memTemplParams" colspan="2">template&lt;typename ArenaT&gt; </td></tr>
+<tr class="memitem:ab8be028a2c65e7967d521d3be7be895e template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab8be028a2c65e7967d521d3be7be895e">ArenaZero</a> (<a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *backend, float *ptr, size_t n) noexcept</td></tr>
+<tr class="memdesc:ab8be028a2c65e7967d521d3be7be895e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zeros <span class="tt">ptr</span> directly via <span class="tt">std::memset</span> when <span class="tt">ArenaT</span> is the host <span class="tt"><a class="el" href="#a2b91a923456ba8bdffaf35f36d0988d4" title="Non-templated alias: MemoryArena is MemoryArenaT&lt;float&gt;.">MemoryArena</a></span> type, regardless of what <span class="tt">backend</span> is, instead of <span class="tt">backend-&gt;Zero()</span>. Every layer's constructor eagerly self-binds to a throwaway host <a class="el" href="#a2b91a923456ba8bdffaf35f36d0988d4" title="Non-templated alias: MemoryArena is MemoryArenaT&lt;float&gt;.">MemoryArena</a> before Compile() ever runs (see <a class="el" href="#afb0cad73ef583040d5d643ef34e6bf34" title="Releases a layer&#39;s private fallback arena once BindMemory() has run: dropped if it was bound into a n...">ReleaseLocalArenaIfForeign()</a>'s own comment) &ndash; for a GPU network, <span class="tt">backend</span> there is the real <a class="el" href="classDeep_1_1CUDABackend.html" title="CUDA implementation of IComputeBackend: device kernels for elementwise ops, cuBLAS for GEMM,...">CUDABackend</a>, so <span class="tt">backend-&gt;Zero()</span> on this host pointer would silently succeed via CUDA's slow page-migration path (instead of erroring) rather than doing a fast, correct host memset. Behavior-identical for the real CPU-network bind case, since <a class="el" href="classDeep_1_1CPUBackend.html#a7dc9901ef50af52f13d46c2b9200bb9e" title="Zero-fills numElements elements of T starting at ptr.">CPUBackend::Zero()</a> is already just memset.  <br /></td></tr>
+<tr class="memitem:a6bf572ce6a56a236ce40f4fb6bbc1389" id="r_a6bf572ce6a56a236ce40f4fb6bbc1389"><td class="memTemplParams" colspan="2">template&lt;typename ArenaT&gt; </td></tr>
+<tr class="memitem:a6bf572ce6a56a236ce40f4fb6bbc1389 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6bf572ce6a56a236ce40f4fb6bbc1389">ArenaCopyFromHost</a> (<a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *backend, float *dst, const float *src, size_t n) noexcept</td></tr>
+<tr class="memdesc:a6bf572ce6a56a236ce40f4fb6bbc1389"><td class="mdescLeft">&#160;</td><td class="mdescRight">Host-to-host counterpart to <a class="el" href="#ab8be028a2c65e7967d521d3be7be895e" title="Zeros ptr directly via std::memset when ArenaT is the host MemoryArena type, regardless of what backe...">ArenaZero()</a> for the small host-to-device-mirror copies <a class="el" href="#aa9d8aced12709e934f632e25782b91cd" title="Allocates a layer&#39;s device-resident Adam timestep/learning-rate mirrors and initializes them from the...">BindLearningRateState()</a> does &ndash; same reasoning, see <a class="el" href="#ab8be028a2c65e7967d521d3be7be895e" title="Zeros ptr directly via std::memset when ArenaT is the host MemoryArena type, regardless of what backe...">ArenaZero()</a>'s own comment.  <br /></td></tr>
+<tr class="memitem:a1081148fdb219b1f9ae64363c8770cdf" id="r_a1081148fdb219b1f9ae64363c8770cdf"><td class="memTemplParams" colspan="2">template&lt;typename ArenaT&gt; </td></tr>
+<tr class="memitem:a1081148fdb219b1f9ae64363c8770cdf template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1081148fdb219b1f9ae64363c8770cdf">ArenaFill</a> (<a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *backend, float *ptr, size_t n, float value) noexcept</td></tr>
+<tr class="memdesc:a1081148fdb219b1f9ae64363c8770cdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill() counterpart to <a class="el" href="#ab8be028a2c65e7967d521d3be7be895e" title="Zeros ptr directly via std::memset when ArenaT is the host MemoryArena type, regardless of what backe...">ArenaZero()</a> &ndash; some layers (e.g. <a class="el" href="classDeep_1_1ConvPCLayer.html" title="Convolutional Predictive Coding layer (im2col-based), precision-weighted, routed through IComputeBack...">ConvPCLayer</a>'s <span class="tt">p</span>) bind a non-zero initial value, which <a class="el" href="classDeep_1_1CUDABackend.html#a08975d30b1ac9f3a526086620bf626ee" title="buf[i] = value for all i in [0, n).">CUDABackend::Fill()</a> does via an actual kernel launch, not a memset. Same reasoning as <a class="el" href="#ab8be028a2c65e7967d521d3be7be895e" title="Zeros ptr directly via std::memset when ArenaT is the host MemoryArena type, regardless of what backe...">ArenaZero()</a> for why this matters on the construction-time host arena.  <br /></td></tr>
 <tr class="memitem:a13ab35b037aabad20fc5f558070f9a3f" id="r_a13ab35b037aabad20fc5f558070f9a3f"><td class="memTemplParams" colspan="2">template&lt;typename ArenaT&gt; </td></tr>
-<tr class="memitem:a13ab35b037aabad20fc5f558070f9a3f template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a13ab35b037aabad20fc5f558070f9a3f">BindAdamState</a> (ArenaT &amp;arena, <a class="el" href="#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> *backend, size_t paramSize, float *&amp;grad, float *&amp;m, float *&amp;v)</td></tr>
+<tr class="memitem:a13ab35b037aabad20fc5f558070f9a3f template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a13ab35b037aabad20fc5f558070f9a3f">BindAdamState</a> (ArenaT &amp;arena, <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *backend, size_t paramSize, float *&amp;grad, float *&amp;m, float *&amp;v)</td></tr>
 <tr class="memdesc:a13ab35b037aabad20fc5f558070f9a3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and zeros a parameter's Adam/AdamW optimizer state (gradient, first moment, second moment) in the given arena.  <br /></td></tr>
 <tr class="memitem:aa9d8aced12709e934f632e25782b91cd" id="r_aa9d8aced12709e934f632e25782b91cd"><td class="memTemplParams" colspan="2">template&lt;typename ArenaT&gt; </td></tr>
-<tr class="memitem:aa9d8aced12709e934f632e25782b91cd template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa9d8aced12709e934f632e25782b91cd">BindLearningRateState</a> (ArenaT &amp;arena, <a class="el" href="#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> *backend, int *&amp;timestepDevice, float *&amp;lrDevice, float lr)</td></tr>
+<tr class="memitem:aa9d8aced12709e934f632e25782b91cd template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa9d8aced12709e934f632e25782b91cd">BindLearningRateState</a> (ArenaT &amp;arena, <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *backend, int *&amp;timestepDevice, float *&amp;lrDevice, float lr)</td></tr>
 <tr class="memdesc:aa9d8aced12709e934f632e25782b91cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates a layer's device-resident Adam timestep/learning-rate mirrors and initializes them from the host, so graph-captured Adam steps on CUDA can read them each replay without a host round-trip.  <br /></td></tr>
 <tr class="memitem:afb0cad73ef583040d5d643ef34e6bf34" id="r_afb0cad73ef583040d5d643ef34e6bf34"><td class="memTemplParams" colspan="2">template&lt;typename ArenaT&gt; </td></tr>
 <tr class="memitem:afb0cad73ef583040d5d643ef34e6bf34 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afb0cad73ef583040d5d643ef34e6bf34">ReleaseLocalArenaIfForeign</a> (std::unique_ptr&lt; <a class="el" href="#a2b91a923456ba8bdffaf35f36d0988d4">MemoryArena</a> &gt; &amp;localArena, ArenaT &amp;arena)</td></tr>
@@ -514,7 +524,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:a7f83cecd849e7ee2aaf880dfa6fc4244"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodes a <a class="el" href="structDeep_1_1Posit4__2Value.html" title="Storage type for the Posit&lt;4,2&gt; format (es=2). See Fp4E2M1Value&#39;s own doc comment for the conversion-...">Posit4_2Value</a>'s raw 4-bit pattern (bit 3 = sign, bits 2:0 = magnitude index into kPosit4_2Magnitudes) to its real value.  <br /></td></tr>
 <tr class="memitem:a209fd8b401d92f7517a45f7c5123367e" id="r_a209fd8b401d92f7517a45f7c5123367e"><td class="memItemLeft">uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a209fd8b401d92f7517a45f7c5123367e">EncodePosit4_2</a> (float value) noexcept</td></tr>
 <tr class="memdesc:a209fd8b401d92f7517a45f7c5123367e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encodes a float to the nearest <a class="el" href="structDeep_1_1Posit4__2Value.html" title="Storage type for the Posit&lt;4,2&gt; format (es=2). See Fp4E2M1Value&#39;s own doc comment for the conversion-...">Posit4_2Value</a> grid point &ndash; same round-to-nearest-with-clamping and canonical-zero rules as <a class="el" href="#ae9b659504981ef794ba79a27edae86f0" title="Encodes a float to the nearest Fp4E2M1Value grid point (round-to-nearest over the 8 magnitude levels,...">EncodeFp4E2M1()</a> above.  <br /></td></tr>
-<tr class="memitem:abdd2285f1f24ba0728b0168dcf4c77d9" id="r_abdd2285f1f24ba0728b0168dcf4c77d9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abdd2285f1f24ba0728b0168dcf4c77d9">RandomizeWithDistribution</a> (<a class="el" href="#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> *backend, float *buf, size_t n, const char *distribution, uint32_t seed, float fallbackMean, float fallbackStddev) noexcept</td></tr>
+<tr class="memitem:abdd2285f1f24ba0728b0168dcf4c77d9" id="r_abdd2285f1f24ba0728b0168dcf4c77d9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abdd2285f1f24ba0728b0168dcf4c77d9">RandomizeWithDistribution</a> (<a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *backend, float *buf, size_t n, const char *distribution, uint32_t seed, float fallbackMean, float fallbackStddev) noexcept</td></tr>
 <tr class="memdesc:abdd2285f1f24ba0728b0168dcf4c77d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Randomizes <span class="tt">buf</span> from a "name(a,b)" distribution string, e.g. "normal(0,1)" or "uniform(-0.3,0.3)". A <span class="tt">distribution</span> that doesn't parse as one of those two names (including the bare word "normal" with no "(a,b)") falls back to normal(fallbackMean, fallbackStddev).  <br /></td></tr>
 <tr class="memitem:add284b662b3ec3d5fc5f52b910635cf4" id="r_add284b662b3ec3d5fc5f52b910635cf4"><td class="memTemplParams" colspan="2">template&lt;typename T, typename AccumT&gt; </td></tr>
 <tr class="memitem:add284b662b3ec3d5fc5f52b910635cf4 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#add284b662b3ec3d5fc5f52b910635cf4">RandomizeWithDistributionT</a> (<a class="el" href="classDeep_1_1IComputeBackendT.html">IComputeBackendT</a>&lt; T, AccumT &gt; *backend, T *buf, size_t n, const char *distribution, uint32_t seed, AccumT fallbackMean, AccumT fallbackStddev) noexcept</td></tr>
@@ -592,19 +602,19 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a24f44e5368f10174045be9658b125eb4" name="a24f44e5368f10174045be9658b125eb4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a24f44e5368f10174045be9658b125eb4">&#9670;&#160;</a></span>IComputeBackend</h2>
+<a id="ab437dd37ef5f53101b387ae0c68e44b4" name="ab437dd37ef5f53101b387ae0c68e44b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab437dd37ef5f53101b387ae0c68e44b4">&#9670;&#160;</a></span>IComputeBackend</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#a24f44e5368f10174045be9658b125eb4">Deep::IComputeBackend</a> = <a class="el" href="classDeep_1_1IComputeBackendT.html">IComputeBackendT</a>&lt;float, float&gt;</td>
+          <td class="memname">typedef <a class="el" href="classDeep_1_1IComputeBackendT.html">IComputeBackendT</a>&lt; float, float &gt; <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">Deep::IComputeBackend</a> = <a class="el" href="classDeep_1_1IComputeBackendT.html">IComputeBackendT</a>&lt;float, float&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Non-templated alias: <span class="tt"><a class="el" href="#a24f44e5368f10174045be9658b125eb4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a></span> is <span class="tt"><a class="el" href="classDeep_1_1IComputeBackendT.html" title="Device-agnostic compute backend interface: every numerical primitive a layer/network needs,...">IComputeBackendT</a>&lt;float,
+<p>Non-templated alias: <span class="tt"><a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4" title="Non-templated alias: IComputeBackend is IComputeBackendT&lt;float, float&gt;.">IComputeBackend</a></span> is <span class="tt"><a class="el" href="classDeep_1_1IComputeBackendT.html" title="Device-agnostic compute backend interface: every numerical primitive a layer/network needs,...">IComputeBackendT</a>&lt;float,
 float&gt;</span>. </p>
 
 </div>
@@ -1424,6 +1434,130 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
+<a id="a6bf572ce6a56a236ce40f4fb6bbc1389" name="a6bf572ce6a56a236ce40f4fb6bbc1389"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bf572ce6a56a236ce40f4fb6bbc1389">&#9670;&#160;</a></span>ArenaCopyFromHost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename ArenaT&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::ArenaCopyFromHost </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>dst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Host-to-host counterpart to <a class="el" href="#ab8be028a2c65e7967d521d3be7be895e" title="Zeros ptr directly via std::memset when ArenaT is the host MemoryArena type, regardless of what backe...">ArenaZero()</a> for the small host-to-device-mirror copies <a class="el" href="#aa9d8aced12709e934f632e25782b91cd" title="Allocates a layer&#39;s device-resident Adam timestep/learning-rate mirrors and initializes them from the...">BindLearningRateState()</a> does &ndash; same reasoning, see <a class="el" href="#ab8be028a2c65e7967d521d3be7be895e" title="Zeros ptr directly via std::memset when ArenaT is the host MemoryArena type, regardless of what backe...">ArenaZero()</a>'s own comment. </p>
+
+</div>
+</div>
+<a id="a1081148fdb219b1f9ae64363c8770cdf" name="a1081148fdb219b1f9ae64363c8770cdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1081148fdb219b1f9ae64363c8770cdf">&#9670;&#160;</a></span>ArenaFill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename ArenaT&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::ArenaFill </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fill() counterpart to <a class="el" href="#ab8be028a2c65e7967d521d3be7be895e" title="Zeros ptr directly via std::memset when ArenaT is the host MemoryArena type, regardless of what backe...">ArenaZero()</a> &ndash; some layers (e.g. <a class="el" href="classDeep_1_1ConvPCLayer.html" title="Convolutional Predictive Coding layer (im2col-based), precision-weighted, routed through IComputeBack...">ConvPCLayer</a>'s <span class="tt">p</span>) bind a non-zero initial value, which <a class="el" href="classDeep_1_1CUDABackend.html#a08975d30b1ac9f3a526086620bf626ee" title="buf[i] = value for all i in [0, n).">CUDABackend::Fill()</a> does via an actual kernel launch, not a memset. Same reasoning as <a class="el" href="#ab8be028a2c65e7967d521d3be7be895e" title="Zeros ptr directly via std::memset when ArenaT is the host MemoryArena type, regardless of what backe...">ArenaZero()</a> for why this matters on the construction-time host arena. </p>
+
+</div>
+</div>
+<a id="ab8be028a2c65e7967d521d3be7be895e" name="ab8be028a2c65e7967d521d3be7be895e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8be028a2c65e7967d521d3be7be895e">&#9670;&#160;</a></span>ArenaZero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename ArenaT&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::ArenaZero </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>ptr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Zeros <span class="tt">ptr</span> directly via <span class="tt">std::memset</span> when <span class="tt">ArenaT</span> is the host <span class="tt"><a class="el" href="#a2b91a923456ba8bdffaf35f36d0988d4" title="Non-templated alias: MemoryArena is MemoryArenaT&lt;float&gt;.">MemoryArena</a></span> type, regardless of what <span class="tt">backend</span> is, instead of <span class="tt">backend-&gt;Zero()</span>. Every layer's constructor eagerly self-binds to a throwaway host <a class="el" href="#a2b91a923456ba8bdffaf35f36d0988d4" title="Non-templated alias: MemoryArena is MemoryArenaT&lt;float&gt;.">MemoryArena</a> before Compile() ever runs (see <a class="el" href="#afb0cad73ef583040d5d643ef34e6bf34" title="Releases a layer&#39;s private fallback arena once BindMemory() has run: dropped if it was bound into a n...">ReleaseLocalArenaIfForeign()</a>'s own comment) &ndash; for a GPU network, <span class="tt">backend</span> there is the real <a class="el" href="classDeep_1_1CUDABackend.html" title="CUDA implementation of IComputeBackend: device kernels for elementwise ops, cuBLAS for GEMM,...">CUDABackend</a>, so <span class="tt">backend-&gt;Zero()</span> on this host pointer would silently succeed via CUDA's slow page-migration path (instead of erroring) rather than doing a fast, correct host memset. Behavior-identical for the real CPU-network bind case, since <a class="el" href="classDeep_1_1CPUBackend.html#a7dc9901ef50af52f13d46c2b9200bb9e" title="Zero-fills numElements elements of T starting at ptr.">CPUBackend::Zero()</a> is already just memset. </p>
+
+</div>
+</div>
 <a id="a94bef4184e1ca26cb5f79296395b4004" name="a94bef4184e1ca26cb5f79296395b4004"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a94bef4184e1ca26cb5f79296395b4004">&#9670;&#160;</a></span>AutoBatchSize()</h2>
 
@@ -1481,7 +1615,7 @@ template&lt;typename ArenaT&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1577,7 +1711,7 @@ template&lt;typename ArenaT&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1895,7 +2029,7 @@ Accumulates into <code class="param">outputImage</code> rather than overwriting 
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::unique_ptr&lt; <a class="el" href="#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> &gt; Deep::CreateBackend </td>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> &gt; Deep::CreateBackend </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="#a79fb20681fc8065313ded67ba70f02f3">DeviceType</a></td>          <td class="paramname"><span class="paramname"><em>device</em></span></td><td>)</td>
           <td></td>
@@ -1927,7 +2061,7 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 <p>Creates the appropriate backend for a given T/AccumT and device. </p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">std::runtime_error</td><td>if <span class="tt">device</span> is DEVICE_GPU and no CUDA backend exists for this T/AccumT (currently only T=AccumT=float is supported on GPU), or if CUDA support wasn't compiled into this build. </td></tr>
+    <tr><td class="paramname">std::runtime_error</td><td>if <span class="tt">device</span> is DEVICE_GPU and no CUDA backend exists for this T/AccumT (currently only T=AccumT=float is supported on GPU), or if no CUDA plugin could be loaded at runtime (see <a class="el" href="#af9d6a6d8daa04bcdda15130ce7610014" title="Loads the DeepityCUDA plugin (if present) and constructs its CUDABackend.">LoadCUDABackendPlugin()</a>). </td></tr>
     <tr><td class="paramname">std::invalid_argument</td><td>for an unrecognized <a class="el" href="#a79fb20681fc8065313ded67ba70f02f3" title="Which physical device a Tensor/IComputeBackend pair runs on.">DeviceType</a>. </td></tr>
   </table>
   </dd>
@@ -3369,6 +3503,33 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a509c3408f2b54187e2fcd5dfc43bbabd" name="a509c3408f2b54187e2fcd5dfc43bbabd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a509c3408f2b54187e2fcd5dfc43bbabd">&#9670;&#160;</a></span>ForceDeviceStaging()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool &amp; Deep::ForceDeviceStaging </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Test switch: makes layers on the CPU report their state as "device" memory too, so <a class="el" href="classDeep_1_1ModelIO.html" title="Static save/load helpers for any network type exposing GetLayers(), templated so it works across ever...">ModelIO</a>'s staging path (the one a GPU network takes) runs without a GPU. </p>
+
+</div>
+</div>
 <a id="a94fec34f2a28582d69b826617a0beada" name="a94fec34f2a28582d69b826617a0beada"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a94fec34f2a28582d69b826617a0beada">&#9670;&#160;</a></span>FusedActivationDerivativeMultiplyDispatch()</h2>
 
@@ -4000,6 +4161,31 @@ template&lt;typename LayerT&gt; </div>
 
 </div>
 </div>
+<a id="af9d6a6d8daa04bcdda15130ce7610014" name="af9d6a6d8daa04bcdda15130ce7610014"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9d6a6d8daa04bcdda15130ce7610014">&#9670;&#160;</a></span>LoadCUDABackendPlugin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> &gt; Deep::LoadCUDABackendPlugin </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads the DeepityCUDA plugin (if present) and constructs its <a class="el" href="classDeep_1_1CUDABackend.html" title="CUDA implementation of IComputeBackend: device kernels for elementwise ops, cuBLAS for GEMM,...">CUDABackend</a>. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the plugin library can't be found (this build has no CUDA plugin) or can't be loaded (its own dependencies &ndash; the CUDA runtime, cuBLAS &ndash; aren't resolvable; see <span class="tt">pip install pydeepity[cuda]</span>), or if it was found but is missing its expected entry point. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="afca3df42a9f8d541c51cf729a4c8b89b" name="afca3df42a9f8d541c51cf729a4c8b89b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afca3df42a9f8d541c51cf729a4c8b89b">&#9670;&#160;</a></span>logf_v()</h2>
 
@@ -4353,7 +4539,7 @@ template&lt;typename LayerT&gt; </div>
         <tr>
           <td class="memname">void Deep::RandomizeWithDistribution </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -4892,94 +5078,6 @@ template&lt;typename T, typename ArenaT&gt; </div>
 
 <p>Maps a forward <a class="el" href="#a4b7606ca838be34029bd134f319e0f61" title="Identifies an activation function or its derivative, for dispatch tables and layer/backend APIs that ...">ActivationType</a> to its derivative-flavored counterpart (e.g. TANH -&gt; dTANH). The single canonical version of this mapping; every layer should use this rather than maintaining its own copy. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="#a4b7606ca838be34029bd134f319e0f61ab50339a10e1de285ac99d4c3990b8693">ActivationType::NONE</a> for LINEAR, NONE, or an unrecognized value (LINEAR's own derivative, the constant-1 dLINEAR handler, is what every dispatch already maps NONE to as well). </dd></dl>
-
-</div>
-</div>
-<a id="a8d66fb62625fef5233c43c0401df831e" name="a8d66fb62625fef5233c43c0401df831e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8d66fb62625fef5233c43c0401df831e">&#9670;&#160;</a></span>TryLibxsmmMatMul()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool Deep::TryLibxsmmMatMul </td>
-          <td>(</td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>transA</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>transB</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>M</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>N</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>K</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>lda</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>B</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ldb</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>C</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ldc</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>bias</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Attempts C = A @ B(^T) via libxsmm's JIT-dispatched small-GEMM kernel (row-major, same calling convention as <a class="el" href="classDeep_1_1CPUBackend.html#a521d21de7784a2d38eb64321f3ba9baa" title="C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching...">CPUBackend::MatMul()</a>). Returns false if libxsmm can't dispatch a kernel for this shape (the caller falls back to MatMul()) &ndash; notably, libxsmm's kernels bake alpha=1 in at dispatch time, so this always returns false for any other alpha; callers needing alpha!=1 should try oneDNN first. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">transA/transB/M/N/K/A/lda/B/ldb/C/ldc</td><td>Same meaning and shapes as MatMul(). Alpha=1 and beta=0 are implied. </td></tr>
-    <tr><td class="paramname">bias</td><td>When non-null, a length-N vector broadcast-added to every row of C (same convention as AddBiasBroadcast), fused into the SAME per-row-block parallel loop that computes that block's GEMM output &ndash; not a separate pass. libxsmm has no bias epilogue of its own, unlike oneDNN's fused path; doing the add as its own AddBiasBroadcast() call afterward would need a second OpenMP region and a second full memory pass over C, which measurably regressed the mu GEMM call site (bias add dominates far less than the GEMM itself, but a second pass + region-entry overhead was still enough to erase libxsmm's GEMM win there). </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>

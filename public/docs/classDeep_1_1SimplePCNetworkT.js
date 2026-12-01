@@ -19,6 +19,7 @@ var classDeep_1_1SimplePCNetworkT =
     [ "ProjectForward", "classDeep_1_1SimplePCNetworkT.html#acccf6e34f6ee9df7e54121cbcecef236", null ],
     [ "RandomizeWeights", "classDeep_1_1SimplePCNetworkT.html#a4b774499b23645deada1f759db909c79", null ],
     [ "ResetState", "classDeep_1_1SimplePCNetworkT.html#a9e8116447cf1355445ac17759c43a04f", null ],
+    [ "SetCenterWeights", "classDeep_1_1SimplePCNetworkT.html#a20037ddbc8ec4e1c5ce8ab4d150ac413", null ],
     [ "SetMuCacheThreshold", "classDeep_1_1SimplePCNetworkT.html#a63298e3c577f2cf8e4678c5731d3f72d", null ],
     [ "SetOptimizer", "classDeep_1_1SimplePCNetworkT.html#a6e44aacd9ccb6db2dc21bcc9bbb25ff9", null ],
     [ "TrainStep", "classDeep_1_1SimplePCNetworkT.html#a7ceb69d7dfe976bf320973b3c8952cbb", null ],

@@ -127,6 +127,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('FullConvPCLaye
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="IComputeBackend_8h_source.html">deepity/backend/IComputeBackend.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="Layer_8h_source.html">deepity/layers/Layer.h</a>&gt;</code><br />
+<code>#include &lt;map&gt;</code><br />
 <code>#include &lt;<a class="el" href="Activations_8h_source.html">deepity/utils/Activations.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="AdamOptimizer_8h_source.html">deepity/utils/AdamOptimizer.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="DeviceMemoryArena_8h_source.html">deepity/utils/DeviceMemoryArena.h</a>&gt;</code><br />
@@ -150,7 +151,7 @@ Namespaces</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Templated counterpart to FullConvPCLayer, over a storage type <span class="tt">T</span> and an accumulator type <span class="tt">AccumT</span>. Every conv-specific scratch buffer here (colBuffer, feedbackScratch, bottom_up_cols, colsRepacked, lgRepacked, proj, projChannel, unpoolScratch, pooledMu, v, adjoint) stays T*, not AccumT*; the Adam/AdamW optimizer state (grad_W/m_W/v_W/..., grad_Psi/m_Psi/v_Psi) still follows the usual AccumT-accumulator convention. </p>
-<p>Does not inherit from Layer. Does not implement GetStateDict()/ SyncStateDict*()/GetDiagnosticStats(). </p>
+<p>Does not inherit from Layer. Implements GetStateDict() and the checkpoint accessors (no SyncStateDict*(): the templated backends are host memory) but not GetDiagnosticStats(). </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

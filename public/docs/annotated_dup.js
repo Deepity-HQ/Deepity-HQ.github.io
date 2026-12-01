@@ -1,6 +1,18 @@
 var annotated_dup =
 [
     [ "Deep", "namespaceDeep.html", [
+      [ "io", "namespaceDeep_1_1io.html", [
+        [ "detail", "namespaceDeep_1_1io_1_1detail.html", [
+          [ "Blake3State", "structDeep_1_1io_1_1detail_1_1Blake3State.html", "structDeep_1_1io_1_1detail_1_1Blake3State" ]
+        ] ],
+        [ "Blake3", "classDeep_1_1io_1_1Blake3.html", "classDeep_1_1io_1_1Blake3" ],
+        [ "DTypeInfo", "structDeep_1_1io_1_1DTypeInfo.html", "structDeep_1_1io_1_1DTypeInfo" ],
+        [ "MappedFile", "classDeep_1_1io_1_1MappedFile.html", "classDeep_1_1io_1_1MappedFile" ],
+        [ "SafeTensorsError", "classDeep_1_1io_1_1SafeTensorsError.html", null ],
+        [ "SafeTensorsReader", "classDeep_1_1io_1_1SafeTensorsReader.html", "classDeep_1_1io_1_1SafeTensorsReader" ],
+        [ "SafeTensorsWriter", "classDeep_1_1io_1_1SafeTensorsWriter.html", "classDeep_1_1io_1_1SafeTensorsWriter" ],
+        [ "TensorEntry", "structDeep_1_1io_1_1TensorEntry.html", "structDeep_1_1io_1_1TensorEntry" ]
+      ] ],
       [ "AttentionOutputLayer", "classDeep_1_1AttentionOutputLayer.html", "classDeep_1_1AttentionOutputLayer" ],
       [ "AttentionScoresLayer", "classDeep_1_1AttentionScoresLayer.html", "classDeep_1_1AttentionScoresLayer" ],
       [ "ConvPCLayer", "classDeep_1_1ConvPCLayer.html", "classDeep_1_1ConvPCLayer" ],
@@ -10,8 +22,6 @@ var annotated_dup =
       [ "CPUBackend", "classDeep_1_1CPUBackend.html", "classDeep_1_1CPUBackend" ],
       [ "CPUBackendT", "classDeep_1_1CPUBackendT.html", "classDeep_1_1CPUBackendT" ],
       [ "CUDABackend", "classDeep_1_1CUDABackend.html", "classDeep_1_1CUDABackend" ],
-      [ "CUDABackendT", "classDeep_1_1CUDABackendT.html", null ],
-      [ "CUDABackendT&lt; float, float &gt;", "classDeep_1_1CUDABackendT_3_01float_00_01float_01_4.html", null ],
       [ "DeviceMemoryArenaT", "classDeep_1_1DeviceMemoryArenaT.html", "classDeep_1_1DeviceMemoryArenaT" ],
       [ "DirectKPPCLayer", "classDeep_1_1DirectKPPCLayer.html", "classDeep_1_1DirectKPPCLayer" ],
       [ "DirectKPPCLayerT", "classDeep_1_1DirectKPPCLayerT.html", "classDeep_1_1DirectKPPCLayerT" ],

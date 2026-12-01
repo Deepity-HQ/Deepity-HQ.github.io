@@ -17,6 +17,7 @@ var classDeep_1_1GaussSeidelPCNetworkT =
     [ "ProjectForward", "classDeep_1_1GaussSeidelPCNetworkT.html#aa778f9d8762fb18da1e39a7518902fa9", null ],
     [ "RandomizeWeights", "classDeep_1_1GaussSeidelPCNetworkT.html#a831d6d47c42ea758b99b4ba289561d48", null ],
     [ "ResetState", "classDeep_1_1GaussSeidelPCNetworkT.html#a477403393d8bf5b614226ac5c3dc5a5c", null ],
+    [ "SetCenterWeights", "classDeep_1_1GaussSeidelPCNetworkT.html#a4090440512e7345cb34b517057fb03b2", null ],
     [ "SetLearningRate", "classDeep_1_1GaussSeidelPCNetworkT.html#acb0bc2b4de7bb806eba93241fca9943e", null ],
     [ "SetOptimizer", "classDeep_1_1GaussSeidelPCNetworkT.html#aaf276b40b8f7f6d7bd8ba28d4015e8c8", null ],
     [ "Step", "classDeep_1_1GaussSeidelPCNetworkT.html#a168130f2534680612f310047d0818f2c", null ],

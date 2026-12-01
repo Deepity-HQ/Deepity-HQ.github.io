@@ -19,6 +19,7 @@ var classDeep_1_1DirectKPPCNetworkT =
     [ "ProjectForward", "classDeep_1_1DirectKPPCNetworkT.html#a279f8b80999966b10d337c45fa818a0e", null ],
     [ "RandomizeWeights", "classDeep_1_1DirectKPPCNetworkT.html#a9b506fd7e93ddff4d2ca183b1511930a", null ],
     [ "ResetState", "classDeep_1_1DirectKPPCNetworkT.html#ab08c47cf9a23823e4b3b2a9447154049", null ],
+    [ "SetCenterWeights", "classDeep_1_1DirectKPPCNetworkT.html#a01eea2550dd59a8217fde12944f696e9", null ],
     [ "SetFeedbackRate", "classDeep_1_1DirectKPPCNetworkT.html#a3933c8880a16cb6f8e4a40b39252c407", null ],
     [ "SetLearningRate", "classDeep_1_1DirectKPPCNetworkT.html#aba05b63e3ba43459d99947b70599df9e", null ],
     [ "SetOptimizer", "classDeep_1_1DirectKPPCNetworkT.html#a4fdb0e4dbbd5a1e85c22ef8d53a00a66", null ],

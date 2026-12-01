@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['icomputebackend_0',['IComputeBackend',['../namespaceDeep.html#a24f44e5368f10174045be9658b125eb4',1,'Deep']]],
+  ['icomputebackend_0',['IComputeBackend',['../namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4',1,'Deep']]],
   ['icomputebackend_2eh_1',['IComputeBackend.h',['../IComputeBackend_8h.html',1,'']]],
   ['icomputebackendt_2',['IComputeBackendT',['../classDeep_1_1IComputeBackendT.html',1,'Deep']]],
   ['icomputebackendt_3c_20float_2c_20float_20_3e_3',['IComputeBackendT&lt; float, float &gt;',['../classDeep_1_1IComputeBackendT.html',1,'Deep']]],
@@ -18,5 +18,8 @@ var searchData=
   ['isclamped_15',['isClamped',['../classDeep_1_1DirectKPPCLayer.html#acaceaf703fd7dce04e27ed596b1ba797',1,'Deep::DirectKPPCLayer::isClamped'],['../classDeep_1_1DirectKPPCLayerT.html#a6d1a32069141e542ffbafeaa55e1b734',1,'Deep::DirectKPPCLayerT::isClamped'],['../classDeep_1_1FullConvPCLayer.html#a571738af1dee617de2332457ad043e8d',1,'Deep::FullConvPCLayer::isClamped'],['../classDeep_1_1FullConvPCLayerT.html#ae6e32053b26e60ac3402cc0352aba8f6',1,'Deep::FullConvPCLayerT::isClamped'],['../classDeep_1_1FullPCLayer.html#a0cc9fb7a67e006d91eac0ba5a013bfc5',1,'Deep::FullPCLayer::isClamped'],['../classDeep_1_1FullPCLayerT.html#a122b3db6824686221268147904718e5e',1,'Deep::FullPCLayerT::isClamped'],['../classDeep_1_1GaussSeidelPCLayerT.html#a214a81729924115a222e61f0a0987a2f',1,'Deep::GaussSeidelPCLayerT::isClamped'],['../classDeep_1_1SimplePCLayerT.html#a57a3fb0c93b6cad3e39738c897b37dc6',1,'Deep::SimplePCLayerT::isClamped']]],
   ['isflzero_16',['IsFlZero',['../classDeep_1_1FullConvPCLayer.html#ab11dd63938dd6f94ed804a6fc1e01741',1,'Deep::FullConvPCLayer::IsFlZero()'],['../classDeep_1_1FullConvPCLayerT.html#a4a8dc6ef9603fb20a2f889d502e2e773',1,'Deep::FullConvPCLayerT::IsFlZero()']]],
   ['isflzerodirty_17',['IsFlZeroDirty',['../classDeep_1_1FullConvPCLayer.html#ad51da46d728860fdf08e0fa9dc9f4f46',1,'Deep::FullConvPCLayer::IsFlZeroDirty()'],['../classDeep_1_1FullConvPCLayerT.html#ae4c1efa236b0b65addcc5b8d9652c5c3',1,'Deep::FullConvPCLayerT::IsFlZeroDirty()']]],
-  ['isirdirty_18',['IsIrDirty',['../classDeep_1_1FullConvPCLayer.html#a8c317aeac8b3ef281034f0c7bad64490',1,'Deep::FullConvPCLayer::IsIrDirty()'],['../classDeep_1_1FullConvPCLayerT.html#a9fa0bf07c211ebf556430793e394ba93',1,'Deep::FullConvPCLayerT::IsIrDirty()']]]
+  ['isirdirty_18',['IsIrDirty',['../classDeep_1_1FullConvPCLayer.html#a8c317aeac8b3ef281034f0c7bad64490',1,'Deep::FullConvPCLayer::IsIrDirty()'],['../classDeep_1_1FullConvPCLayerT.html#a9fa0bf07c211ebf556430793e394ba93',1,'Deep::FullConvPCLayerT::IsIrDirty()']]],
+  ['ismapped_19',['IsMapped',['../classDeep_1_1io_1_1SafeTensorsReader.html#ab90e78e5ba7c957babbb5c8144ad5858',1,'Deep::io::SafeTensorsReader']]],
+  ['ispadded_20',['IsPadded',['../namespaceDeep_1_1detail.html#ab8a1d88a970c27911aacaa0462c28f76',1,'Deep::detail']]],
+  ['istrainingonlytensor_21',['IsTrainingOnlyTensor',['../namespaceDeep_1_1io.html#a164a7f567dcf2cbfdd1a778adc2a8994',1,'Deep::io']]]
 ];

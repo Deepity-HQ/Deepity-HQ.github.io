@@ -13,5 +13,7 @@ var searchData=
   ['discriminativepclayer_2eh_10',['DiscriminativePCLayer.h',['../DiscriminativePCLayer_8h.html',1,'']]],
   ['discriminativepcnetwork_2ecpp_11',['DiscriminativePCNetwork.cpp',['../DiscriminativePCNetwork_8cpp.html',1,'']]],
   ['discriminativepcnetwork_2eh_12',['DiscriminativePCNetwork.h',['../DiscriminativePCNetwork_8h.html',1,'']]],
-  ['dtypetag_2eh_13',['DTypeTag.h',['../DTypeTag_8h.html',1,'']]]
+  ['dtype_2ecpp_13',['DType.cpp',['../DType_8cpp.html',1,'']]],
+  ['dtype_2eh_14',['DType.h',['../DType_8h.html',1,'']]],
+  ['dtypetag_2eh_15',['DTypeTag.h',['../DTypeTag_8h.html',1,'']]]
 ];

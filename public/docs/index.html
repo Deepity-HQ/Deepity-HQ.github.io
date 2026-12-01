@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>Deepity is a Predictive Coding (PC) library engineered from the ground up for zero-overhead, ultra-low-variance inference and learning. It is aggressively CPU-optimized to extract maximum throughput from modern hardware, with a CUDA backend currently in development.</p>
-<p>This page is the entry point into the <b>API reference</b>. For build instructions, benchmarks, and contribution guidelines, see the <a href="https://github.com/ra4ster/deepity#readme">GitHub README</a>.</p>
+<p>This page is the entry point into the <b>API reference</b>. For build instructions, benchmarks, and contribution guidelines, see the <a href="https://github.com/Deepity-HQ/Deepity#readme">GitHub README</a>.</p>
 <h1 class="doxsection"><a class="anchor" id="overview"></a>
 Overview</h1>
 <p>Deepity implements Predictive Coding Networks (PCNs) as an alternative to standard backpropagation-based training. The library is written in C++20, uses custom AVX2/AVX-512 SIMD kernels for activation functions, and packs layer buffers into a single contiguous memory arena for cache locality. A <span class="tt">nanobind</span>-based Python extension (<span class="tt">deepity</span>, distributed on PyPI as <span class="tt">pydeepity</span>) exposes the same native engine to Python with negligible overhead.</p>
@@ -166,7 +166,7 @@ C++</h2>
 <div class="ttc" id="aclassDeep_1_1DiscriminativePCNetwork_html"><div class="ttname"><a href="classDeep_1_1DiscriminativePCNetwork.html">Deep::DiscriminativePCNetwork</a></div><div class="ttdoc">An abstracted class for an array of DiscriminativePCLayer, device-aware.</div><div class="ttdef"><b>Definition</b> DiscriminativePCNetwork.h:42</div></div>
 </div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="quickstart_py"></a>
 Python</h2>
-<p>The same engine is available from Python via the compiled <span class="tt">deepity</span> extension module. Runnable examples live in <span class="tt">examples/</span>, including <span class="tt">examples/xor.py</span> (minimal training loop) and <span class="tt">examples/train_mnist_deep.py</span> (end-to-end MNIST training).</p>
+<p>The same engine is available from Python via the compiled <span class="tt">deepity</span> extension module. See the <a href="python/index.html">pydeepity API reference</a> for the Python-facing class docs. Runnable examples live in <span class="tt">examples/</span>, including <span class="tt">examples/xor.py</span> (minimal training loop) and <span class="tt">examples/train_mnist_deep.py</span> (end-to-end MNIST training).</p>
 <h1 class="doxsection"><a class="anchor" id="architecture"></a>
 Core Architecture</h1>
 <h2 class="doxsection"><a class="anchor" id="architecture_networks"></a>
@@ -205,7 +205,7 @@ Supporting Components</h2>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="performance"></a>
 Performance</h1>
-<p>Deepity's custom SIMD micro-kernels, 64-byte-aligned buffers, and contiguous memory arena sustain ~690 GFLOPS/s on a full PC train step (<span class="tt">tests/tGflopsBenchmark.cpp</span>, built as the <span class="tt">GflopsBenchmark</span> target), and 487.5s/98.21% on the full MNIST benchmark &ndash; see the <a href="https://github.com/ra4ster/deepity#performance--benchmarks">README</a> for the exact commands and FLOP accounting.</p>
+<p>Deepity's custom SIMD micro-kernels, 64-byte-aligned buffers, and contiguous memory arena sustain ~690 GFLOPS/s on a full PC train step (<span class="tt">tests/tGflopsBenchmark.cpp</span>, built as the <span class="tt">GflopsBenchmark</span> target), and 487.5s/98.21% on the full MNIST benchmark &ndash; see the <a href="https://github.com/Deepity-HQ/Deepity#performance--benchmarks">README</a> for the exact commands and FLOP accounting.</p>
 <h1 class="doxsection"><a class="anchor" id="roadmap"></a>
 Roadmap</h1>
 <ul class="check">
@@ -231,16 +231,17 @@ Roadmap</h1>
 </ul>
 <ul class="check">
 <li class="checked">File IO Support (<a class="el" href="classDeep_1_1ModelIO.html" title="Deep::ModelIO">Deep::ModelIO</a>)</li>
-<li class="unchecked">CUDA accelerated engine (GPU GEMM operations for massive scales) — in active development on the <span class="tt">dev/CUDA</span> branch</li>
 </ul>
 <ul class="check">
+<li class="checked">CUDA accelerated engine (GPU GEMM operations for massive scales), packaged into the PyPI wheels via the <span class="tt">cuda</span> extra</li>
 <li class="unchecked">Java port</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="elsewhere"></a>
 Elsewhere</h1>
 <ul>
-<li><a href="https://github.com/ra4ster/deepity#readme">GitHub README</a> — install, build (<span class="tt">build.py</span>), and benchmark details</li>
-<li><a href="https://github.com/ra4ster/deepity/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> </li>
+<li><a href="python/index.html">pydeepity API reference</a> — the Python package's own class docs</li>
+<li><a href="https://github.com/Deepity-HQ/Deepity#readme">GitHub README</a> — install, build (<span class="tt">build.py</span>), and benchmark details</li>
+<li><a href="https://github.com/Deepity-HQ/Deepity/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> </li>
 </ul>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>

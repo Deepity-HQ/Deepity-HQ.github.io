@@ -160,10 +160,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ab910c1f6b15b7731ad0ea81728308400"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the optimizer used for W updates, on every layer.  <br /></td></tr>
 <tr class="memitem:a644b2c6ea4e70d216e1a68bf8e31163e" id="r_a644b2c6ea4e70d216e1a68bf8e31163e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a644b2c6ea4e70d216e1a68bf8e31163e">SetPsiOptimizer</a> (<a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a> o) noexcept</td></tr>
 <tr class="memdesc:a644b2c6ea4e70d216e1a68bf8e31163e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the optimizer used for Psi updates, on every layer.  <br /></td></tr>
+<tr class="memitem:a530a4d506007422bd95c9c01cdc3edd8" id="r_a530a4d506007422bd95c9c01cdc3edd8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a530a4d506007422bd95c9c01cdc3edd8">SetCenterWeights</a> (bool enabled)</td></tr>
+<tr class="memdesc:a530a4d506007422bd95c9c01cdc3edd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-centers every non-terminal layer's W rows after each <a class="el" href="#a896ee591074c6213359f0d9d4ff8a17d" title="Phase 3: updates every non-terminal layer&#39;s W and Psi. Called once after the settling loop completes.">UpdateWeights()</a>. Off by default.  <br /></td></tr>
 <tr class="memitem:a8880487d2e34f1dc02d60fb3e83a0af0" id="r_a8880487d2e34f1dc02d60fb3e83a0af0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8880487d2e34f1dc02d60fb3e83a0af0">SetLearningRate</a> (float lr) noexcept</td></tr>
 <tr class="memdesc:a8880487d2e34f1dc02d60fb3e83a0af0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the learning rate used for W updates, on every layer.  <br /></td></tr>
 <tr class="memitem:a07cae62f8efbbc00ab851d456a5e5d13" id="r_a07cae62f8efbbc00ab851d456a5e5d13"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a07cae62f8efbbc00ab851d456a5e5d13">SetFeedbackRate</a> (float fl) noexcept</td></tr>
 <tr class="memdesc:a07cae62f8efbbc00ab851d456a5e5d13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the learning rate used for Psi updates, on every layer.  <br /></td></tr>
+<tr class="memitem:a4238713b2286c73415112855ef60880c" id="r_a4238713b2286c73415112855ef60880c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4238713b2286c73415112855ef60880c">SetPsiDecay</a> (float decay) noexcept</td></tr>
+<tr class="memdesc:a4238713b2286c73415112855ef60880c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets Psi's own decay on every layer (negative restores the legacy behavior).  <br /></td></tr>
 <tr class="memitem:a4f4bbbc956f06e0e6925a21236025559" id="r_a4f4bbbc956f06e0e6925a21236025559"><td class="memItemLeft"><a class="el" href="classDeep_1_1DirectKPPCLayer.html">DirectKPPCLayer</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a4f4bbbc956f06e0e6925a21236025559">GetTerminalLayer</a> () noexcept</td></tr>
 <tr class="memdesc:a4f4bbbc956f06e0e6925a21236025559"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the network's terminal (final) layer.  <br /></td></tr>
 <tr class="memitem:a29482a9f70712d0c2886a91aafed8bfd" id="r_a29482a9f70712d0c2886a91aafed8bfd"><td class="memItemLeft">std::vector&lt; std::unique_ptr&lt; <a class="el" href="classDeep_1_1DirectKPPCLayer.html">DirectKPPCLayer</a> &gt; &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a29482a9f70712d0c2886a91aafed8bfd">GetLayers</a> () noexcept</td></tr>
@@ -174,6 +178,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a042babe38803e8e7696cf2048923405b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the batch size for the network's layers.  <br /></td></tr>
 <tr class="memitem:af6663e3f3348565da17b2173f2c81286" id="r_af6663e3f3348565da17b2173f2c81286"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#a79fb20681fc8065313ded67ba70f02f3">DeviceType</a>&#160;</td><td class="memItemRight"><a class="el" href="#af6663e3f3348565da17b2173f2c81286">GetDevice</a> () const noexcept</td></tr>
 <tr class="memdesc:af6663e3f3348565da17b2173f2c81286"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns which device this network's layers run on.  <br /></td></tr>
+<tr class="memitem:ae9296bbc8783436f94978e521f27177a" id="r_ae9296bbc8783436f94978e521f27177a"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ae9296bbc8783436f94978e521f27177a">GetBatchedRunCount</a> () const noexcept</td></tr>
+<tr class="memdesc:ae9296bbc8783436f94978e521f27177a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the length of <a class="el" href="#aff57aa43cc48c78f3753c945cfbacb3f" title="Loads all layers into one contiguous block of memory (MemoryArena for DEVICE_CPU, DeviceMemoryArena f...">Compile()</a>'s detected batched-GPU fast-path run (0 if none eligible, see the "Batched-GPU fast
+path" member comments below). Benchmark/debug use only.  <br /></td></tr>
+<tr class="memitem:aa73a03da1a4e6523ef1e7119c0873393" id="r_aa73a03da1a4e6523ef1e7119c0873393"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa73a03da1a4e6523ef1e7119c0873393">SetBatchedRunCountForBenchmark</a> (size_t count) noexcept</td></tr>
+<tr class="memdesc:aa73a03da1a4e6523ef1e7119c0873393"><td class="mdescLeft">&#160;</td><td class="mdescRight">Benchmark/debug-only override: forces UseBatchedPath() to report false regardless of <a class="el" href="#aff57aa43cc48c78f3753c945cfbacb3f" title="Loads all layers into one contiguous block of memory (MemoryArena for DEVICE_CPU, DeviceMemoryArena f...">Compile()</a>'s own detection, by zeroing batchedRunCount, so a benchmark can isolate batching's effect on timing from "GPU is just fast." Pass <a class="el" href="#ae9296bbc8783436f94978e521f27177a" title="Returns the length of Compile()&#39;s detected batched-GPU fast-path run (0 if none eligible,...">GetBatchedRunCount()</a>'s own earlier return value to restore the natural batched run.  <br /></td></tr>
 <tr class="memitem:ab278f6ac88114dd6311604c8bed97513" id="r_ab278f6ac88114dd6311604c8bed97513"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ab278f6ac88114dd6311604c8bed97513">TrainStep</a> (const std::vector&lt; float &gt; &amp;x, const std::vector&lt; float &gt; &amp;y, int inferenceSteps=1)</td></tr>
 <tr class="memdesc:ab278f6ac88114dd6311604c8bed97513"><td class="mdescLeft">&#160;</td><td class="mdescRight">Full train step: reset, clamp input+target, run all four DKP-PC phases in order, unclamp.  <br /></td></tr>
 <tr class="memitem:a93bd21e2ee2fed358957f5d0ea2f3a7c" id="r_a93bd21e2ee2fed358957f5d0ea2f3a7c"><td class="memItemLeft">std::vector&lt; float &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a93bd21e2ee2fed358957f5d0ea2f3a7c">Predict</a> (const std::vector&lt; float &gt; &amp;x, int inferenceSteps)</td></tr>
@@ -448,6 +457,34 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ae9296bbc8783436f94978e521f27177a" name="ae9296bbc8783436f94978e521f27177a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9296bbc8783436f94978e521f27177a">&#9670;&#160;</a></span>GetBatchedRunCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t Deep::DirectKPPCNetwork::GetBatchedRunCount </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the length of <a class="el" href="#aff57aa43cc48c78f3753c945cfbacb3f" title="Loads all layers into one contiguous block of memory (MemoryArena for DEVICE_CPU, DeviceMemoryArena f...">Compile()</a>'s detected batched-GPU fast-path run (0 if none eligible, see the "Batched-GPU fast
+path" member comments below). Benchmark/debug use only. </p>
+
+</div>
+</div>
 <a id="a042babe38803e8e7696cf2048923405b" name="a042babe38803e8e7696cf2048923405b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a042babe38803e8e7696cf2048923405b">&#9670;&#160;</a></span>GetBatchSize()</h2>
 
@@ -717,6 +754,52 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aa73a03da1a4e6523ef1e7119c0873393" name="aa73a03da1a4e6523ef1e7119c0873393"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa73a03da1a4e6523ef1e7119c0873393">&#9670;&#160;</a></span>SetBatchedRunCountForBenchmark()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::DirectKPPCNetwork::SetBatchedRunCountForBenchmark </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Benchmark/debug-only override: forces UseBatchedPath() to report false regardless of <a class="el" href="#aff57aa43cc48c78f3753c945cfbacb3f" title="Loads all layers into one contiguous block of memory (MemoryArena for DEVICE_CPU, DeviceMemoryArena f...">Compile()</a>'s own detection, by zeroing batchedRunCount, so a benchmark can isolate batching's effect on timing from "GPU is just fast." Pass <a class="el" href="#ae9296bbc8783436f94978e521f27177a" title="Returns the length of Compile()&#39;s detected batched-GPU fast-path run (0 if none eligible,...">GetBatchedRunCount()</a>'s own earlier return value to restore the natural batched run. </p>
+
+</div>
+</div>
+<a id="a530a4d506007422bd95c9c01cdc3edd8" name="a530a4d506007422bd95c9c01cdc3edd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a530a4d506007422bd95c9c01cdc3edd8">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::DirectKPPCNetwork::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#a896ee591074c6213359f0d9d4ff8a17d" title="Phase 3: updates every non-terminal layer&#39;s W and Psi. Called once after the settling loop completes.">UpdateWeights()</a>. Off by default. </p>
+
+</div>
+</div>
 <a id="a07cae62f8efbbc00ab851d456a5e5d13" name="a07cae62f8efbbc00ab851d456a5e5d13"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a07cae62f8efbbc00ab851d456a5e5d13">&#9670;&#160;</a></span>SetFeedbackRate()</h2>
 
@@ -795,6 +878,33 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Sets the optimizer used for W updates, on every layer. </p>
+
+</div>
+</div>
+<a id="a4238713b2286c73415112855ef60880c" name="a4238713b2286c73415112855ef60880c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4238713b2286c73415112855ef60880c">&#9670;&#160;</a></span>SetPsiDecay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::DirectKPPCNetwork::SetPsiDecay </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>decay</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets Psi's own decay on every layer (negative restores the legacy behavior). </p>
 
 </div>
 </div>

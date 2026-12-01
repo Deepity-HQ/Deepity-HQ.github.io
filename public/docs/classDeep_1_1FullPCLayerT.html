@@ -137,6 +137,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a09c107f51f827ad3fdef92696f500086" id="r_a09c107f51f827ad3fdef92696f500086"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a09c107f51f827ad3fdef92696f500086">GetRequiredElements</a> () const noexcept</td></tr>
 <tr class="memitem:a0d28cec85e37fe8088c7f581dfaa5f3f" id="r_a0d28cec85e37fe8088c7f581dfaa5f3f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0d28cec85e37fe8088c7f581dfaa5f3f">RandomizeWeights</a> (std::mt19937 &amp;seedGenerator, const char *distribution=&quot;normal&quot;) noexcept</td></tr>
 <tr class="memitem:a8ea495f8baf161158074f1f4aa9bdce2" id="r_a8ea495f8baf161158074f1f4aa9bdce2"><td class="memItemLeft">std::map&lt; std::string, <a class="el" href="structDeep_1_1TensorDescriptorT.html">TensorDescriptorT</a>&lt; T &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8ea495f8baf161158074f1f4aa9bdce2">GetStateDict</a> () const</td></tr>
+<tr class="memitem:ab05bf28b8c6c7ecffd1f9313acccd16f" id="r_ab05bf28b8c6c7ecffd1f9313acccd16f"><td class="memItemLeft">std::map&lt; std::string, <a class="el" href="structDeep_1_1TensorDescriptorT.html">TensorDescriptorT</a>&lt; AccumT &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab05bf28b8c6c7ecffd1f9313acccd16f">GetOptimizerStateDict</a> () const</td></tr>
+<tr class="memdesc:ab05bf28b8c6c7ecffd1f9313acccd16f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adam/AdamW moments (AccumT) for a checkpoint, keyed like <a class="el" href="classDeep_1_1Layer.html#af7b95001ba04308a6dbbf96ba21b31aa" title="Optimizer state (Adam/AdamW moments) for a training checkpoint, keyed by &quot;weight.m&quot;,...">Layer::GetOptimizerStateDict()</a>. Host memory only: the moments live in host vectors on the CPU backend.  <br /></td></tr>
+<tr class="memitem:a7a1cea7f8d721de28bbbceac88e8e260" id="r_a7a1cea7f8d721de28bbbceac88e8e260"><td class="memItemLeft">std::map&lt; std::string, int * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7a1cea7f8d721de28bbbceac88e8e260">GetOptimizerCounters</a> () const</td></tr>
+<tr class="memdesc:a7a1cea7f8d721de28bbbceac88e8e260"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adam/AdamW step counters, keyed "step" (W and b) and "psi_step" (Psi).  <br /></td></tr>
+<tr class="memitem:a01c8b6eec8a14cee950b37eadc20d01d" id="r_a01c8b6eec8a14cee950b37eadc20d01d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a01c8b6eec8a14cee950b37eadc20d01d">SupportsCheckpoint</a> () const noexcept</td></tr>
 <tr class="memitem:a66bc01dbe7b839785b99b8fb1ccec4ed" id="r_a66bc01dbe7b839785b99b8fb1ccec4ed"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a66bc01dbe7b839785b99b8fb1ccec4ed">SyncStateDictFromDevice</a> () const</td></tr>
 <tr class="memdesc:a66bc01dbe7b839785b99b8fb1ccec4ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies W/b/Psi into the host staging buffers <a class="el" href="#a8ea495f8baf161158074f1f4aa9bdce2">GetStateDict()</a> exposes. Call before reading a <a class="el" href="#a8ea495f8baf161158074f1f4aa9bdce2">GetStateDict()</a> pointer.  <br /></td></tr>
 <tr class="memitem:abee277db821c2c705f0acf09940b2c3c" id="r_abee277db821c2c705f0acf09940b2c3c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abee277db821c2c705f0acf09940b2c3c">SyncStateDictToDevice</a> ()</td></tr>
@@ -151,6 +156,19 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aa1c4ee082061e76d1c905dcc4c3b9c6b" id="r_aa1c4ee082061e76d1c905dcc4c3b9c6b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa1c4ee082061e76d1c905dcc4c3b9c6b">GetMuPCInit</a> () const noexcept</td></tr>
 <tr class="memitem:a1d6338efdf66ddbbc043083b8b6a076d" id="r_a1d6338efdf66ddbbc043083b8b6a076d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1d6338efdf66ddbbc043083b8b6a076d">SetResidual</a> (bool enabled) noexcept</td></tr>
 <tr class="memitem:a905f132fcf388ec3cc12cefbf607ec8e" id="r_a905f132fcf388ec3cc12cefbf607ec8e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a905f132fcf388ec3cc12cefbf607ec8e">GetResidual</a> () const noexcept</td></tr>
+<tr class="memitem:ac649e85f5ebc90aa60a29a9588033272" id="r_ac649e85f5ebc90aa60a29a9588033272"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac649e85f5ebc90aa60a29a9588033272">SetBidirectional</a> (bool enabled, AccumT alphaGen, AccumT alphaDisc, <a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a> downActivation) noexcept</td></tr>
+<tr class="memdesc:ac649e85f5ebc90aa60a29a9588033272"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns on bidirectional PC: this layer also owns top-down weights Wd that predict its own z from the layer above, adding alphaGen/2 ||z - f(Wd z_above + bd)||^2 to the energy, while the existing bottom-up error is scaled by alphaDisc. Must be called before <a class="el" href="#af2454978450a43ad89ccc2a58b16e242">BindMemory()</a>.  <br /></td></tr>
+<tr class="memitem:a82091e93627cbf22505548290d887780" id="r_a82091e93627cbf22505548290d887780"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a82091e93627cbf22505548290d887780">GetBidirectional</a> () const noexcept</td></tr>
+<tr class="memitem:a21e87d95fe10896c17eb3303b1c3f492" id="r_a21e87d95fe10896c17eb3303b1c3f492"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a21e87d95fe10896c17eb3303b1c3f492">GetActivation</a> () const noexcept</td></tr>
+<tr class="memitem:a750712ddbc79cbcd6cbcb3e4cf842331" id="r_a750712ddbc79cbcd6cbcb3e4cf842331"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a750712ddbc79cbcd6cbcb3e4cf842331">ComputeDownMu</a> () noexcept</td></tr>
+<tr class="memdesc:a750712ddbc79cbcd6cbcb3e4cf842331"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes muDown (the top-down prediction of this layer's z) from the layer above.  <br /></td></tr>
+<tr class="memitem:a4502f789aff50c84ca314e3ed34b1f42" id="r_a4502f789aff50c84ca314e3ed34b1f42"><td class="memItemLeft">AccumT&#160;</td><td class="memItemRight"><a class="el" href="#a4502f789aff50c84ca314e3ed34b1f42">ComputeDownError</a> (bool needEnergy) noexcept</td></tr>
+<tr class="memdesc:a4502f789aff50c84ca314e3ed34b1f42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes muDown, eDown and downDelta from the current beliefs. Returns the top-down energy when asked for. No-op unless bPC is on and this layer has a layer above.  <br /></td></tr>
+<tr class="memitem:ab664fccbba9c175271184bc952a60dcc" id="r_ab664fccbba9c175271184bc952a60dcc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab664fccbba9c175271184bc952a60dcc">AccumulateDownFeedback</a> (AccumT *dst, AccumT beta) noexcept</td></tr>
+<tr class="memdesc:ab664fccbba9c175271184bc952a60dcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">dst = beta * dst + downDelta @ Wd, the signal this layer's top-down error sends to the layer above. dst has shape [batchSize, nextSize].  <br /></td></tr>
+<tr class="memitem:a72f9e1fb124e1a414caac8ab28904d0b" id="r_a72f9e1fb124e1a414caac8ab28904d0b"><td class="memItemLeft">const T *&#160;</td><td class="memItemRight"><a class="el" href="#a72f9e1fb124e1a414caac8ab28904d0b">GetDownMu</a> () const noexcept</td></tr>
+<tr class="memitem:adcbef419331afa096cf5fc17f2fab9fc" id="r_adcbef419331afa096cf5fc17f2fab9fc"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#adcbef419331afa096cf5fc17f2fab9fc">GetDownWeights</a> () noexcept</td></tr>
+<tr class="memitem:ad58d968ad92cd717b15c2a4952167800" id="r_ad58d968ad92cd717b15c2a4952167800"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#ad58d968ad92cd717b15c2a4952167800">GetDownBiases</a> () noexcept</td></tr>
 <tr class="memitem:af9d2288e738ab52b1675b1cf2c468e2c" id="r_af9d2288e738ab52b1675b1cf2c468e2c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af9d2288e738ab52b1675b1cf2c468e2c">SetCrossEntropy</a> (bool enabled) noexcept</td></tr>
 <tr class="memitem:ac404147e6181a65330e3e3d7095acbef" id="r_ac404147e6181a65330e3e3d7095acbef"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac404147e6181a65330e3e3d7095acbef">GetCrossEntropy</a> () const noexcept</td></tr>
 <tr class="memitem:a686f48794f94867a238a9f43bdc351c0" id="r_a686f48794f94867a238a9f43bdc351c0"><td class="memItemLeft">AccumT&#160;</td><td class="memItemRight"><a class="el" href="#a686f48794f94867a238a9f43bdc351c0">CalculateState</a> () noexcept</td></tr>
@@ -159,6 +177,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac0b1525fefa2d040e6e5fc9d6a4fab99" id="r_ac0b1525fefa2d040e6e5fc9d6a4fab99"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac0b1525fefa2d040e6e5fc9d6a4fab99">ComputeMuOnly</a> () noexcept</td></tr>
 <tr class="memitem:a8637a099b6c9b4746e7727e2964f162a" id="r_a8637a099b6c9b4746e7727e2964f162a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8637a099b6c9b4746e7727e2964f162a">UpdateState</a> () noexcept</td></tr>
 <tr class="memitem:a8ac0925b64244e47fb2f48839841e569" id="r_a8ac0925b64244e47fb2f48839841e569"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8ac0925b64244e47fb2f48839841e569">UpdateWeights</a> () noexcept</td></tr>
+<tr class="memitem:a3bc63c925db4d58b25c485d09bb6ad45" id="r_a3bc63c925db4d58b25c485d09bb6ad45"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3bc63c925db4d58b25c485d09bb6ad45">CenterWeights</a> () noexcept</td></tr>
+<tr class="memdesc:a3bc63c925db4d58b25c485d09bb6ad45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtracts each row's mean from W (see <a class="el" href="classDeep_1_1IComputeBackendT.html#a3b8d4085d109dcb17ff2dfb9e8d3a358">IComputeBackend::CenterRows()</a>).  <br /></td></tr>
 <tr class="memitem:aaaee643a0f8360f8519d92e585d97fd3" id="r_aaaee643a0f8360f8519d92e585d97fd3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aaaee643a0f8360f8519d92e585d97fd3">DirectFeedbackUpdate</a> () noexcept</td></tr>
 <tr class="memitem:a9155629bdfacca48d0d3d082fc80aee0" id="r_a9155629bdfacca48d0d3d082fc80aee0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9155629bdfacca48d0d3d082fc80aee0">ReconstructBelief</a> () noexcept</td></tr>
 <tr class="memitem:a1bd04de4d2e4954b1617821498b2bb42" id="r_a1bd04de4d2e4954b1617821498b2bb42"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1bd04de4d2e4954b1617821498b2bb42">ComputeAdjoint</a> (const T *adjointAbove, AccumT adjointAboveScale=AccumT(1)) noexcept</td></tr>
@@ -201,6 +221,8 @@ Protected Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="memitem:ab7c7a20209a84e2917989a7d844d6366" id="r_ab7c7a20209a84e2917989a7d844d6366"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab7c7a20209a84e2917989a7d844d6366">UpdateDownWeights</a> () noexcept</td></tr>
+<tr class="memdesc:ab7c7a20209a84e2917989a7d844d6366"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weight update for Wd/bd, called from <a class="el" href="#a8ac0925b64244e47fb2f48839841e569">UpdateWeights()</a> when bPC is on.  <br /></td></tr>
 <tr class="memitem:a65d5030313bc2375fe162f1c5971b63e" id="r_a65d5030313bc2375fe162f1c5971b63e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a65d5030313bc2375fe162f1c5971b63e">EnsureStateDictStaging</a> () const noexcept</td></tr>
 <tr class="memdesc:a65d5030313bc2375fe162f1c5971b63e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resizes the host staging buffers above to match W/b/Psi's current shapes. Idempotent, so <a class="el" href="#a8ea495f8baf161158074f1f4aa9bdce2">GetStateDict()</a>, <a class="el" href="#a66bc01dbe7b839785b99b8fb1ccec4ed" title="Copies W/b/Psi into the host staging buffers GetStateDict() exposes. Call before reading a GetStateDi...">SyncStateDictFromDevice()</a>, and <a class="el" href="#abee277db821c2c705f0acf09940b2c3c" title="Copies the host staging buffers (after writing into a GetStateDict() pointer) back onto the real W/b/...">SyncStateDictToDevice()</a> can all call it unconditionally.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -312,7 +334,39 @@ Protected Attributes</h2></td></tr>
 <tr class="memdesc:a0252f6df784e7333ccaf73c1668444cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chained backward-sweep signal, shape [batchSize, size].  <br /></td></tr>
 <tr class="memitem:a63a9baa2d47a7da4c9bbe44cde76de20" id="r_a63a9baa2d47a7da4c9bbe44cde76de20"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="classDeep_1_1MemoryArenaT.html">MemoryArenaT</a>&lt; T &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a63a9baa2d47a7da4c9bbe44cde76de20">localArena</a></td></tr>
 <tr class="memdesc:a63a9baa2d47a7da4c9bbe44cde76de20"><td class="mdescLeft">&#160;</td><td class="mdescRight">This layer's own arena, used when it isn't bound into a network-wide one.  <br /></td></tr>
-<tr id="pro-attribs-0" class="groupHeader"><td colspan="2"><div class="groupHeader">GetStateDict() host staging</div></td></tr>
+<tr id="pro-attribs-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Bidirectional PC (bPC), see SetBidirectional()</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Everything below stays null/empty unless bPC is on, so a plain layer pays nothing for it. </p>
+</div></td></tr>
+<tr class="memitem:a61b6bcd6c1dd602b1b458d95bb27fbb0" id="r_a61b6bcd6c1dd602b1b458d95bb27fbb0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a61b6bcd6c1dd602b1b458d95bb27fbb0">useBidirectional</a> = false</td></tr>
+<tr class="memitem:ad9f604a2a43be17388f423ee2639709b" id="r_ad9f604a2a43be17388f423ee2639709b"><td class="memItemLeft">AccumT&#160;</td><td class="memItemRight"><a class="el" href="#ad9f604a2a43be17388f423ee2639709b">alphaGen</a> = AccumT(1)</td></tr>
+<tr class="memdesc:ad9f604a2a43be17388f423ee2639709b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weight on the top-down errors.  <br /></td></tr>
+<tr class="memitem:a20ec8be56c5660238aada2937b3ad404" id="r_a20ec8be56c5660238aada2937b3ad404"><td class="memItemLeft">AccumT&#160;</td><td class="memItemRight"><a class="el" href="#a20ec8be56c5660238aada2937b3ad404">alphaDisc</a> = AccumT(1)</td></tr>
+<tr class="memdesc:a20ec8be56c5660238aada2937b3ad404"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weight on the bottom-up errors (scales <span class="tt"><a class="el" href="#a76ea7bfdd77ee411d24c5ea58ae9f3e8" title="This layer&#39;s error buffer, shape [batchSize, size].">e</a></span>).  <br /></td></tr>
+<tr class="memitem:af514b965bb095bf758498b32d9d10f20" id="r_af514b965bb095bf758498b32d9d10f20"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a>&#160;</td><td class="memItemRight"><a class="el" href="#af514b965bb095bf758498b32d9d10f20">downActivation</a> = <a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61aaac544aacc3615aada24897a215f5046">ActivationType::LINEAR</a></td></tr>
+<tr class="memdesc:af514b965bb095bf758498b32d9d10f20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activation of the top-down prediction.  <br /></td></tr>
+<tr class="memitem:aae078505aeeb72bb4ca034a66c080d07" id="r_aae078505aeeb72bb4ca034a66c080d07"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#aae078505aeeb72bb4ca034a66c080d07">Wd</a> = nullptr</td></tr>
+<tr class="memdesc:aae078505aeeb72bb4ca034a66c080d07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Top-down weights, shape [size, nextSize].  <br /></td></tr>
+<tr class="memitem:a4fdad7f5f6f26bd8b6249c14f7a41356" id="r_a4fdad7f5f6f26bd8b6249c14f7a41356"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#a4fdad7f5f6f26bd8b6249c14f7a41356">bd</a> = nullptr</td></tr>
+<tr class="memdesc:a4fdad7f5f6f26bd8b6249c14f7a41356"><td class="mdescLeft">&#160;</td><td class="mdescRight">Top-down bias, length size.  <br /></td></tr>
+<tr class="memitem:ab1ba777207101b018766b2d9371c742b" id="r_ab1ba777207101b018766b2d9371c742b"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#ab1ba777207101b018766b2d9371c742b">muDown</a> = nullptr</td></tr>
+<tr class="memdesc:ab1ba777207101b018766b2d9371c742b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Top-down prediction of this layer's z, shape [batchSize, size].  <br /></td></tr>
+<tr class="memitem:a0ebe809b7a92b2b4c205e4e68d76e697" id="r_a0ebe809b7a92b2b4c205e4e68d76e697"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#a0ebe809b7a92b2b4c205e4e68d76e697">preactDown</a> = nullptr</td></tr>
+<tr class="memdesc:a0ebe809b7a92b2b4c205e4e68d76e697"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pre-activation of muDown.  <br /></td></tr>
+<tr class="memitem:aa5b19f83d8e7eba5c112a6eb197b1119" id="r_aa5b19f83d8e7eba5c112a6eb197b1119"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#aa5b19f83d8e7eba5c112a6eb197b1119">eDown</a> = nullptr</td></tr>
+<tr class="memdesc:aa5b19f83d8e7eba5c112a6eb197b1119"><td class="mdescLeft">&#160;</td><td class="mdescRight">alphaGen * (z - muDown), shape [batchSize, size].  <br /></td></tr>
+<tr class="memitem:a05c815a2e8831075f7f5656bac7d9d89" id="r_a05c815a2e8831075f7f5656bac7d9d89"><td class="memItemLeft">std::vector&lt; AccumT &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a05c815a2e8831075f7f5656bac7d9d89">derivScratchDown</a></td></tr>
+<tr class="memdesc:a05c815a2e8831075f7f5656bac7d9d89"><td class="mdescLeft">&#160;</td><td class="mdescRight">f'(preactDown).  <br /></td></tr>
+<tr class="memitem:affe271bd7d28926b92f52d807913daab" id="r_affe271bd7d28926b92f52d807913daab"><td class="memItemLeft">std::vector&lt; AccumT &gt;&#160;</td><td class="memItemRight"><a class="el" href="#affe271bd7d28926b92f52d807913daab">downDelta</a></td></tr>
+<tr class="memdesc:affe271bd7d28926b92f52d807913daab"><td class="mdescLeft">&#160;</td><td class="mdescRight">f'(preactDown) * eDown, shape [batchSize, size].  <br /></td></tr>
+<tr class="memitem:a53abb3a21681304ff9e82bc9d7a37136" id="r_a53abb3a21681304ff9e82bc9d7a37136"><td class="memItemLeft">std::vector&lt; AccumT &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a53abb3a21681304ff9e82bc9d7a37136">grad_Wd</a></td></tr>
+<tr class="memitem:aa68b197f856cc31b4276fb2807d61990" id="r_aa68b197f856cc31b4276fb2807d61990"><td class="memItemLeft">std::vector&lt; AccumT &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa68b197f856cc31b4276fb2807d61990">m_Wd</a></td></tr>
+<tr class="memitem:a452b3993b787a54644b577eb4445f77b" id="r_a452b3993b787a54644b577eb4445f77b"><td class="memItemLeft">std::vector&lt; AccumT &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a452b3993b787a54644b577eb4445f77b">v_Wd</a></td></tr>
+<tr class="memitem:ae5ce5cbab5ca2b4215e37b0cd15724e8" id="r_ae5ce5cbab5ca2b4215e37b0cd15724e8"><td class="memItemLeft">std::vector&lt; AccumT &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae5ce5cbab5ca2b4215e37b0cd15724e8">grad_bd</a></td></tr>
+<tr class="memitem:aed179f708fa1f06918c791ee8130b83f" id="r_aed179f708fa1f06918c791ee8130b83f"><td class="memItemLeft">std::vector&lt; AccumT &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aed179f708fa1f06918c791ee8130b83f">m_bd</a></td></tr>
+<tr class="memitem:a427d2f157c3e5602d219697d06798c20" id="r_a427d2f157c3e5602d219697d06798c20"><td class="memItemLeft">std::vector&lt; AccumT &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a427d2f157c3e5602d219697d06798c20">v_bd</a></td></tr>
+<tr class="memitem:af2132ed7fe0d923000e12aed0c32afc2" id="r_af2132ed7fe0d923000e12aed0c32afc2"><td class="memItemLeft">std::vector&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af2132ed7fe0d923000e12aed0c32afc2">hostWd</a></td></tr>
+<tr class="memitem:a458b67f505b479a8df4643c7af441715" id="r_a458b67f505b479a8df4643c7af441715"><td class="memItemLeft">std::vector&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a458b67f505b479a8df4643c7af441715">hostBd</a></td></tr>
+<tr id="pro-attribs-1" class="groupHeader"><td colspan="2"><div class="groupHeader">GetStateDict() host staging</div></td></tr>
 <tr><td colspan="2" class="ititle"><div class="groupText"><p>Host-side mirrors of W/b/Psi, for <a class="el" href="#a66bc01dbe7b839785b99b8fb1ccec4ed" title="Copies W/b/Psi into the host staging buffers GetStateDict() exposes. Call before reading a GetStateDi...">SyncStateDictFromDevice()</a>/ <a class="el" href="#abee277db821c2c705f0acf09940b2c3c" title="Copies the host staging buffers (after writing into a GetStateDict() pointer) back onto the real W/b/...">SyncStateDictToDevice()</a> to copy into/out of. <a class="el" href="#a8ea495f8baf161158074f1f4aa9bdce2">GetStateDict()</a> always returns pointers into these buffers, never a live device pointer. </p>
 </div></td></tr>
 <tr class="memitem:ad829e3c85e3f2271685b9f232321061a" id="r_ad829e3c85e3f2271685b9f232321061a"><td class="memItemLeft">std::vector&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad829e3c85e3f2271685b9f232321061a">hostW</a></td></tr>
@@ -462,6 +516,39 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ab664fccbba9c175271184bc952a60dcc" name="ab664fccbba9c175271184bc952a60dcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab664fccbba9c175271184bc952a60dcc">&#9670;&#160;</a></span>AccumulateDownFeedback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::AccumulateDownFeedback </td>
+          <td>(</td>
+          <td class="paramtype">AccumT *</td>          <td class="paramname"><span class="paramname"><em>dst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">AccumT</td>          <td class="paramname"><span class="paramname"><em>beta</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>dst = beta * dst + downDelta @ Wd, the signal this layer's top-down error sends to the layer above. dst has shape [batchSize, nextSize]. </p>
+
+</div>
+</div>
 <a id="af2454978450a43ad89ccc2a58b16e242" name="af2454978450a43ad89ccc2a58b16e242"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af2454978450a43ad89ccc2a58b16e242">&#9670;&#160;</a></span>BindMemory()</h2>
 
@@ -539,6 +626,35 @@ template&lt;typename T, typename AccumT&gt; </div>
 
 </div>
 </div>
+<a id="a3bc63c925db4d58b25c485d09bb6ad45" name="a3bc63c925db4d58b25c485d09bb6ad45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bc63c925db4d58b25c485d09bb6ad45">&#9670;&#160;</a></span>CenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::CenterWeights </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Subtracts each row's mean from W (see <a class="el" href="classDeep_1_1IComputeBackendT.html#a3b8d4085d109dcb17ff2dfb9e8d3a358">IComputeBackend::CenterRows()</a>). </p>
+
+</div>
+</div>
 <a id="a6f973d23b4beb6833b86b0ac584aeb9b" name="a6f973d23b4beb6833b86b0ac584aeb9b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6f973d23b4beb6833b86b0ac584aeb9b">&#9670;&#160;</a></span>ClampState()</h2>
 
@@ -594,6 +710,64 @@ template&lt;typename T, typename AccumT&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4502f789aff50c84ca314e3ed34b1f42" name="a4502f789aff50c84ca314e3ed34b1f42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4502f789aff50c84ca314e3ed34b1f42">&#9670;&#160;</a></span>ComputeDownError()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AccumT <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::ComputeDownError </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>needEnergy</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Computes muDown, eDown and downDelta from the current beliefs. Returns the top-down energy when asked for. No-op unless bPC is on and this layer has a layer above. </p>
+
+</div>
+</div>
+<a id="a750712ddbc79cbcd6cbcb3e4cf842331" name="a750712ddbc79cbcd6cbcb3e4cf842331"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a750712ddbc79cbcd6cbcb3e4cf842331">&#9670;&#160;</a></span>ComputeDownMu()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::ComputeDownMu </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Computes muDown (the top-down prediction of this layer's z) from the layer above. </p>
 
 </div>
 </div>
@@ -677,6 +851,33 @@ template&lt;typename T, typename AccumT&gt; </div>
 </div><div class="memdoc">
 
 <p>Resizes the host staging buffers above to match W/b/Psi's current shapes. Idempotent, so <a class="el" href="#a8ea495f8baf161158074f1f4aa9bdce2">GetStateDict()</a>, <a class="el" href="#a66bc01dbe7b839785b99b8fb1ccec4ed" title="Copies W/b/Psi into the host staging buffers GetStateDict() exposes. Call before reading a GetStateDi...">SyncStateDictFromDevice()</a>, and <a class="el" href="#abee277db821c2c705f0acf09940b2c3c" title="Copies the host staging buffers (after writing into a GetStateDict() pointer) back onto the real W/b/...">SyncStateDictToDevice()</a> can all call it unconditionally. </p>
+
+</div>
+</div>
+<a id="a21e87d95fe10896c17eb3303b1c3f492" name="a21e87d95fe10896c17eb3303b1c3f492"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21e87d95fe10896c17eb3303b1c3f492">&#9670;&#160;</a></span>GetActivation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a> <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::GetActivation </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -842,6 +1043,33 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a82091e93627cbf22505548290d887780" name="a82091e93627cbf22505548290d887780"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82091e93627cbf22505548290d887780">&#9670;&#160;</a></span>GetBidirectional()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::GetBidirectional </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ac404147e6181a65330e3e3d7095acbef" name="ac404147e6181a65330e3e3d7095acbef"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac404147e6181a65330e3e3d7095acbef">&#9670;&#160;</a></span>GetCrossEntropy()</h2>
 
@@ -885,6 +1113,87 @@ template&lt;typename T, typename AccumT = T&gt; </div>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad58d968ad92cd717b15c2a4952167800" name="ad58d968ad92cd717b15c2a4952167800"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad58d968ad92cd717b15c2a4952167800">&#9670;&#160;</a></span>GetDownBiases()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T * <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::GetDownBiases </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a72f9e1fb124e1a414caac8ab28904d0b" name="a72f9e1fb124e1a414caac8ab28904d0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72f9e1fb124e1a414caac8ab28904d0b">&#9670;&#160;</a></span>GetDownMu()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const T * <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::GetDownMu </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adcbef419331afa096cf5fc17f2fab9fc" name="adcbef419331afa096cf5fc17f2fab9fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcbef419331afa096cf5fc17f2fab9fc">&#9670;&#160;</a></span>GetDownWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T * <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::GetDownWeights </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
@@ -1082,6 +1391,48 @@ template&lt;typename T, typename AccumT = T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7a1cea7f8d721de28bbbceac88e8e260" name="a7a1cea7f8d721de28bbbceac88e8e260"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a1cea7f8d721de28bbbceac88e8e260">&#9670;&#160;</a></span>GetOptimizerCounters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt; std::string, int * &gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::GetOptimizerCounters </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adam/AdamW step counters, keyed "step" (W and b) and "psi_step" (Psi). </p>
+
+</div>
+</div>
+<a id="ab05bf28b8c6c7ecffd1f9313acccd16f" name="ab05bf28b8c6c7ecffd1f9313acccd16f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab05bf28b8c6c7ecffd1f9313acccd16f">&#9670;&#160;</a></span>GetOptimizerStateDict()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt; std::string, <a class="el" href="structDeep_1_1TensorDescriptorT.html">TensorDescriptorT</a>&lt; AccumT &gt; &gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::GetOptimizerStateDict </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adam/AdamW moments (AccumT) for a checkpoint, keyed like <a class="el" href="classDeep_1_1Layer.html#af7b95001ba04308a6dbbf96ba21b31aa" title="Optimizer state (Adam/AdamW moments) for a training checkpoint, keyed by &quot;weight.m&quot;,...">Layer::GetOptimizerStateDict()</a>. Host memory only: the moments live in host vectors on the CPU backend. </p>
 
 </div>
 </div>
@@ -1429,6 +1780,49 @@ template&lt;typename T, typename AccumT&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac649e85f5ebc90aa60a29a9588033272" name="ac649e85f5ebc90aa60a29a9588033272"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac649e85f5ebc90aa60a29a9588033272">&#9670;&#160;</a></span>SetBidirectional()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::SetBidirectional </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">AccumT</td>          <td class="paramname"><span class="paramname"><em>alphaGen</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">AccumT</td>          <td class="paramname"><span class="paramname"><em>alphaDisc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a></td>          <td class="paramname"><span class="paramname"><em>downActivation</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Turns on bidirectional PC: this layer also owns top-down weights Wd that predict its own z from the layer above, adding alphaGen/2 ||z - f(Wd z_above + bd)||^2 to the energy, while the existing bottom-up error is scaled by alphaDisc. Must be called before <a class="el" href="#af2454978450a43ad89ccc2a58b16e242">BindMemory()</a>. </p>
 
 </div>
 </div>
@@ -1843,6 +2237,33 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a01c8b6eec8a14cee950b37eadc20d01d" name="a01c8b6eec8a14cee950b37eadc20d01d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01c8b6eec8a14cee950b37eadc20d01d">&#9670;&#160;</a></span>SupportsCheckpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::SupportsCheckpoint </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a66bc01dbe7b839785b99b8fb1ccec4ed" name="a66bc01dbe7b839785b99b8fb1ccec4ed"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a66bc01dbe7b839785b99b8fb1ccec4ed">&#9670;&#160;</a></span>SyncStateDictFromDevice()</h2>
 
@@ -1909,6 +2330,35 @@ template&lt;typename T, typename AccumT&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab7c7a20209a84e2917989a7d844d6366" name="ab7c7a20209a84e2917989a7d844d6366"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7c7a20209a84e2917989a7d844d6366">&#9670;&#160;</a></span>UpdateDownWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::UpdateDownWeights </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Weight update for Wd/bd, called from <a class="el" href="#a8ac0925b64244e47fb2f48839841e569">UpdateWeights()</a> when bPC is on. </p>
 
 </div>
 </div>
@@ -2072,6 +2522,58 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a20ec8be56c5660238aada2937b3ad404" name="a20ec8be56c5660238aada2937b3ad404"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20ec8be56c5660238aada2937b3ad404">&#9670;&#160;</a></span>alphaDisc</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AccumT <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::alphaDisc = AccumT(1)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Weight on the bottom-up errors (scales <span class="tt"><a class="el" href="#a76ea7bfdd77ee411d24c5ea58ae9f3e8" title="This layer&#39;s error buffer, shape [batchSize, size].">e</a></span>). </p>
+
+</div>
+</div>
+<a id="ad9f604a2a43be17388f423ee2639709b" name="ad9f604a2a43be17388f423ee2639709b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9f604a2a43be17388f423ee2639709b">&#9670;&#160;</a></span>alphaGen</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">AccumT <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::alphaGen = AccumT(1)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Weight on the top-down errors. </p>
+
+</div>
+</div>
 <a id="a059e0001671f811cd93cc97824f7ba5b" name="a059e0001671f811cd93cc97824f7ba5b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a059e0001671f811cd93cc97824f7ba5b">&#9670;&#160;</a></span>b</h2>
 
@@ -2147,6 +2649,32 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 </div><div class="memdoc">
 
 <p>Batch size. </p>
+
+</div>
+</div>
+<a id="a4fdad7f5f6f26bd8b6249c14f7a41356" name="a4fdad7f5f6f26bd8b6249c14f7a41356"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fdad7f5f6f26bd8b6249c14f7a41356">&#9670;&#160;</a></span>bd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T* <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::bd = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Top-down bias, length size. </p>
 
 </div>
 </div>
@@ -2227,6 +2755,84 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a05c815a2e8831075f7f5656bac7d9d89" name="a05c815a2e8831075f7f5656bac7d9d89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05c815a2e8831075f7f5656bac7d9d89">&#9670;&#160;</a></span>derivScratchDown</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;AccumT&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::derivScratchDown</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>f'(preactDown). </p>
+
+</div>
+</div>
+<a id="af514b965bb095bf758498b32d9d10f20" name="af514b965bb095bf758498b32d9d10f20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af514b965bb095bf758498b32d9d10f20">&#9670;&#160;</a></span>downActivation</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a> <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::downActivation = <a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61aaac544aacc3615aada24897a215f5046">ActivationType::LINEAR</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Activation of the top-down prediction. </p>
+
+</div>
+</div>
+<a id="affe271bd7d28926b92f52d807913daab" name="affe271bd7d28926b92f52d807913daab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affe271bd7d28926b92f52d807913daab">&#9670;&#160;</a></span>downDelta</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;AccumT&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::downDelta</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>f'(preactDown) * eDown, shape [batchSize, size]. </p>
+
+</div>
+</div>
 <a id="a76ea7bfdd77ee411d24c5ea58ae9f3e8" name="a76ea7bfdd77ee411d24c5ea58ae9f3e8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a76ea7bfdd77ee411d24c5ea58ae9f3e8">&#9670;&#160;</a></span>e</h2>
 
@@ -2250,6 +2856,32 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 </div><div class="memdoc">
 
 <p>This layer's error buffer, shape [batchSize, size]. </p>
+
+</div>
+</div>
+<a id="aa5b19f83d8e7eba5c112a6eb197b1119" name="aa5b19f83d8e7eba5c112a6eb197b1119"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5b19f83d8e7eba5c112a6eb197b1119">&#9670;&#160;</a></span>eDown</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T* <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::eDown = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>alphaGen * (z - muDown), shape [batchSize, size]. </p>
 
 </div>
 </div>
@@ -2383,6 +3015,30 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="ae5ce5cbab5ca2b4215e37b0cd15724e8" name="ae5ce5cbab5ca2b4215e37b0cd15724e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5ce5cbab5ca2b4215e37b0cd15724e8">&#9670;&#160;</a></span>grad_bd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;AccumT&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::grad_bd</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a57e1cea0987177e1a29f9e070972cca8" name="a57e1cea0987177e1a29f9e070972cca8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a57e1cea0987177e1a29f9e070972cca8">&#9670;&#160;</a></span>grad_Psi</h2>
 
@@ -2435,6 +3091,30 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a53abb3a21681304ff9e82bc9d7a37136" name="a53abb3a21681304ff9e82bc9d7a37136"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53abb3a21681304ff9e82bc9d7a37136">&#9670;&#160;</a></span>grad_Wd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;AccumT&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::grad_Wd</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aa849542d305ad4576e03cbe6c6b22285" name="aa849542d305ad4576e03cbe6c6b22285"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa849542d305ad4576e03cbe6c6b22285">&#9670;&#160;</a></span>hostB</h2>
 
@@ -2448,6 +3128,30 @@ template&lt;typename T, typename AccumT = T&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">std::vector&lt;T&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::hostB</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a458b67f505b479a8df4643c7af441715" name="a458b67f505b479a8df4643c7af441715"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a458b67f505b479a8df4643c7af441715">&#9670;&#160;</a></span>hostBd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;T&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::hostBd</td>
         </tr>
       </table>
   </td>
@@ -2496,6 +3200,30 @@ template&lt;typename T, typename AccumT = T&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">std::vector&lt;T&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::hostW</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel mutable">mutable</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af2132ed7fe0d923000e12aed0c32afc2" name="af2132ed7fe0d923000e12aed0c32afc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2132ed7fe0d923000e12aed0c32afc2">&#9670;&#160;</a></span>hostWd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;T&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::hostWd</td>
         </tr>
       </table>
   </td>
@@ -2743,6 +3471,30 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="aed179f708fa1f06918c791ee8130b83f" name="aed179f708fa1f06918c791ee8130b83f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed179f708fa1f06918c791ee8130b83f">&#9670;&#160;</a></span>m_bd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;AccumT&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::m_bd</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a67c97a65866095e7e05c6f9251b07f76" name="a67c97a65866095e7e05c6f9251b07f76"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a67c97a65866095e7e05c6f9251b07f76">&#9670;&#160;</a></span>m_Psi</h2>
 
@@ -2792,6 +3544,30 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 </div><div class="memdoc">
 
 <p>Adam/AdamW first-moment buffer for W. </p>
+
+</div>
+</div>
+<a id="aa68b197f856cc31b4276fb2807d61990" name="aa68b197f856cc31b4276fb2807d61990"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa68b197f856cc31b4276fb2807d61990">&#9670;&#160;</a></span>m_Wd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;AccumT&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::m_Wd</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -2870,6 +3646,32 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 </div><div class="memdoc">
 
 <p>Whether <span class="tt"><a class="el" href="#af866d5aa3f7b5e3501735b208bd37fd3" title="Cached mu, valid when muCacheValid is true.">cachedMu</a></span> holds a valid, up-to-date value. </p>
+
+</div>
+</div>
+<a id="ab1ba777207101b018766b2d9371c742b" name="ab1ba777207101b018766b2d9371c742b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1ba777207101b018766b2d9371c742b">&#9670;&#160;</a></span>muDown</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T* <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::muDown = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Top-down prediction of this layer's z, shape [batchSize, size]. </p>
 
 </div>
 </div>
@@ -2974,6 +3776,32 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 </div><div class="memdoc">
 
 <p>Pre-activation snapshot of mu, see <a class="el" href="classDeep_1_1FullPCLayer.html" title="PC layer with muPC scaling, optional residual connections, and DKP direct feedback,...">FullPCLayer</a>'s own doc comment. </p>
+
+</div>
+</div>
+<a id="a0ebe809b7a92b2b4c205e4e68d76e697" name="a0ebe809b7a92b2b4c205e4e68d76e697"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ebe809b7a92b2b4c205e4e68d76e697">&#9670;&#160;</a></span>preactDown</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T* <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::preactDown = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pre-activation of muDown. </p>
 
 </div>
 </div>
@@ -3187,6 +4015,30 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a61b6bcd6c1dd602b1b458d95bb27fbb0" name="a61b6bcd6c1dd602b1b458d95bb27fbb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61b6bcd6c1dd602b1b458d95bb27fbb0">&#9670;&#160;</a></span>useBidirectional</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::useBidirectional = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a649a8bb4f12e3c3aa129f007b3068a63" name="a649a8bb4f12e3c3aa129f007b3068a63"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a649a8bb4f12e3c3aa129f007b3068a63">&#9670;&#160;</a></span>useCrossEntropy</h2>
 
@@ -3368,6 +4220,30 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a427d2f157c3e5602d219697d06798c20" name="a427d2f157c3e5602d219697d06798c20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a427d2f157c3e5602d219697d06798c20">&#9670;&#160;</a></span>v_bd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;AccumT&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::v_bd</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a2bd9dc17a47455beb36cc746ac63d796" name="a2bd9dc17a47455beb36cc746ac63d796"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2bd9dc17a47455beb36cc746ac63d796">&#9670;&#160;</a></span>v_Psi</h2>
 
@@ -3420,6 +4296,30 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a452b3993b787a54644b577eb4445f77b" name="a452b3993b787a54644b577eb4445f77b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a452b3993b787a54644b577eb4445f77b">&#9670;&#160;</a></span>v_Wd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;AccumT&gt; <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::v_Wd</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ac4bb4eeb6c776a6b34c2ff8a3bcacff3" name="ac4bb4eeb6c776a6b34c2ff8a3bcacff3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac4bb4eeb6c776a6b34c2ff8a3bcacff3">&#9670;&#160;</a></span>W</h2>
 
@@ -3443,6 +4343,32 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 </div><div class="memdoc">
 
 <p>Weight matrix, shape [nextSize, size]. </p>
+
+</div>
+</div>
+<a id="aae078505aeeb72bb4ca034a66c080d07" name="aae078505aeeb72bb4ca034a66c080d07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae078505aeeb72bb4ca034a66c080d07">&#9670;&#160;</a></span>Wd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T* <a class="el" href="classDeep_1_1FullPCLayerT.html">Deep::FullPCLayerT</a>&lt; T, AccumT &gt;::Wd = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Top-down weights, shape [size, nextSize]. </p>
 
 </div>
 </div>

@@ -153,6 +153,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ae46edfcccce5b90eceede8054c4940b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs one settling step on every layer.  <br /></td></tr>
 <tr class="memitem:acccd1a223005083eb9d60f8555fa93b2" id="r_acccd1a223005083eb9d60f8555fa93b2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acccd1a223005083eb9d60f8555fa93b2">UpdateWeights</a> () noexcept</td></tr>
 <tr class="memdesc:acccd1a223005083eb9d60f8555fa93b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies weight updates to every layer.  <br /></td></tr>
+<tr class="memitem:adc6740b664fe384bd3184a238779c41b" id="r_adc6740b664fe384bd3184a238779c41b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adc6740b664fe384bd3184a238779c41b">SetCenterWeights</a> (bool enabled) noexcept</td></tr>
+<tr class="memdesc:adc6740b664fe384bd3184a238779c41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-centers every non-terminal layer's W rows after each <a class="el" href="#acccd1a223005083eb9d60f8555fa93b2" title="Applies weight updates to every layer.">UpdateWeights()</a>. Off by default.  <br /></td></tr>
 <tr class="memitem:a69c0f3cec4ecb379c3deb08fe22354e2" id="r_a69c0f3cec4ecb379c3deb08fe22354e2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a69c0f3cec4ecb379c3deb08fe22354e2">UpdatePrecision</a> () noexcept</td></tr>
 <tr class="memdesc:a69c0f3cec4ecb379c3deb08fe22354e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies precision updates to every layer.  <br /></td></tr>
 <tr class="memitem:a1929fa3dd5b810b349385c6837f5025d" id="r_a1929fa3dd5b810b349385c6837f5025d"><td class="memItemLeft"><a class="el" href="classDeep_1_1ConvPCLayer.html">ConvPCLayer</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a1929fa3dd5b810b349385c6837f5025d">GetTerminalLayer</a> () noexcept</td></tr>
@@ -676,6 +678,33 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Resets the beliefs (z) on every layer. </p>
+
+</div>
+</div>
+<a id="adc6740b664fe384bd3184a238779c41b" name="adc6740b664fe384bd3184a238779c41b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc6740b664fe384bd3184a238779c41b">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::ConvPCNetwork::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#acccd1a223005083eb9d60f8555fa93b2" title="Applies weight updates to every layer.">UpdateWeights()</a>. Off by default. </p>
 
 </div>
 </div>

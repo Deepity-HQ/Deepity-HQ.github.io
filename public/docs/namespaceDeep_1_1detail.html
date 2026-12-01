@@ -137,6 +137,39 @@ Functions</h2></td></tr>
 <tr class="memitem:a933a3b5c4e292bd473c586aeddf9693a template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a933a3b5c4e292bd473c586aeddf9693a">SyncFromDeviceIfSupported</a> (LayerPtr &amp;layerPtr)</td></tr>
 <tr class="memitem:a7c5cf6bc95c11f74b44ee386a7bfbd87" id="r_a7c5cf6bc95c11f74b44ee386a7bfbd87"><td class="memTemplParams" colspan="2">template&lt;typename LayerPtr&gt; </td></tr>
 <tr class="memitem:a7c5cf6bc95c11f74b44ee386a7bfbd87 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7c5cf6bc95c11f74b44ee386a7bfbd87">SyncToDeviceIfSupported</a> (LayerPtr &amp;layerPtr)</td></tr>
+<tr class="memitem:ad67809c4e84d1f3540a545b76df8139f" id="r_ad67809c4e84d1f3540a545b76df8139f"><td class="memTemplParams" colspan="2">template&lt;typename LayerPtr&gt; </td></tr>
+<tr class="memitem:ad67809c4e84d1f3540a545b76df8139f template"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad67809c4e84d1f3540a545b76df8139f">StateBackendOf</a> (const LayerPtr &amp;layerPtr)</td></tr>
+<tr class="memitem:a809ec763837433d59972c012c8e1ca8c" id="r_a809ec763837433d59972c012c8e1ca8c"><td class="memTemplParams" colspan="2">template&lt;typename LayerPtr&gt; </td></tr>
+<tr class="memitem:a809ec763837433d59972c012c8e1ca8c template"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a809ec763837433d59972c012c8e1ca8c">CounterBackendOf</a> (const LayerPtr &amp;layerPtr)</td></tr>
+<tr class="memitem:a8d4be77fd1f147e33cf91de44772da98" id="r_a8d4be77fd1f147e33cf91de44772da98"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a8d4be77fd1f147e33cf91de44772da98">TensorExtent</a> (const std::vector&lt; size_t &gt; &amp;shape, size_t rowStride)</td></tr>
+<tr class="memdesc:a8d4be77fd1f147e33cf91de44772da98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Element count from the first element to the last, rows included.  <br /></td></tr>
+<tr class="memitem:ae9005c9ea64638ea3c7ffbd4c378a2d9" id="r_ae9005c9ea64638ea3c7ffbd4c378a2d9"><td class="memTemplParams" colspan="2">template&lt;typename Descriptor&gt; </td></tr>
+<tr class="memitem:ae9005c9ea64638ea3c7ffbd4c378a2d9 template"><td class="memItemLeft">Descriptor&#160;</td><td class="memItemRight"><a class="el" href="#ae9005c9ea64638ea3c7ffbd4c378a2d9">StagedForSave</a> (<a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *, const Descriptor &amp;tensor, std::vector&lt; std::vector&lt; float &gt; &gt; &amp;)</td></tr>
+<tr class="memdesc:ae9005c9ea64638ea3c7ffbd4c378a2d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Host tensors need no staging.  <br /></td></tr>
+<tr class="memitem:a97a005488c54fdaca8111662d9beb66e" id="r_a97a005488c54fdaca8111662d9beb66e"><td class="memItemLeft"><a class="el" href="structDeep_1_1TensorDescriptor.html">TensorDescriptor</a>&#160;</td><td class="memItemRight"><a class="el" href="#a97a005488c54fdaca8111662d9beb66e">StagedForSave</a> (<a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *dev, const <a class="el" href="structDeep_1_1TensorDescriptor.html">TensorDescriptor</a> &amp;tensor, std::vector&lt; std::vector&lt; float &gt; &gt; &amp;keep)</td></tr>
+<tr class="memdesc:a97a005488c54fdaca8111662d9beb66e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies a device tensor into a host buffer kept alive in <span class="tt">keep</span> and returns a descriptor for it.  <br /></td></tr>
+<tr class="memitem:ae6bbaec00ee4bae7b7211906e85b0787" id="r_ae6bbaec00ee4bae7b7211906e85b0787"><td class="memItemLeft">std::pair&lt; size_t, size_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae6bbaec00ee4bae7b7211906e85b0787">RowsAndWidth</a> (const std::vector&lt; size_t &gt; &amp;shape)</td></tr>
+<tr class="memdesc:ae6bbaec00ee4bae7b7211906e85b0787"><td class="mdescLeft">&#160;</td><td class="mdescRight">Row count implied by <span class="tt">shape</span> (product of every dimension but the last) and that last dimension's own width, for a tensor whose <span class="tt">rowStride</span> differs from it (see <a class="el" href="structDeep_1_1TensorDescriptor.html" title="A named, shaped view into a layer&#39;s weight/bias data, for ModelIO&#39;s save/load (see Layer::GetStateDic...">TensorDescriptor</a>'s own comment).  <br /></td></tr>
+<tr class="memitem:ab8a1d88a970c27911aacaa0462c28f76" id="r_ab8a1d88a970c27911aacaa0462c28f76"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab8a1d88a970c27911aacaa0462c28f76">IsPadded</a> (const std::vector&lt; size_t &gt; &amp;shape, size_t rowStride)</td></tr>
+<tr class="memdesc:ab8a1d88a970c27911aacaa0462c28f76"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the tensor is stored with padding between rows.  <br /></td></tr>
+<tr class="memitem:a9c6c6a9c35b7a2604c31285e8bc058cd" id="r_a9c6c6a9c35b7a2604c31285e8bc058cd"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a9c6c6a9c35b7a2604c31285e8bc058cd">TensorFileName</a> (size_t layer, const std::string &amp;name)</td></tr>
+<tr class="memdesc:a9c6c6a9c35b7a2604c31285e8bc058cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable on-disk name for a layer's state-dict entry ("W" becomes "weight", and so on).  <br /></td></tr>
+<tr class="memitem:afbbd72f2e330d24337e9030e62548276" id="r_afbbd72f2e330d24337e9030e62548276"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#afbbd72f2e330d24337e9030e62548276">LegacyTensorFileName</a> (size_t layer, const std::string &amp;name)</td></tr>
+<tr class="memdesc:afbbd72f2e330d24337e9030e62548276"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name used by files written before the versioned format (0.1.0a8 and earlier).  <br /></td></tr>
+<tr class="memitem:a4ac3e8b53f7dfd2e6714f349e4c8c780" id="r_a4ac3e8b53f7dfd2e6714f349e4c8c780"><td class="memTemplParams" colspan="2">template&lt;typename Descriptor&gt; </td></tr>
+<tr class="memitem:a4ac3e8b53f7dfd2e6714f349e4c8c780 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4ac3e8b53f7dfd2e6714f349e4c8c780">AddTensorPacked</a> (<a class="el" href="classDeep_1_1io_1_1SafeTensorsWriter.html">io::SafeTensorsWriter</a> &amp;writer, std::vector&lt; std::vector&lt; char &gt; &gt; &amp;scratch, const std::string &amp;fileName, const Descriptor &amp;tensor)</td></tr>
+<tr class="memdesc:a4ac3e8b53f7dfd2e6714f349e4c8c780"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds <span class="tt">tensor</span> to <span class="tt">writer</span> under <span class="tt">fileName</span>. Padded rows are packed tight, and types whose on-disk layout differs (4-bit codes) are encoded; both go into <span class="tt">scratch</span>, which must outlive the writer's Write() because the writer keeps pointers.  <br /></td></tr>
+<tr class="memitem:aa6105a0c59619845d8be529334f7b154" id="r_aa6105a0c59619845d8be529334f7b154"><td class="memTemplParams" colspan="2">template&lt;typename Descriptor&gt; </td></tr>
+<tr class="memitem:aa6105a0c59619845d8be529334f7b154 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa6105a0c59619845d8be529334f7b154">ReadTensorInto</a> (const <a class="el" href="classDeep_1_1io_1_1SafeTensorsReader.html">io::SafeTensorsReader</a> &amp;reader, const <a class="el" href="structDeep_1_1io_1_1TensorEntry.html">io::TensorEntry</a> &amp;entry, const std::vector&lt; size_t &gt; &amp;readShape, const Descriptor &amp;tensor)</td></tr>
+<tr class="memdesc:aa6105a0c59619845d8be529334f7b154"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads <span class="tt">entry</span> (whose shape is <span class="tt">readShape</span>) into <span class="tt">tensor</span>, decoding packed types and spreading rows over the tensor's row stride when it is padded.  <br /></td></tr>
+<tr class="memitem:a3183ee566c619fd0f04cefc0e113e960" id="r_a3183ee566c619fd0f04cefc0e113e960"><td class="memTemplParams" colspan="2">template&lt;typename Descriptor&gt; </td></tr>
+<tr class="memitem:a3183ee566c619fd0f04cefc0e113e960 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3183ee566c619fd0f04cefc0e113e960">ReadTensorIntoStaged</a> (<a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *dev, const <a class="el" href="classDeep_1_1io_1_1SafeTensorsReader.html">io::SafeTensorsReader</a> &amp;reader, const <a class="el" href="structDeep_1_1io_1_1TensorEntry.html">io::TensorEntry</a> &amp;entry, const std::vector&lt; size_t &gt; &amp;readShape, const Descriptor &amp;tensor)</td></tr>
+<tr class="memdesc:a3183ee566c619fd0f04cefc0e113e960"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads into <span class="tt">tensor</span>, going through a host buffer and the backend's copy when the tensor is device memory. The buffer starts as the device contents so padding between rows is kept.  <br /></td></tr>
+<tr class="memitem:ad8883960a2b604742214e956593bc878" id="r_ad8883960a2b604742214e956593bc878"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad8883960a2b604742214e956593bc878">ReadTensorIntoStaged</a> (<a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *dev, const <a class="el" href="classDeep_1_1io_1_1SafeTensorsReader.html">io::SafeTensorsReader</a> &amp;reader, const <a class="el" href="structDeep_1_1io_1_1TensorEntry.html">io::TensorEntry</a> &amp;entry, const std::vector&lt; size_t &gt; &amp;readShape, const <a class="el" href="structDeep_1_1TensorDescriptor.html">TensorDescriptor</a> &amp;tensor)</td></tr>
+<tr class="memitem:a47ab36533e1631ea49e252b71fa3a96d" id="r_a47ab36533e1631ea49e252b71fa3a96d"><td class="memTemplParams" colspan="2">template&lt;typename NetworkType&gt; </td></tr>
+<tr class="memitem:a47ab36533e1631ea49e252b71fa3a96d template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a47ab36533e1631ea49e252b71fa3a96d">RequireCheckpointSupport</a> (const NetworkType &amp;net)</td></tr>
+<tr class="memdesc:a47ab36533e1631ea49e252b71fa3a96d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throws unless every layer can describe all of its optimizer state.  <br /></td></tr>
+<tr class="memitem:a5a9061411f2c460c6c41fa1d939642d9" id="r_a5a9061411f2c460c6c41fa1d939642d9"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a5a9061411f2c460c6c41fa1d939642d9">OptimizerTensorName</a> (size_t layer, const std::string &amp;name)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -150,6 +183,41 @@ Variables</h2></td></tr>
 <tr class="memdesc:a3fddbe2c1badb3473bc7f4c65eb8deb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Posit&lt;4,2&gt;'s 8 non-negative magnitude levels (es=2: the widest dynamic range of the three, at the cost of almost no resolution near 1.0 &ndash; only {1, 2} fall between its two widest gaps).  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a4ac3e8b53f7dfd2e6714f349e4c8c780" name="a4ac3e8b53f7dfd2e6714f349e4c8c780"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ac3e8b53f7dfd2e6714f349e4c8c780">&#9670;&#160;</a></span>AddTensorPacked()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Descriptor&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::detail::AddTensorPacked </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classDeep_1_1io_1_1SafeTensorsWriter.html">io::SafeTensorsWriter</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>writer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::vector&lt; char &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>scratch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>fileName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Descriptor &amp;</td>          <td class="paramname"><span class="paramname"><em>tensor</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds <span class="tt">tensor</span> to <span class="tt">writer</span> under <span class="tt">fileName</span>. Padded rows are packed tight, and types whose on-disk layout differs (4-bit codes) are encoded; both go into <span class="tt">scratch</span>, which must outlive the writer's Write() because the writer keeps pointers. </p>
+
+</div>
+</div>
 <a id="af3da503898a70b79185386c34fc3812c" name="af3da503898a70b79185386c34fc3812c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af3da503898a70b79185386c34fc3812c">&#9670;&#160;</a></span>AlignedAllocPortable()</h2>
 
@@ -220,6 +288,25 @@ Variables</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a809ec763837433d59972c012c8e1ca8c" name="a809ec763837433d59972c012c8e1ca8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a809ec763837433d59972c012c8e1ca8c">&#9670;&#160;</a></span>CounterBackendOf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename LayerPtr&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> * Deep::detail::CounterBackendOf </td>
+          <td>(</td>
+          <td class="paramtype">const LayerPtr &amp;</td>          <td class="paramname"><span class="paramname"><em>layerPtr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -301,6 +388,349 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="ab8a1d88a970c27911aacaa0462c28f76" name="ab8a1d88a970c27911aacaa0462c28f76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8a1d88a970c27911aacaa0462c28f76">&#9670;&#160;</a></span>IsPadded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Deep::detail::IsPadded </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; size_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>rowStride</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when the tensor is stored with padding between rows. </p>
+
+</div>
+</div>
+<a id="afbbd72f2e330d24337e9030e62548276" name="afbbd72f2e330d24337e9030e62548276"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbbd72f2e330d24337e9030e62548276">&#9670;&#160;</a></span>LegacyTensorFileName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string Deep::detail::LegacyTensorFileName </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Name used by files written before the versioned format (0.1.0a8 and earlier). </p>
+
+</div>
+</div>
+<a id="a5a9061411f2c460c6c41fa1d939642d9" name="a5a9061411f2c460c6c41fa1d939642d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a9061411f2c460c6c41fa1d939642d9">&#9670;&#160;</a></span>OptimizerTensorName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string Deep::detail::OptimizerTensorName </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa6105a0c59619845d8be529334f7b154" name="aa6105a0c59619845d8be529334f7b154"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6105a0c59619845d8be529334f7b154">&#9670;&#160;</a></span>ReadTensorInto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Descriptor&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::detail::ReadTensorInto </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classDeep_1_1io_1_1SafeTensorsReader.html">io::SafeTensorsReader</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>reader</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structDeep_1_1io_1_1TensorEntry.html">io::TensorEntry</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entry</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; size_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>readShape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Descriptor &amp;</td>          <td class="paramname"><span class="paramname"><em>tensor</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads <span class="tt">entry</span> (whose shape is <span class="tt">readShape</span>) into <span class="tt">tensor</span>, decoding packed types and spreading rows over the tensor's row stride when it is padded. </p>
+
+</div>
+</div>
+<a id="a3183ee566c619fd0f04cefc0e113e960" name="a3183ee566c619fd0f04cefc0e113e960"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3183ee566c619fd0f04cefc0e113e960">&#9670;&#160;</a></span>ReadTensorIntoStaged() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Descriptor&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::detail::ReadTensorIntoStaged </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>dev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classDeep_1_1io_1_1SafeTensorsReader.html">io::SafeTensorsReader</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>reader</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structDeep_1_1io_1_1TensorEntry.html">io::TensorEntry</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entry</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; size_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>readShape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Descriptor &amp;</td>          <td class="paramname"><span class="paramname"><em>tensor</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads into <span class="tt">tensor</span>, going through a host buffer and the backend's copy when the tensor is device memory. The buffer starts as the device contents so padding between rows is kept. </p>
+
+</div>
+</div>
+<a id="ad8883960a2b604742214e956593bc878" name="ad8883960a2b604742214e956593bc878"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8883960a2b604742214e956593bc878">&#9670;&#160;</a></span>ReadTensorIntoStaged() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::detail::ReadTensorIntoStaged </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>dev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classDeep_1_1io_1_1SafeTensorsReader.html">io::SafeTensorsReader</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>reader</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structDeep_1_1io_1_1TensorEntry.html">io::TensorEntry</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>entry</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; size_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>readShape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structDeep_1_1TensorDescriptor.html">TensorDescriptor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>tensor</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a47ab36533e1631ea49e252b71fa3a96d" name="a47ab36533e1631ea49e252b71fa3a96d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47ab36533e1631ea49e252b71fa3a96d">&#9670;&#160;</a></span>RequireCheckpointSupport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NetworkType&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::detail::RequireCheckpointSupport </td>
+          <td>(</td>
+          <td class="paramtype">const NetworkType &amp;</td>          <td class="paramname"><span class="paramname"><em>net</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Throws unless every layer can describe all of its optimizer state. </p>
+
+</div>
+</div>
+<a id="ae6bbaec00ee4bae7b7211906e85b0787" name="ae6bbaec00ee4bae7b7211906e85b0787"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6bbaec00ee4bae7b7211906e85b0787">&#9670;&#160;</a></span>RowsAndWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; size_t, size_t &gt; Deep::detail::RowsAndWidth </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; size_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>shape</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Row count implied by <span class="tt">shape</span> (product of every dimension but the last) and that last dimension's own width, for a tensor whose <span class="tt">rowStride</span> differs from it (see <a class="el" href="structDeep_1_1TensorDescriptor.html" title="A named, shaped view into a layer&#39;s weight/bias data, for ModelIO&#39;s save/load (see Layer::GetStateDic...">TensorDescriptor</a>'s own comment). </p>
+
+</div>
+</div>
+<a id="ae9005c9ea64638ea3c7ffbd4c378a2d9" name="ae9005c9ea64638ea3c7ffbd4c378a2d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9005c9ea64638ea3c7ffbd4c378a2d9">&#9670;&#160;</a></span>StagedForSave() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Descriptor&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">Descriptor Deep::detail::StagedForSave </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Descriptor &amp;</td>          <td class="paramname"><span class="paramname"><em>tensor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::vector&lt; float &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Host tensors need no staging. </p>
+
+</div>
+</div>
+<a id="a97a005488c54fdaca8111662d9beb66e" name="a97a005488c54fdaca8111662d9beb66e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97a005488c54fdaca8111662d9beb66e">&#9670;&#160;</a></span>StagedForSave() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structDeep_1_1TensorDescriptor.html">TensorDescriptor</a> Deep::detail::StagedForSave </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>dev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structDeep_1_1TensorDescriptor.html">TensorDescriptor</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>tensor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::vector&lt; float &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>keep</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copies a device tensor into a host buffer kept alive in <span class="tt">keep</span> and returns a descriptor for it. </p>
+
+</div>
+</div>
+<a id="ad67809c4e84d1f3540a545b76df8139f" name="ad67809c4e84d1f3540a545b76df8139f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad67809c4e84d1f3540a545b76df8139f">&#9670;&#160;</a></span>StateBackendOf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename LayerPtr&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> * Deep::detail::StateBackendOf </td>
+          <td>(</td>
+          <td class="paramtype">const LayerPtr &amp;</td>          <td class="paramname"><span class="paramname"><em>layerPtr</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a933a3b5c4e292bd473c586aeddf9693a" name="a933a3b5c4e292bd473c586aeddf9693a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a933a3b5c4e292bd473c586aeddf9693a">&#9670;&#160;</a></span>SyncFromDeviceIfSupported()</h2>
 
@@ -336,6 +766,68 @@ template&lt;typename LayerPtr&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8d4be77fd1f147e33cf91de44772da98" name="a8d4be77fd1f147e33cf91de44772da98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d4be77fd1f147e33cf91de44772da98">&#9670;&#160;</a></span>TensorExtent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t Deep::detail::TensorExtent </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; size_t &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>rowStride</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Element count from the first element to the last, rows included. </p>
+
+</div>
+</div>
+<a id="a9c6c6a9c35b7a2604c31285e8bc058cd" name="a9c6c6a9c35b7a2604c31285e8bc058cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c6c6a9c35b7a2604c31285e8bc058cd">&#9670;&#160;</a></span>TensorFileName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string Deep::detail::TensorFileName </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable on-disk name for a layer's state-dict entry ("W" becomes "weight", and so on). </p>
 
 </div>
 </div>

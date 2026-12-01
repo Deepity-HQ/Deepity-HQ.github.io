@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['tensor_0',['Tensor',['../classDeep_1_1Tensor.html',1,'Deep']]],
-  ['tensordescriptor_1',['TensorDescriptor',['../structDeep_1_1TensorDescriptor.html',1,'Deep']]],
-  ['tensordescriptort_2',['TensorDescriptorT',['../structDeep_1_1TensorDescriptorT.html',1,'Deep']]],
-  ['timer_3',['Timer',['../classTimer.html',1,'']]]
+  ['posit4_5f0value_0',['Posit4_0Value',['../structDeep_1_1Posit4__0Value.html',1,'Deep']]],
+  ['posit4_5f1value_1',['Posit4_1Value',['../structDeep_1_1Posit4__1Value.html',1,'Deep']]],
+  ['posit4_5f2value_2',['Posit4_2Value',['../structDeep_1_1Posit4__2Value.html',1,'Deep']]],
+  ['profileaccumulator_3',['ProfileAccumulator',['../structDeep_1_1ProfileAccumulator.html',1,'Deep']]],
+  ['profileentry_4',['ProfileEntry',['../structDeep_1_1ProfileEntry.html',1,'Deep']]]
 ];

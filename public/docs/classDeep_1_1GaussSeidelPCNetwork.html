@@ -154,6 +154,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6d253d99aa44ea3ae6935f66b7ad1a02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs ONE full Gauss-Seidel settling step (all three sweeps, in order) across every layer.  <br /></td></tr>
 <tr class="memitem:a377223c31c277b8ea9cf492bcc5077c1" id="r_a377223c31c277b8ea9cf492bcc5077c1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a377223c31c277b8ea9cf492bcc5077c1">UpdateWeights</a> () noexcept</td></tr>
 <tr class="memdesc:a377223c31c277b8ea9cf492bcc5077c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates every non-terminal layer's weights. Called once after the full settling loop completes.  <br /></td></tr>
+<tr class="memitem:a30b30325216ce4ada16ac5949d6e3434" id="r_a30b30325216ce4ada16ac5949d6e3434"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a30b30325216ce4ada16ac5949d6e3434">SetCenterWeights</a> (bool enabled) noexcept</td></tr>
+<tr class="memdesc:a30b30325216ce4ada16ac5949d6e3434"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-centers every non-terminal layer's W rows after each <a class="el" href="#a377223c31c277b8ea9cf492bcc5077c1" title="Updates every non-terminal layer&#39;s weights. Called once after the full settling loop completes.">UpdateWeights()</a>. Off by default.  <br /></td></tr>
 <tr class="memitem:a654381cb93d350ae632d940b2e08d821" id="r_a654381cb93d350ae632d940b2e08d821"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a654381cb93d350ae632d940b2e08d821">ProjectForward</a> () noexcept</td></tr>
 <tr class="memdesc:a654381cb93d350ae632d940b2e08d821"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seeds every hidden layer's z from a genuine forward pass through current weights (ComputePrediction() only, no error/energy side effects). Assumes layers[0] is already clamped.  <br /></td></tr>
 <tr class="memitem:a795672cbea690c6a4039b0f224010d8d" id="r_a795672cbea690c6a4039b0f224010d8d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a795672cbea690c6a4039b0f224010d8d">SetLearningRate</a> (float lr) noexcept</td></tr>
@@ -678,6 +680,33 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Resets each layer's state without touching learned weights. </p>
+
+</div>
+</div>
+<a id="a30b30325216ce4ada16ac5949d6e3434" name="a30b30325216ce4ada16ac5949d6e3434"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30b30325216ce4ada16ac5949d6e3434">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::GaussSeidelPCNetwork::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#a377223c31c277b8ea9cf492bcc5077c1" title="Updates every non-terminal layer&#39;s weights. Called once after the full settling loop completes.">UpdateWeights()</a>. Off by default. </p>
 
 </div>
 </div>

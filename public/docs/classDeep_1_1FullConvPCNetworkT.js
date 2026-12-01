@@ -21,6 +21,7 @@ var classDeep_1_1FullConvPCNetworkT =
     [ "RandomizeWeights", "classDeep_1_1FullConvPCNetworkT.html#afab0ca1b4f2633af9a8949160fa4f515", null ],
     [ "ResetState", "classDeep_1_1FullConvPCNetworkT.html#a374983ba8e55a0cf2a43712e49eb6a6c", null ],
     [ "SetAdamEpsilon", "classDeep_1_1FullConvPCNetworkT.html#a4800aca69ce7b94d2a1ce01b60ddd478", null ],
+    [ "SetCenterWeights", "classDeep_1_1FullConvPCNetworkT.html#aa51087d265ef3c36110200cec21d5266", null ],
     [ "SetFeedbackRate", "classDeep_1_1FullConvPCNetworkT.html#a90996cdbe8a9481039899ce3ac217015", null ],
     [ "SetInferenceRate", "classDeep_1_1FullConvPCNetworkT.html#a33e8817c09a8ff85c5f0b5eeeeb49a72", null ],
     [ "SetLearningRate", "classDeep_1_1FullConvPCNetworkT.html#aa5bbb73d70e7adae79b8173b603e3351", null ],

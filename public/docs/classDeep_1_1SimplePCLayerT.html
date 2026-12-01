@@ -136,6 +136,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ad7b754ecb5343aa456c53159b0bc6630"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the total network energy state, and this layer's outgoing prediction (mu). See <a class="el" href="classDeep_1_1SimplePCLayer.html" title="Predictive Coding layer without precision weighting: the simpler, unweighted-energy counterpart to Di...">SimplePCLayer</a>'s own doc comment.  <br /></td></tr>
 <tr class="memitem:abebd456d4df91001bea3998c333b23e0" id="r_abebd456d4df91001bea3998c333b23e0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abebd456d4df91001bea3998c333b23e0">UpdateState</a> () noexcept</td></tr>
 <tr class="memitem:afc0ad027e186f7ff269a687910775005" id="r_afc0ad027e186f7ff269a687910775005"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afc0ad027e186f7ff269a687910775005">UpdateWeights</a> () noexcept</td></tr>
+<tr class="memitem:aead341d46674f0d097de6a3f92db2dfd" id="r_aead341d46674f0d097de6a3f92db2dfd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aead341d46674f0d097de6a3f92db2dfd">CenterWeights</a> () noexcept</td></tr>
+<tr class="memdesc:aead341d46674f0d097de6a3f92db2dfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtracts each row's mean from W (see <a class="el" href="classDeep_1_1IComputeBackendT.html#a3b8d4085d109dcb17ff2dfb9e8d3a358">IComputeBackend::CenterRows()</a>).  <br /></td></tr>
 <tr class="memitem:ab9a0b5fc1c96761a9436362dddb72d0c" id="r_ab9a0b5fc1c96761a9436362dddb72d0c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab9a0b5fc1c96761a9436362dddb72d0c">ClampState</a> (const std::vector&lt; T &gt; &amp;inputData) noexcept</td></tr>
 <tr class="memitem:ad93c442e37f76e6daeda892dd47f5a04" id="r_ad93c442e37f76e6daeda892dd47f5a04"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad93c442e37f76e6daeda892dd47f5a04">UnclampState</a> () noexcept</td></tr>
 <tr class="memitem:acca3718c34bc6f948bf9c85abb234409" id="r_acca3718c34bc6f948bf9c85abb234409"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#acca3718c34bc6f948bf9c85abb234409">IsClamped</a> () const noexcept</td></tr>
@@ -174,6 +176,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a905a64c5df86b7f57b85dca142d17c91" id="r_a905a64c5df86b7f57b85dca142d17c91"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a905a64c5df86b7f57b85dca142d17c91">GetRequiredElements</a> () const noexcept</td></tr>
 <tr class="memitem:afe0d266ab61a92106617851f4179f304" id="r_afe0d266ab61a92106617851f4179f304"><td class="memTemplParams" colspan="2">template&lt;typename ArenaT&gt; </td></tr>
 <tr class="memitem:afe0d266ab61a92106617851f4179f304 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afe0d266ab61a92106617851f4179f304">BindMemory</a> (ArenaT &amp;arena)</td></tr>
+<tr class="memitem:ae726f080ca555b2ed834911121c970fa" id="r_ae726f080ca555b2ed834911121c970fa"><td class="memItemLeft">std::map&lt; std::string, <a class="el" href="structDeep_1_1TensorDescriptorT.html">TensorDescriptorT</a>&lt; T &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae726f080ca555b2ed834911121c970fa">GetStateDict</a> () const</td></tr>
+<tr class="memitem:afa10d7b7952e1eb924c8168aff1ee579" id="r_afa10d7b7952e1eb924c8168aff1ee579"><td class="memItemLeft">std::map&lt; std::string, <a class="el" href="structDeep_1_1TensorDescriptorT.html">TensorDescriptorT</a>&lt; AccumT &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#afa10d7b7952e1eb924c8168aff1ee579">GetOptimizerStateDict</a> () const</td></tr>
+<tr class="memdesc:afa10d7b7952e1eb924c8168aff1ee579"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adam/AdamW moments (AccumT) for a checkpoint, see <a class="el" href="classDeep_1_1FullPCLayerT.html#ab05bf28b8c6c7ecffd1f9313acccd16f" title="Adam/AdamW moments (AccumT) for a checkpoint, keyed like Layer::GetOptimizerStateDict()....">FullPCLayerT::GetOptimizerStateDict()</a>.  <br /></td></tr>
+<tr class="memitem:ae60864cbe1c050050ca41ae6519f79ee" id="r_ae60864cbe1c050050ca41ae6519f79ee"><td class="memItemLeft">std::map&lt; std::string, int * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae60864cbe1c050050ca41ae6519f79ee">GetOptimizerCounters</a> () const</td></tr>
+<tr class="memitem:a59258683f36f4cb4d4b8c399234eabb9" id="r_a59258683f36f4cb4d4b8c399234eabb9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a59258683f36f4cb4d4b8c399234eabb9">SupportsCheckpoint</a> () const noexcept</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-types" class="groupheader"><a id="pro-types" name="pro-types"></a>
 Protected Types</h2></td></tr>
@@ -426,6 +433,35 @@ template&lt;typename T, typename AccumT&gt; </div>
 </div><div class="memdoc">
 
 <p>Calculates the total network energy state, and this layer's outgoing prediction (mu). See <a class="el" href="classDeep_1_1SimplePCLayer.html" title="Predictive Coding layer without precision weighting: the simpler, unweighted-energy counterpart to Di...">SimplePCLayer</a>'s own doc comment. </p>
+
+</div>
+</div>
+<a id="aead341d46674f0d097de6a3f92db2dfd" name="aead341d46674f0d097de6a3f92db2dfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aead341d46674f0d097de6a3f92db2dfd">&#9670;&#160;</a></span>CenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDeep_1_1SimplePCLayerT.html">Deep::SimplePCLayerT</a>&lt; T, AccumT &gt;::CenterWeights </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Subtracts each row's mean from W (see <a class="el" href="classDeep_1_1IComputeBackendT.html#a3b8d4085d109dcb17ff2dfb9e8d3a358">IComputeBackend::CenterRows()</a>). </p>
 
 </div>
 </div>
@@ -923,6 +959,46 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="ae60864cbe1c050050ca41ae6519f79ee" name="ae60864cbe1c050050ca41ae6519f79ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae60864cbe1c050050ca41ae6519f79ee">&#9670;&#160;</a></span>GetOptimizerCounters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt; std::string, int * &gt; <a class="el" href="classDeep_1_1SimplePCLayerT.html">Deep::SimplePCLayerT</a>&lt; T, AccumT &gt;::GetOptimizerCounters </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afa10d7b7952e1eb924c8168aff1ee579" name="afa10d7b7952e1eb924c8168aff1ee579"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa10d7b7952e1eb924c8168aff1ee579">&#9670;&#160;</a></span>GetOptimizerStateDict()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt; std::string, <a class="el" href="structDeep_1_1TensorDescriptorT.html">TensorDescriptorT</a>&lt; AccumT &gt; &gt; <a class="el" href="classDeep_1_1SimplePCLayerT.html">Deep::SimplePCLayerT</a>&lt; T, AccumT &gt;::GetOptimizerStateDict </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adam/AdamW moments (AccumT) for a checkpoint, see <a class="el" href="classDeep_1_1FullPCLayerT.html#ab05bf28b8c6c7ecffd1f9313acccd16f" title="Adam/AdamW moments (AccumT) for a checkpoint, keyed like Layer::GetOptimizerStateDict()....">FullPCLayerT::GetOptimizerStateDict()</a>. </p>
+
+</div>
+</div>
 <a id="af8e7505b87e92ce767d9bd7f03db7601" name="af8e7505b87e92ce767d9bd7f03db7601"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af8e7505b87e92ce767d9bd7f03db7601">&#9670;&#160;</a></span>GetOutputSize()</h2>
 
@@ -973,6 +1049,25 @@ template&lt;typename T, typename AccumT&gt; </div>
 <span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
   </tr>
 </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae726f080ca555b2ed834911121c970fa" name="ae726f080ca555b2ed834911121c970fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae726f080ca555b2ed834911121c970fa">&#9670;&#160;</a></span>GetStateDict()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt; std::string, <a class="el" href="structDeep_1_1TensorDescriptorT.html">TensorDescriptorT</a>&lt; T &gt; &gt; <a class="el" href="classDeep_1_1SimplePCLayerT.html">Deep::SimplePCLayerT</a>&lt; T, AccumT &gt;::GetStateDict </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
 </div><div class="memdoc">
 
 </div>
@@ -1348,6 +1443,33 @@ template&lt;typename T, typename AccumT = T&gt; </div>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a></td>          <td class="paramname"><span class="paramname"><em>o</em></span></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a59258683f36f4cb4d4b8c399234eabb9" name="a59258683f36f4cb4d4b8c399234eabb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59258683f36f4cb4d4b8c399234eabb9">&#9670;&#160;</a></span>SupportsCheckpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classDeep_1_1SimplePCLayerT.html">Deep::SimplePCLayerT</a>&lt; T, AccumT &gt;::SupportsCheckpoint </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>

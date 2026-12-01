@@ -16,6 +16,7 @@ var classDeep_1_1ConvPCNetwork =
     [ "ProjectForward", "classDeep_1_1ConvPCNetwork.html#aefb27c7dd220b81e2c1a2f61b15a3d28", null ],
     [ "RandomizeWeights", "classDeep_1_1ConvPCNetwork.html#a94b7755d9d100a53b89b9bbac526ead5", null ],
     [ "ResetState", "classDeep_1_1ConvPCNetwork.html#aedc52b9889272cf4d04ad3d51541c122", null ],
+    [ "SetCenterWeights", "classDeep_1_1ConvPCNetwork.html#adc6740b664fe384bd3184a238779c41b", null ],
     [ "SetOptimizer", "classDeep_1_1ConvPCNetwork.html#a8cdce9a22cade5f37c8afb8377fb4e3c", null ],
     [ "TrainStep", "classDeep_1_1ConvPCNetwork.html#a96f7fdb1fd4e28f9796f7961473aab0e", null ],
     [ "TrainStepWithProjection", "classDeep_1_1ConvPCNetwork.html#a31ffd277b80e5adf89b9bdc0e4a592af", null ],

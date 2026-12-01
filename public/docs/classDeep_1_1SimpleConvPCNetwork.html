@@ -153,6 +153,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aa80fdd047f62146ce20c3b7e6817e3c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs one settling step on every layer.  <br /></td></tr>
 <tr class="memitem:a948d0ac6578e5aaacb825538a7ba1870" id="r_a948d0ac6578e5aaacb825538a7ba1870"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a948d0ac6578e5aaacb825538a7ba1870">UpdateWeights</a> () noexcept</td></tr>
 <tr class="memdesc:a948d0ac6578e5aaacb825538a7ba1870"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls <a class="el" href="#a948d0ac6578e5aaacb825538a7ba1870" title="Calls UpdateWeights() on every layer except the terminal one (each layer&#39;s own UpdateWeights() is als...">UpdateWeights()</a> on every layer except the terminal one (each layer's own <a class="el" href="#a948d0ac6578e5aaacb825538a7ba1870" title="Calls UpdateWeights() on every layer except the terminal one (each layer&#39;s own UpdateWeights() is als...">UpdateWeights()</a> is also self-guarded against outChannels==0, so this is belt-and-suspenders).  <br /></td></tr>
+<tr class="memitem:ad0f443ba6e954d73c60bfc10147fcc39" id="r_ad0f443ba6e954d73c60bfc10147fcc39"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad0f443ba6e954d73c60bfc10147fcc39">SetCenterWeights</a> (bool enabled) noexcept</td></tr>
+<tr class="memdesc:ad0f443ba6e954d73c60bfc10147fcc39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-centers every non-terminal layer's W rows after each <a class="el" href="#a948d0ac6578e5aaacb825538a7ba1870" title="Calls UpdateWeights() on every layer except the terminal one (each layer&#39;s own UpdateWeights() is als...">UpdateWeights()</a>. Off by default.  <br /></td></tr>
 <tr class="memitem:ad8051973a1f7dd181fdcf76138e4d881" id="r_ad8051973a1f7dd181fdcf76138e4d881"><td class="memItemLeft"><a class="el" href="classDeep_1_1SimpleConvPCLayer.html">SimpleConvPCLayer</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad8051973a1f7dd181fdcf76138e4d881">GetTerminalLayer</a> () noexcept</td></tr>
 <tr class="memdesc:ad8051973a1f7dd181fdcf76138e4d881"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the last layer (outChannels==0, the terminal one).  <br /></td></tr>
 <tr class="memitem:ab0e18d07aa688ebfe695d5a7afef0348" id="r_ab0e18d07aa688ebfe695d5a7afef0348"><td class="memItemLeft">const auto &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab0e18d07aa688ebfe695d5a7afef0348">GetLayers</a> () const noexcept</td></tr>
@@ -673,6 +675,33 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Resets the beliefs (z) on every layer. </p>
+
+</div>
+</div>
+<a id="ad0f443ba6e954d73c60bfc10147fcc39" name="ad0f443ba6e954d73c60bfc10147fcc39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0f443ba6e954d73c60bfc10147fcc39">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::SimpleConvPCNetwork::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#a948d0ac6578e5aaacb825538a7ba1870" title="Calls UpdateWeights() on every layer except the terminal one (each layer&#39;s own UpdateWeights() is als...">UpdateWeights()</a>. Off by default. </p>
 
 </div>
 </div>

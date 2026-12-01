@@ -153,8 +153,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a046a8cbc695f2c1de78f0d3762d2f86a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Phase 0's final step: computes the terminal layer's error alone, producing a real, non-zero epsilon_L.  <br /></td></tr>
 <tr class="memitem:a01f7c422f08bd0564224c4f06404c809" id="r_a01f7c422f08bd0564224c4f06404c809"><td class="memItemLeft">AccumT&#160;</td><td class="memItemRight"><a class="el" href="#a01f7c422f08bd0564224c4f06404c809">Step</a> (bool needEnergy=true) noexcept</td></tr>
 <tr class="memdesc:a01f7c422f08bd0564224c4f06404c809"><td class="mdescLeft">&#160;</td><td class="mdescRight">Phase 2: runs one ordinary PC settling step (CalculateState() + UpdateState()) across every layer.  <br /></td></tr>
+<tr class="memitem:a01eea2550dd59a8217fde12944f696e9" id="r_a01eea2550dd59a8217fde12944f696e9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a01eea2550dd59a8217fde12944f696e9">SetCenterWeights</a> (bool enabled) noexcept</td></tr>
+<tr class="memdesc:a01eea2550dd59a8217fde12944f696e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Phase 3: updates every non-terminal layer's W and Psi.  <br /></td></tr>
 <tr class="memitem:a639f43b3d4f36b68fcafe097cb8dd0e8" id="r_a639f43b3d4f36b68fcafe097cb8dd0e8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a639f43b3d4f36b68fcafe097cb8dd0e8">UpdateWeights</a> () noexcept</td></tr>
-<tr class="memdesc:a639f43b3d4f36b68fcafe097cb8dd0e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Phase 3: updates every non-terminal layer's W and Psi.  <br /></td></tr>
 <tr class="memitem:a4fdb0e4dbbd5a1e85c22ef8d53a00a66" id="r_a4fdb0e4dbbd5a1e85c22ef8d53a00a66"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4fdb0e4dbbd5a1e85c22ef8d53a00a66">SetOptimizer</a> (<a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a> o) noexcept</td></tr>
 <tr class="memitem:afbee85996aabfc8d2e54f7afa30580ff" id="r_afbee85996aabfc8d2e54f7afa30580ff"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afbee85996aabfc8d2e54f7afa30580ff">SetPsiOptimizer</a> (<a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a> o) noexcept</td></tr>
 <tr class="memitem:aba05b63e3ba43459d99947b70599df9e" id="r_aba05b63e3ba43459d99947b70599df9e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aba05b63e3ba43459d99947b70599df9e">SetLearningRate</a> (AccumT lr) noexcept</td></tr>
@@ -746,6 +747,36 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a01eea2550dd59a8217fde12944f696e9" name="a01eea2550dd59a8217fde12944f696e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01eea2550dd59a8217fde12944f696e9">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDeep_1_1DirectKPPCNetworkT.html">Deep::DirectKPPCNetworkT</a>&lt; T, AccumT &gt;::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Phase 3: updates every non-terminal layer's W and Psi. </p>
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#a639f43b3d4f36b68fcafe097cb8dd0e8">UpdateWeights()</a>. Off by default. </p>
+
+</div>
+</div>
 <a id="a3933c8880a16cb6f8e4a40b39252c407" name="a3933c8880a16cb6f8e4a40b39252c407"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3933c8880a16cb6f8e4a40b39252c407">&#9670;&#160;</a></span>SetFeedbackRate()</h2>
 
@@ -951,8 +982,6 @@ template&lt;typename T, typename AccumT = T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Phase 3: updates every non-terminal layer's W and Psi. </p>
 
 </div>
 </div>

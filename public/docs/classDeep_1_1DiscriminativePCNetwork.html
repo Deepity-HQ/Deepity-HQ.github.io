@@ -157,6 +157,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ab4b28b777621923bec73aa1429548d0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates each layer's state.  <br /></td></tr>
 <tr class="memitem:aaad5c950048825e4795ac73c23b218a2" id="r_aaad5c950048825e4795ac73c23b218a2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aaad5c950048825e4795ac73c23b218a2">UpdateWeights</a> ()</td></tr>
 <tr class="memdesc:aaad5c950048825e4795ac73c23b218a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates each layer's weights.  <br /></td></tr>
+<tr class="memitem:a71dc80be2580aa65c89a106e90182bba" id="r_a71dc80be2580aa65c89a106e90182bba"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a71dc80be2580aa65c89a106e90182bba">SetCenterWeights</a> (bool enabled) noexcept</td></tr>
+<tr class="memdesc:a71dc80be2580aa65c89a106e90182bba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-centers every non-terminal layer's W rows after each <a class="el" href="#aaad5c950048825e4795ac73c23b218a2" title="Updates each layer&#39;s weights.">UpdateWeights()</a>. Off by default.  <br /></td></tr>
 <tr class="memitem:ab02e9d1cfe73dc69dda7939127675353" id="r_ab02e9d1cfe73dc69dda7939127675353"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab02e9d1cfe73dc69dda7939127675353">UpdatePrecision</a> ()</td></tr>
 <tr class="memdesc:ab02e9d1cfe73dc69dda7939127675353"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates each layer's precision weighting.  <br /></td></tr>
 <tr class="memitem:aa290dddfa4068d77c53ef27f79ef792d" id="r_aa290dddfa4068d77c53ef27f79ef792d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa290dddfa4068d77c53ef27f79ef792d">ProjectForward</a> () noexcept</td></tr>
@@ -185,10 +187,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ac234beb279bfd8ffa13e374624ba790a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a complete training step (clamp, settle, update, unclamp).  <br /></td></tr>
 <tr class="memitem:a4b9bfb6b75743cb26253f4c0ed2451e8" id="r_a4b9bfb6b75743cb26253f4c0ed2451e8"><td class="memItemLeft">std::vector&lt; float &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4b9bfb6b75743cb26253f4c0ed2451e8">Predict</a> (const std::vector&lt; float &gt; &amp;x, int inferenceSteps)</td></tr>
 <tr class="memdesc:a4b9bfb6b75743cb26253f4c0ed2451e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a forward prediction pass (clamp, settle, read).  <br /></td></tr>
-<tr class="memitem:a4439ed71ceda4eb341c801ec5c17b65f" id="r_a4439ed71ceda4eb341c801ec5c17b65f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4439ed71ceda4eb341c801ec5c17b65f">Save</a> (const std::string &amp;filename) const noexcept</td></tr>
-<tr class="memdesc:a4439ed71ceda4eb341c801ec5c17b65f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves the network's learned parameters to disk.  <br /></td></tr>
-<tr class="memitem:a897d0a5bea0b22c1634ae5338cb11b72" id="r_a897d0a5bea0b22c1634ae5338cb11b72"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a897d0a5bea0b22c1634ae5338cb11b72">Load</a> (const std::string &amp;filename) noexcept</td></tr>
-<tr class="memdesc:a897d0a5bea0b22c1634ae5338cb11b72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the network's learned parameters from disk.  <br /></td></tr>
+<tr class="memitem:a874b72294003ddb24a4fe5e08e68c7ab" id="r_a874b72294003ddb24a4fe5e08e68c7ab"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a874b72294003ddb24a4fe5e08e68c7ab">Save</a> (const std::string &amp;filename) const</td></tr>
+<tr class="memdesc:a874b72294003ddb24a4fe5e08e68c7ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves the network's learned parameters to disk.  <br /></td></tr>
+<tr class="memitem:a476e6fdd0ffc481439a28a40547ac1cd" id="r_a476e6fdd0ffc481439a28a40547ac1cd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a476e6fdd0ffc481439a28a40547ac1cd">Load</a> (const std::string &amp;filename)</td></tr>
+<tr class="memdesc:a476e6fdd0ffc481439a28a40547ac1cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads the network's learned parameters from disk.  <br /></td></tr>
 <tr class="memitem:a2883834ad1affdadafae000829c025d8" id="r_a2883834ad1affdadafae000829c025d8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2883834ad1affdadafae000829c025d8">Compile</a> ()</td></tr>
 <tr class="memdesc:a2883834ad1affdadafae000829c025d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sums every layer's required float count into a single contiguous arena and binds each layer into it. Call after all <a class="el" href="#a671f20780865ad65050178fc8852cd6d" title="Adds a layer to the network, using raw activation function pointers, converted to their equivalent Ac...">AddLayer()</a>/SetOptimizer() calls, before <a class="el" href="#a5f62c8cc4c8971fe969b41530d4370d6" title="Randomizes the weights of each layer.">RandomizeWeights()</a>.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -635,14 +637,11 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="a897d0a5bea0b22c1634ae5338cb11b72" name="a897d0a5bea0b22c1634ae5338cb11b72"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a897d0a5bea0b22c1634ae5338cb11b72">&#9670;&#160;</a></span>Load()</h2>
+<a id="a476e6fdd0ffc481439a28a40547ac1cd" name="a476e6fdd0ffc481439a28a40547ac1cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a476e6fdd0ffc481439a28a40547ac1cd">&#9670;&#160;</a></span>Load()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool Deep::DiscriminativePCNetwork::Load </td>
@@ -651,11 +650,6 @@ Friends</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>Loads the network's learned parameters from disk. </p>
@@ -867,14 +861,11 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="a4439ed71ceda4eb341c801ec5c17b65f" name="a4439ed71ceda4eb341c801ec5c17b65f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4439ed71ceda4eb341c801ec5c17b65f">&#9670;&#160;</a></span>Save()</h2>
+<a id="a874b72294003ddb24a4fe5e08e68c7ab" name="a874b72294003ddb24a4fe5e08e68c7ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a874b72294003ddb24a4fe5e08e68c7ab">&#9670;&#160;</a></span>Save()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool Deep::DiscriminativePCNetwork::Save </td>
@@ -883,11 +874,6 @@ Friends</h2></td></tr>
           <td> const</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>Saves the network's learned parameters to disk. </p>
@@ -898,6 +884,33 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True on success, false otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a71dc80be2580aa65c89a106e90182bba" name="a71dc80be2580aa65c89a106e90182bba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71dc80be2580aa65c89a106e90182bba">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::DiscriminativePCNetwork::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#aaad5c950048825e4795ac73c23b218a2" title="Updates each layer&#39;s weights.">UpdateWeights()</a>. Off by default. </p>
 
 </div>
 </div>

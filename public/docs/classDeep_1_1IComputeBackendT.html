@@ -147,6 +147,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ae75d1371f38e923c053c9238734b609e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zero-fills <span class="tt">numElements</span> elements of T starting at <span class="tt">ptr</span>.  <br /></td></tr>
 <tr class="memitem:aba1b71cb0713dc8760f747dcf73510b2" id="r_aba1b71cb0713dc8760f747dcf73510b2"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#aba1b71cb0713dc8760f747dcf73510b2">Copy</a> (T *dst, const T *src, size_t numElements) noexcept=0</td></tr>
 <tr class="memdesc:aba1b71cb0713dc8760f747dcf73510b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies <span class="tt">numElements</span> elements of T from <span class="tt">src</span> to <span class="tt">dst</span>, both on this backend's own device.  <br /></td></tr>
+<tr class="memitem:a0bda3c482bd538056580c97a500d4403" id="r_a0bda3c482bd538056580c97a500d4403"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a0bda3c482bd538056580c97a500d4403">Copy2D</a> (T *dst, size_t dstStride, const T *src, size_t srcStride, size_t rows, size_t cols) noexcept</td></tr>
+<tr class="memdesc:a0bda3c482bd538056580c97a500d4403"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies a rows x cols block of T, where dst and src may use different row strides (e.g. copying into a padded-wider buffer). Default: one <a class="el" href="#aba1b71cb0713dc8760f747dcf73510b2" title="Copies numElements elements of T from src to dst, both on this backend&#39;s own device.">Copy()</a> call per row; <a class="el" href="classDeep_1_1CUDABackend.html" title="CUDA implementation of IComputeBackend: device kernels for elementwise ops, cuBLAS for GEMM,...">CUDABackend</a> overrides this with a single cudaMemcpy2DAsync() instead of one kernel launch per row.  <br /></td></tr>
 <tr class="memitem:a00bee4e42ed5a952d6807885f9a5c7c1" id="r_a00bee4e42ed5a952d6807885f9a5c7c1"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a00bee4e42ed5a952d6807885f9a5c7c1">CopyFromHost</a> (T *deviceDst, const T *hostSrc, size_t numElements) noexcept=0</td></tr>
 <tr class="memdesc:a00bee4e42ed5a952d6807885f9a5c7c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies <span class="tt">numElements</span> elements of T from a host buffer into a device buffer.  <br /></td></tr>
 <tr class="memitem:a7bf2e88e2165fcb1fcf052ad23e2abad" id="r_a7bf2e88e2165fcb1fcf052ad23e2abad"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a7bf2e88e2165fcb1fcf052ad23e2abad">CopyToHost</a> (T *hostDst, const T *deviceSrc, size_t numElements) noexcept=0</td></tr>
@@ -157,6 +159,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a9aa2e8423d0e0cacae6249e62afe9984"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills <span class="tt">n</span> elements with samples from a uniform distribution over [min, max).  <br /></td></tr>
 <tr class="memitem:a71209e26c49d04539280ba56bdda9cef" id="r_a71209e26c49d04539280ba56bdda9cef"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a71209e26c49d04539280ba56bdda9cef">PrepareForBatchSize</a> (size_t batchSize) noexcept=0</td></tr>
 <tr class="memdesc:a71209e26c49d04539280ba56bdda9cef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call once, before the first <a class="el" href="#a1ffd07f8278cbdca5072f55cf2b7b9fb" title="Starts recording subsequent backend calls into a replayable graph instead of executing them immediate...">BeginGraphCapture()</a>, for any backend that needs to prepare batch-size-dependent state.  <br /></td></tr>
+<tr class="memitem:afc055dee01279f72a295ebd65dd4d213" id="r_afc055dee01279f72a295ebd65dd4d213"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#afc055dee01279f72a295ebd65dd4d213">PrewarmBatchedGemmScratch</a> (size_t batchCount) noexcept=0</td></tr>
+<tr class="memdesc:afc055dee01279f72a295ebd65dd4d213"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call once, before the first <a class="el" href="#a1ffd07f8278cbdca5072f55cf2b7b9fb" title="Starts recording subsequent backend calls into a replayable graph instead of executing them immediate...">BeginGraphCapture()</a>, for any backend whose <a class="el" href="#a296d7723aa270f7cd8be87372072b4c0" title="Same operation as MatMul(), but performs batchCount independent GEMMs in one call,...">MatMulBatched()</a> needs device/pinned scratch sized to <code class="param">batchCount</code> layers. Device and pinned-host allocation (cudaMalloc/ cudaMallocHost) aren't capturable operations; without this, a backend that grows its scratch lazily on first use would try to do so mid-capture, on whichever call happens to need it first, and fail. No-op (returns true) on a backend with no such scratch.  <br /></td></tr>
+<tr class="memitem:a0530c3d452fde280911a6a7948b1cd19" id="r_a0530c3d452fde280911a6a7948b1cd19"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a0530c3d452fde280911a6a7948b1cd19">PrewarmGroupedGemmScratch</a> (bool transA, bool transB, int M, int N, int K, int64_t lda, int64_t ldb, int64_t ldc, size_t batchCount) noexcept=0</td></tr>
+<tr class="memdesc:a0530c3d452fde280911a6a7948b1cd19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call once per distinct <a class="el" href="#a296d7723aa270f7cd8be87372072b4c0" title="Same operation as MatMul(), but performs batchCount independent GEMMs in one call,...">MatMulBatched()</a> shape a network will ever use, before that network's first <a class="el" href="#a1ffd07f8278cbdca5072f55cf2b7b9fb" title="Starts recording subsequent backend calls into a replayable graph instead of executing them immediate...">BeginGraphCapture()</a> &ndash; same capture-safety reasoning as <a class="el" href="#afc055dee01279f72a295ebd65dd4d213" title="Call once, before the first BeginGraphCapture(), for any backend whose MatMulBatched() needs device/p...">PrewarmBatchedGemmScratch()</a> just above, for a backend whose batched fast path needs its OWN separate device-side metadata/workspace scratch sized up front (e.g. a Grouped GEMM's per-item problem-size array and solver workspace, which depend on the shape (M,N,K,lda,ldb,ldc), not just batchCount). No-op (returns true) on a backend with no such scratch.  <br /></td></tr>
 <tr class="memitem:a9f4449330235bf31cdc8ee0ea6d7e415" id="r_a9f4449330235bf31cdc8ee0ea6d7e415"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a9f4449330235bf31cdc8ee0ea6d7e415">MatMul</a> (bool transA, bool transB, int M, int N, int K, AccumT alpha, const T *A, int lda, const T *B, int ldb, AccumT beta, T *C, int ldc) noexcept=0</td></tr>
 <tr class="memdesc:a9f4449330235bf31cdc8ee0ea6d7e415"><td class="mdescLeft">&#160;</td><td class="mdescRight">C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching transX is true).  <br /></td></tr>
 <tr class="memitem:a522ab500d2310581971471f6274be6c2" id="r_a522ab500d2310581971471f6274be6c2"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a522ab500d2310581971471f6274be6c2">MatMulAccum</a> (bool transA, bool transB, int M, int N, int K, AccumT alpha, const T *A, int lda, const T *B, int ldb, AccumT beta, AccumT *C, int ldc) noexcept=0</td></tr>
@@ -165,8 +171,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a1088d32a76576d1d47cb79a838fc2426"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same operation as <a class="el" href="#a522ab500d2310581971471f6274be6c2" title="Same operation as MatMul(), but writes into an AccumT* buffer instead of T*.">MatMulAccum()</a>, but A is already AccumT* instead of T*. Only B decodes from T; A is used as-is.  <br /></td></tr>
 <tr class="memitem:a1dbabde1ef857f36fa740d5b06833de4" id="r_a1dbabde1ef857f36fa740d5b06833de4"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a1dbabde1ef857f36fa740d5b06833de4">SetAllowTF32</a> (bool allow) noexcept=0</td></tr>
 <tr class="memdesc:a1dbabde1ef857f36fa740d5b06833de4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <a class="el" href="#a9f4449330235bf31cdc8ee0ea6d7e415" title="C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching...">MatMul()</a> may use TF32 instead of full FP32 on tensor cores. <a class="el" href="classDeep_1_1CUDABackend.html" title="CUDA implementation of IComputeBackend: device kernels for elementwise ops, cuBLAS for GEMM,...">CUDABackend</a> only; a no-op on <a class="el" href="classDeep_1_1CPUBackend.html" title="CPU implementation of IComputeBackend: SIMD (via Activations.h) for elementwise ops,...">CPUBackend</a>. Defaults to allowed. Turn off before a finite-difference gradient check, where TF32's reduced precision can mask or fail the check.  <br /></td></tr>
+<tr class="memitem:a296d7723aa270f7cd8be87372072b4c0" id="r_a296d7723aa270f7cd8be87372072b4c0"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a296d7723aa270f7cd8be87372072b4c0">MatMulBatched</a> (bool transA, bool transB, int M, int N, int K, AccumT alpha, const T *const *A_array, int lda, const T *const *B_array, int ldb, AccumT beta, T *const *C_array, int ldc, int batchCount) noexcept</td></tr>
+<tr class="memdesc:a296d7723aa270f7cd8be87372072b4c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same operation as <a class="el" href="#a9f4449330235bf31cdc8ee0ea6d7e415" title="C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching...">MatMul()</a>, but performs <span class="tt">batchCount</span> independent GEMMs in one call, all sharing transA/transB/M/N/K/ alpha/beta/lda/ldb/ldc, each with its own A/B/C pointer. Exists so a caller with many same-shaped, cross-layer-independent GEMMs (one per layer in a network, say) can dispatch them as a single batched call instead of issuing <span class="tt">batchCount</span> separate <a class="el" href="#a9f4449330235bf31cdc8ee0ea6d7e415" title="C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching...">MatMul()</a> calls &ndash; which matters because, unlike <a class="el" href="#a9f4449330235bf31cdc8ee0ea6d7e415" title="C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching...">MatMul()</a> itself, nothing above this promises those calls are safe to simply parallelize with an outer thread loop (see <a class="el" href="DirectKPPCNetwork_8cpp.html">DirectKPPCNetwork.cpp</a>'s ForceSingleThreadedBlas() for why: this backend's own BLAS build can share a thread pool with such a loop and deadlock).  <br /></td></tr>
 <tr class="memitem:a4f84101640b86ed893d1cc99b1643ce3" id="r_a4f84101640b86ed893d1cc99b1643ce3"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a4f84101640b86ed893d1cc99b1643ce3">SumRows</a> (T *dst, const T *src, size_t batchSize, size_t width) noexcept=0</td></tr>
 <tr class="memdesc:a4f84101640b86ed893d1cc99b1643ce3"><td class="mdescLeft">&#160;</td><td class="mdescRight">dst[j] = sum over b in [0,batchSize) of src[b*width + j], for all j in [0,width).  <br /></td></tr>
+<tr class="memitem:a47aa053ea8d3d5b2316334e46ca5bdba" id="r_a47aa053ea8d3d5b2316334e46ca5bdba"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a47aa053ea8d3d5b2316334e46ca5bdba">SumRowsBatched</a> (T *dst, const T *src, size_t batchSize, size_t width, size_t numLayers) noexcept=0</td></tr>
+<tr class="memdesc:a47aa053ea8d3d5b2316334e46ca5bdba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <a class="el" href="#a4f84101640b86ed893d1cc99b1643ce3" title="dst[j] = sum over b in [0,batchSize) of src[b*width + j], for all j in [0,width).">SumRows()</a>, but fused across numLayers independent (dst,src) pairs in one call: dst[l*width + j] = sum over b in [0,batchSize) of src[l*batchSize*width + b*width + j], for every l in [0,numLayers) and j in [0,width). Equivalent to calling SumRows(dst + l*width, src + l*batchSize*width, batchSize, width) for l in [0,numLayers), but as one dispatch instead of numLayers separate ones &ndash; see <a class="el" href="#a15027b271efbf2e4766bc3f17069636a" title="Same as AddBiasBroadcast(), but fused across numLayers independent (buf,bias) pairs in one call: buf[...">AddBiasBroadcastBatched()</a>'s own comment on why a per-layer C++ loop around this becomes launch-overhead-bound well before any realistic network depth.  <br /></td></tr>
 <tr class="memitem:af792f36341fb60b95b7ea159852074e6" id="r_af792f36341fb60b95b7ea159852074e6"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#af792f36341fb60b95b7ea159852074e6">SumRowsAccum</a> (AccumT *dst, const T *src, size_t batchSize, size_t width) noexcept=0</td></tr>
 <tr class="memdesc:af792f36341fb60b95b7ea159852074e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same operation as <a class="el" href="#a4f84101640b86ed893d1cc99b1643ce3" title="dst[j] = sum over b in [0,batchSize) of src[b*width + j], for all j in [0,width).">SumRows()</a>, but writes into an AccumT* buffer instead of T*.  <br /></td></tr>
 <tr class="memitem:a0f9824685ed74c1961f9a19e82964147" id="r_a0f9824685ed74c1961f9a19e82964147"><td class="memItemLeft">virtual AccumT&#160;</td><td class="memItemRight"><a class="el" href="#a0f9824685ed74c1961f9a19e82964147">Sum</a> (const T *buf, size_t n) noexcept=0</td></tr>
@@ -181,6 +191,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a22f310a764249e20e32e2d20344554da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same operation as <a class="el" href="#a7cc1bd484d8ef0d88f14a0cd2fba3ef8" title="y[i] += alpha * x[i] for all i in [0, n), the standard AXPY.">AxpyInto()</a>, but x is AccumT* instead of T*.  <br /></td></tr>
 <tr class="memitem:a08eb564472210d4cb2987f40611bf136" id="r_a08eb564472210d4cb2987f40611bf136"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a08eb564472210d4cb2987f40611bf136">AddBiasBroadcast</a> (T *buf, const T *bias, size_t batchSize, size_t width) noexcept=0</td></tr>
 <tr class="memdesc:a08eb564472210d4cb2987f40611bf136"><td class="mdescLeft">&#160;</td><td class="mdescRight">buf[row*width + col] += bias[col] for every row in [0,batchSize) and col in [0,width): broadcasts a per-column bias across every row.  <br /></td></tr>
+<tr class="memitem:a15027b271efbf2e4766bc3f17069636a" id="r_a15027b271efbf2e4766bc3f17069636a"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a15027b271efbf2e4766bc3f17069636a">AddBiasBroadcastBatched</a> (T *buf, const T *bias, size_t batchSize, size_t width, size_t numLayers) noexcept=0</td></tr>
+<tr class="memdesc:a15027b271efbf2e4766bc3f17069636a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <a class="el" href="#a08eb564472210d4cb2987f40611bf136" title="buf[row*width + col] += bias[col] for every row in [0,batchSize) and col in [0,width): broadcasts a p...">AddBiasBroadcast()</a>, but fused across numLayers independent (buf,bias) pairs in one call: buf[l*batchSize*width + row*width + col] += bias[l*width + col], for every l in [0,numLayers), row in [0,batchSize), col in [0,width). Equivalent to calling AddBiasBroadcast(buf + l*batchSize*width, bias + l*width, batchSize, width) for l in [0,numLayers), but as one GPU dispatch instead of numLayers separate ones &ndash; confirmed via nsys profiling that the per-layer C++ loop this replaces costs MORE total GPU time (15% of a whole <a class="el" href="classDeep_1_1DirectKPPCNetwork.html#ab278f6ac88114dd6311604c8bed97513" title="Full train step: reset, clamp input+target, run all four DKP-PC phases in order, unclamp.">DirectKPPCNetwork::TrainStep()</a>) than the GEMM batching work this interface already does for <a class="el" href="#a296d7723aa270f7cd8be87372072b4c0" title="Same operation as MatMul(), but performs batchCount independent GEMMs in one call,...">MatMulBatched()</a>, at a batch/width small enough that each launch's fixed overhead dominates its ~16K elements of real work.  <br /></td></tr>
 <tr class="memitem:a53f99dfe38df2b321a0c7271ffe6eb86" id="r_a53f99dfe38df2b321a0c7271ffe6eb86"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a53f99dfe38df2b321a0c7271ffe6eb86">TryFusedMatMulBias</a> (bool transA, bool transB, int M, int N, int K, const T *A, int lda, const T *B, int ldb, const T *bias, T *C, int ldc) noexcept=0</td></tr>
 <tr class="memdesc:a53f99dfe38df2b321a0c7271ffe6eb86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attempts C = A @ B(^T) + bias in one fused kernel (CPU only, requires a oneDNN build).  <br /></td></tr>
 <tr class="memitem:abd5fb4d4dc9f77268991c5bc89e7f1f4" id="r_abd5fb4d4dc9f77268991c5bc89e7f1f4"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#abd5fb4d4dc9f77268991c5bc89e7f1f4">TryFusedMatMul</a> (bool transA, bool transB, int M, int N, int K, AccumT alpha, const T *A, int lda, const T *B, int ldb, T *C, int ldc) noexcept=0</td></tr>
@@ -233,12 +245,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a48ec49d90d0b437ab6f74d81431426c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pre-grows this backend's conv workspace (used by <a class="el" href="#aae90180c238b78c1fee1dbb9830105f0" title="Attempts a single fused convolution forward pass: output = alpha * conv(input, W),...">TryFusedConvForward()</a> and friends) to fit this shape. Must be called for every distinct conv shape before the first <a class="el" href="#a1ffd07f8278cbdca5072f55cf2b7b9fb" title="Starts recording subsequent backend calls into a replayable graph instead of executing them immediate...">BeginGraphCapture()</a>. No-op on backends with no such workspace.  <br /></td></tr>
 <tr class="memitem:ad33097c9f268b181bb67bb56ec11d45c" id="r_ad33097c9f268b181bb67bb56ec11d45c"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ad33097c9f268b181bb67bb56ec11d45c">IncrementCounter</a> (int *counter) noexcept=0</td></tr>
 <tr class="memdesc:ad33097c9f268b181bb67bb56ec11d45c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically increments *counter by 1.  <br /></td></tr>
+<tr class="memitem:a40e11ba56d3144f10b253d4464fc8511" id="r_a40e11ba56d3144f10b253d4464fc8511"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a40e11ba56d3144f10b253d4464fc8511">CopyCounterToHost</a> (int *hostDst, const int *counter) noexcept</td></tr>
+<tr class="memdesc:a40e11ba56d3144f10b253d4464fc8511"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a counter (as used by <a class="el" href="#ad33097c9f268b181bb67bb56ec11d45c" title="Atomically increments *counter by 1.">IncrementCounter()</a>) into host memory. Waits for queued work first. Host-resident backends just read it.  <br /></td></tr>
+<tr class="memitem:a214a7b617422959ee53ef57d33bb7456" id="r_a214a7b617422959ee53ef57d33bb7456"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a214a7b617422959ee53ef57d33bb7456">CopyCounterFromHost</a> (int *counter, const int *hostSrc) noexcept</td></tr>
+<tr class="memdesc:a214a7b617422959ee53ef57d33bb7456"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overwrites a counter from host memory; the reverse of <a class="el" href="#a40e11ba56d3144f10b253d4464fc8511" title="Reads a counter (as used by IncrementCounter()) into host memory. Waits for queued work first....">CopyCounterToHost()</a>.  <br /></td></tr>
 <tr class="memitem:a0593b3ed318eee376d16f39ed3737316" id="r_a0593b3ed318eee376d16f39ed3737316"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a0593b3ed318eee376d16f39ed3737316">AdamStep</a> (T *param, const AccumT *grad, AccumT *m, AccumT *v, size_t n, const int *t, const AccumT *lr, AccumT beta1=AccumT(0.9), AccumT beta2=AccumT(0.999), AccumT eps=AccumT(1e-8)) noexcept=0</td></tr>
 <tr class="memdesc:a0593b3ed318eee376d16f39ed3737316"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adam update for <span class="tt">n</span> parameters in place.  <br /></td></tr>
 <tr class="memitem:a967a35582923f921f9d490ac5279c50a" id="r_a967a35582923f921f9d490ac5279c50a"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a967a35582923f921f9d490ac5279c50a">AdamWStep</a> (T *param, const AccumT *grad, AccumT *m, AccumT *v, size_t n, const int *t, const AccumT *lr, AccumT weightDecay, AccumT beta1=AccumT(0.9), AccumT beta2=AccumT(0.999), AccumT eps=AccumT(1e-8)) noexcept=0</td></tr>
 <tr class="memdesc:a967a35582923f921f9d490ac5279c50a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <a class="el" href="#a0593b3ed318eee376d16f39ed3737316" title="Adam update for n parameters in place.">AdamStep()</a>, plus decoupled weight decay (AdamW): param -= lr * weightDecay * param, applied before the Adam step itself.  <br /></td></tr>
 <tr class="memitem:ac9b5844207be6dc004203187be5b8b14" id="r_ac9b5844207be6dc004203187be5b8b14"><td class="memItemLeft">virtual <a class="el" href="namespaceDeep.html#a79fb20681fc8065313ded67ba70f02f3">DeviceType</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac9b5844207be6dc004203187be5b8b14">GetDeviceType</a> () const noexcept=0</td></tr>
 <tr class="memdesc:ac9b5844207be6dc004203187be5b8b14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which device this backend instance runs on.  <br /></td></tr>
+<tr class="memitem:ab340b8148a847de24f98c1f992a8de5b" id="r_ab340b8148a847de24f98c1f992a8de5b"><td class="memItemLeft">virtual std::uintptr_t&#160;</td><td class="memItemRight"><a class="el" href="#ab340b8148a847de24f98c1f992a8de5b">GetStreamHandle</a> () const noexcept</td></tr>
+<tr class="memdesc:ab340b8148a847de24f98c1f992a8de5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns this backend's compute stream as an opaque, backend-defined integer handle (a cudaStream_t reinterpret_cast to std::uintptr_t, for <a class="el" href="classDeep_1_1CUDABackend.html" title="CUDA implementation of IComputeBackend: device kernels for elementwise ops, cuBLAS for GEMM,...">CUDABackend</a>), or 0 if this backend has no stream concept. Exists only so cross-framework GPU interop (e.g. importing a DLPack tensor from PyTorch/JAX) can ask the exporting framework to synchronize against the exact stream Deepity will read from, instead of racing it. No internal Deepity code path uses this, so every backend but <a class="el" href="classDeep_1_1CUDABackend.html" title="CUDA implementation of IComputeBackend: device kernels for elementwise ops, cuBLAS for GEMM,...">CUDABackend</a> keeps the default.  <br /></td></tr>
 <tr class="memitem:add11c10e6df8a69ac9da345b2e96301a" id="r_add11c10e6df8a69ac9da345b2e96301a"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#add11c10e6df8a69ac9da345b2e96301a">MultiplyInto</a> (T *dst, const T *a, const T *b, size_t n) noexcept=0</td></tr>
 <tr class="memdesc:add11c10e6df8a69ac9da345b2e96301a"><td class="mdescLeft">&#160;</td><td class="mdescRight">dst[i] = a[i] * b[i] for all i in [0, n), elementwise product.  <br /></td></tr>
 <tr class="memitem:aa3d654181c34d30a0c3a4919326c6052" id="r_aa3d654181c34d30a0c3a4919326c6052"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#aa3d654181c34d30a0c3a4919326c6052">MultiplyIntoAccum</a> (AccumT *dst, const T *a, const AccumT *b, size_t n) noexcept=0</td></tr>
@@ -249,6 +267,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:af3df44599b2547fcdad7d9512cfd647e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sibling of <a class="el" href="#a63882457afec6a040ed0790a846d2914" title="Fuses an in-place &quot;derivative from activated value&quot; step with the elementwise multiply that follows i...">FusedActivationDerivativeMultiply()</a> for callers that hold the pre-activation value instead of the activated one: dst[i] = a[i] * f'(preact[i]). preact is read-only (never overwritten). Exact for every activation type, including GELU.  <br /></td></tr>
 <tr class="memitem:abe73e770537cf121982791cf13d9c8cb" id="r_abe73e770537cf121982791cf13d9c8cb"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#abe73e770537cf121982791cf13d9c8cb">Fill</a> (T *buf, size_t n, AccumT value) noexcept=0</td></tr>
 <tr class="memdesc:abe73e770537cf121982791cf13d9c8cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">buf[i] = value for all i in [0, n).  <br /></td></tr>
+<tr class="memitem:a3b8d4085d109dcb17ff2dfb9e8d3a358" id="r_a3b8d4085d109dcb17ff2dfb9e8d3a358"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a3b8d4085d109dcb17ff2dfb9e8d3a358">CenterRows</a> (T *buf, size_t rows, size_t cols) noexcept=0</td></tr>
+<tr class="memdesc:a3b8d4085d109dcb17ff2dfb9e8d3a358"><td class="mdescLeft">&#160;</td><td class="mdescRight">buf[r*cols + c] -= mean_c(buf[r*cols + c]) for every row r of a dense row-major (rows, cols) matrix, in place. Used to remove the common-mode drift of a weight matrix's rows (see <a class="el" href="classDeep_1_1DirectKPPCNetwork.html#a530a4d506007422bd95c9c01cdc3edd8" title="Re-centers every non-terminal layer&#39;s W rows after each UpdateWeights(). Off by default.">DirectKPPCNetwork::SetCenterWeights()</a>). For sub-16-bit T the subtraction re-rounds to T.  <br /></td></tr>
 <tr class="memitem:a8c381b10c336eee4f14d487801691427" id="r_a8c381b10c336eee4f14d487801691427"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a8c381b10c336eee4f14d487801691427">AddBiasPerChannel</a> (T *buf, const T *bias, size_t channels, size_t spatialSize) noexcept=0</td></tr>
 <tr class="memdesc:a8c381b10c336eee4f14d487801691427"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convolutional bias-add: buf[c*spatialSize + s] += bias[c] for all c in [0,channels), s in [0,spatialSize). Per-channel broadcast across spatial positions. For a shared bias across a batch, fold batchSize into <code class="param">spatialSize</code>; for a per-batch-item bias, call once per item with <code class="param">buf</code> offset to that item's slice.  <br /></td></tr>
 <tr class="memitem:a778e530230251f63cfc1c4693392e459" id="r_a778e530230251f63cfc1c4693392e459"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a778e530230251f63cfc1c4693392e459">AddBiasPerChannelNCHW</a> (T *buf, const T *bias, size_t batchSize, size_t channels, size_t spatialSize) noexcept=0</td></tr>
@@ -746,6 +766,56 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a15027b271efbf2e4766bc3f17069636a" name="a15027b271efbf2e4766bc3f17069636a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15027b271efbf2e4766bc3f17069636a">&#9670;&#160;</a></span>AddBiasBroadcastBatched()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classDeep_1_1IComputeBackendT.html">Deep::IComputeBackendT</a>&lt; T, AccumT &gt;::AddBiasBroadcastBatched </td>
+          <td>(</td>
+          <td class="paramtype">T *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *</td>          <td class="paramname"><span class="paramname"><em>bias</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>batchSize</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>numLayers</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Same as <a class="el" href="#a08eb564472210d4cb2987f40611bf136" title="buf[row*width + col] += bias[col] for every row in [0,batchSize) and col in [0,width): broadcasts a p...">AddBiasBroadcast()</a>, but fused across numLayers independent (buf,bias) pairs in one call: buf[l*batchSize*width + row*width + col] += bias[l*width + col], for every l in [0,numLayers), row in [0,batchSize), col in [0,width). Equivalent to calling AddBiasBroadcast(buf + l*batchSize*width, bias + l*width, batchSize, width) for l in [0,numLayers), but as one GPU dispatch instead of numLayers separate ones &ndash; confirmed via nsys profiling that the per-layer C++ loop this replaces costs MORE total GPU time (15% of a whole <a class="el" href="classDeep_1_1DirectKPPCNetwork.html#ab278f6ac88114dd6311604c8bed97513" title="Full train step: reset, clamp input+target, run all four DKP-PC phases in order, unclamp.">DirectKPPCNetwork::TrainStep()</a>) than the GEMM batching work this interface already does for <a class="el" href="#a296d7723aa270f7cd8be87372072b4c0" title="Same operation as MatMul(), but performs batchCount independent GEMMs in one call,...">MatMulBatched()</a>, at a batch/width small enough that each launch's fixed overhead dominates its ~16K elements of real work. </p>
+
+<p>Implemented in <a class="el" href="classDeep_1_1CPUBackend.html#aba0866c00008669d46092d0bef593071">Deep::CPUBackend</a>, <a class="el" href="classDeep_1_1CPUBackendT.html#a066815d4c3f5f44351522d75f837b229">Deep::CPUBackendT&lt; T, AccumT &gt;</a>, and <a class="el" href="classDeep_1_1CUDABackend.html#a8f52ab4d0978c9f557cf23f8a9abdbe7">Deep::CUDABackend</a>.</p>
+
+</div>
+</div>
 <a id="a8c381b10c336eee4f14d487801691427" name="a8c381b10c336eee4f14d487801691427"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8c381b10c336eee4f14d487801691427">&#9670;&#160;</a></span>AddBiasPerChannel()</h2>
 
@@ -1097,6 +1167,46 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 </dl>
 
 <p>Implemented in <a class="el" href="classDeep_1_1CPUBackend.html#af8ee8d5f0b83275e985c813e9e363158">Deep::CPUBackend</a>, <a class="el" href="classDeep_1_1CPUBackendT.html#a2774dc4d9b4fa28f912ed8b3a536a01a">Deep::CPUBackendT&lt; T, AccumT &gt;</a>, and <a class="el" href="classDeep_1_1CUDABackend.html#afc9b85906457f281bbfcc415b2e0f876">Deep::CUDABackend</a>.</p>
+
+</div>
+</div>
+<a id="a3b8d4085d109dcb17ff2dfb9e8d3a358" name="a3b8d4085d109dcb17ff2dfb9e8d3a358"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b8d4085d109dcb17ff2dfb9e8d3a358">&#9670;&#160;</a></span>CenterRows()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classDeep_1_1IComputeBackendT.html">Deep::IComputeBackendT</a>&lt; T, AccumT &gt;::CenterRows </td>
+          <td>(</td>
+          <td class="paramtype">T *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>rows</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>cols</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>buf[r*cols + c] -= mean_c(buf[r*cols + c]) for every row r of a dense row-major (rows, cols) matrix, in place. Used to remove the common-mode drift of a weight matrix's rows (see <a class="el" href="classDeep_1_1DirectKPPCNetwork.html#a530a4d506007422bd95c9c01cdc3edd8" title="Re-centers every non-terminal layer&#39;s W rows after each UpdateWeights(). Off by default.">DirectKPPCNetwork::SetCenterWeights()</a>). For sub-16-bit T the subtraction re-rounds to T. </p>
+
+<p>Implemented in <a class="el" href="classDeep_1_1CPUBackend.html#ab1d9ee65867138bb5a180f4fdb4a813f">Deep::CPUBackend</a>, <a class="el" href="classDeep_1_1CPUBackendT.html#afb631b6d048cbd228294439f68cb3518">Deep::CPUBackendT&lt; T, AccumT &gt;</a>, and <a class="el" href="classDeep_1_1CUDABackend.html#a2f1b6cba91535a474d4d0707a3ae4c8a">Deep::CUDABackend</a>.</p>
 
 </div>
 </div>
@@ -1533,6 +1643,131 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 <p>Copies <span class="tt">numElements</span> elements of T from <span class="tt">src</span> to <span class="tt">dst</span>, both on this backend's own device. </p>
 
 <p>Implemented in <a class="el" href="classDeep_1_1CPUBackend.html#a17efebb9526328bfd21f4457446ee800">Deep::CPUBackend</a>, <a class="el" href="classDeep_1_1CPUBackendT.html#af4cfcf2b15b376e521b6fc9c0892170d">Deep::CPUBackendT&lt; T, AccumT &gt;</a>, and <a class="el" href="classDeep_1_1CUDABackend.html#a74ebeb761a9c066b978af591d2a085a2">Deep::CUDABackend</a>.</p>
+
+</div>
+</div>
+<a id="a0bda3c482bd538056580c97a500d4403" name="a0bda3c482bd538056580c97a500d4403"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bda3c482bd538056580c97a500d4403">&#9670;&#160;</a></span>Copy2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classDeep_1_1IComputeBackendT.html">Deep::IComputeBackendT</a>&lt; T, AccumT &gt;::Copy2D </td>
+          <td>(</td>
+          <td class="paramtype">T *</td>          <td class="paramname"><span class="paramname"><em>dst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>dstStride</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>srcStride</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>rows</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>cols</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copies a rows x cols block of T, where dst and src may use different row strides (e.g. copying into a padded-wider buffer). Default: one <a class="el" href="#aba1b71cb0713dc8760f747dcf73510b2" title="Copies numElements elements of T from src to dst, both on this backend&#39;s own device.">Copy()</a> call per row; <a class="el" href="classDeep_1_1CUDABackend.html" title="CUDA implementation of IComputeBackend: device kernels for elementwise ops, cuBLAS for GEMM,...">CUDABackend</a> overrides this with a single cudaMemcpy2DAsync() instead of one kernel launch per row. </p>
+
+<p>Reimplemented in <a class="el" href="classDeep_1_1CUDABackend.html#a8d2778fe0aed01ff4b52b37f61ae5a7a">Deep::CUDABackend</a>.</p>
+
+</div>
+</div>
+<a id="a214a7b617422959ee53ef57d33bb7456" name="a214a7b617422959ee53ef57d33bb7456"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a214a7b617422959ee53ef57d33bb7456">&#9670;&#160;</a></span>CopyCounterFromHost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classDeep_1_1IComputeBackendT.html">Deep::IComputeBackendT</a>&lt; T, AccumT &gt;::CopyCounterFromHost </td>
+          <td>(</td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>counter</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *</td>          <td class="paramname"><span class="paramname"><em>hostSrc</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Overwrites a counter from host memory; the reverse of <a class="el" href="#a40e11ba56d3144f10b253d4464fc8511" title="Reads a counter (as used by IncrementCounter()) into host memory. Waits for queued work first....">CopyCounterToHost()</a>. </p>
+
+<p>Reimplemented in <a class="el" href="classDeep_1_1CUDABackend.html#ab973991b0e4144b702c1b523da4f7cbd">Deep::CUDABackend</a>.</p>
+
+</div>
+</div>
+<a id="a40e11ba56d3144f10b253d4464fc8511" name="a40e11ba56d3144f10b253d4464fc8511"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40e11ba56d3144f10b253d4464fc8511">&#9670;&#160;</a></span>CopyCounterToHost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classDeep_1_1IComputeBackendT.html">Deep::IComputeBackendT</a>&lt; T, AccumT &gt;::CopyCounterToHost </td>
+          <td>(</td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>hostDst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *</td>          <td class="paramname"><span class="paramname"><em>counter</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads a counter (as used by <a class="el" href="#ad33097c9f268b181bb67bb56ec11d45c" title="Atomically increments *counter by 1.">IncrementCounter()</a>) into host memory. Waits for queued work first. Host-resident backends just read it. </p>
+
+<p>Reimplemented in <a class="el" href="classDeep_1_1CUDABackend.html#ab39721b9411f5e44703a538450daea35">Deep::CUDABackend</a>.</p>
 
 </div>
 </div>
@@ -1997,6 +2232,37 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="ab340b8148a847de24f98c1f992a8de5b" name="ab340b8148a847de24f98c1f992a8de5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab340b8148a847de24f98c1f992a8de5b">&#9670;&#160;</a></span>GetStreamHandle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::uintptr_t <a class="el" href="classDeep_1_1IComputeBackendT.html">Deep::IComputeBackendT</a>&lt; T, AccumT &gt;::GetStreamHandle </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns this backend's compute stream as an opaque, backend-defined integer handle (a cudaStream_t reinterpret_cast to std::uintptr_t, for <a class="el" href="classDeep_1_1CUDABackend.html" title="CUDA implementation of IComputeBackend: device kernels for elementwise ops, cuBLAS for GEMM,...">CUDABackend</a>), or 0 if this backend has no stream concept. Exists only so cross-framework GPU interop (e.g. importing a DLPack tensor from PyTorch/JAX) can ask the exporting framework to synchronize against the exact stream Deepity will read from, instead of racing it. No internal Deepity code path uses this, so every backend but <a class="el" href="classDeep_1_1CUDABackend.html" title="CUDA implementation of IComputeBackend: device kernels for elementwise ops, cuBLAS for GEMM,...">CUDABackend</a> keeps the default. </p>
+
+<p>Reimplemented in <a class="el" href="classDeep_1_1CUDABackend.html#a47517c73a12582e41a2fc836ef56656a">Deep::CUDABackend</a>.</p>
+
+</div>
+</div>
 <a id="a4d1c02a9b8c54102cba1eb4590a98f21" name="a4d1c02a9b8c54102cba1eb4590a98f21"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4d1c02a9b8c54102cba1eb4590a98f21">&#9670;&#160;</a></span>Im2Col()</h2>
 
@@ -2396,6 +2662,108 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 <p>Same operation as <a class="el" href="#a522ab500d2310581971471f6274be6c2" title="Same operation as MatMul(), but writes into an AccumT* buffer instead of T*.">MatMulAccum()</a>, but A is already AccumT* instead of T*. Only B decodes from T; A is used as-is. </p>
 
 <p>Implemented in <a class="el" href="classDeep_1_1CPUBackend.html#abc2ef661448b83afd86df78c9a009ea8">Deep::CPUBackend</a>, and <a class="el" href="classDeep_1_1CUDABackend.html#a56d3b266ed5b3a08aa6ab2351ce1e21c">Deep::CUDABackend</a>.</p>
+
+</div>
+</div>
+<a id="a296d7723aa270f7cd8be87372072b4c0" name="a296d7723aa270f7cd8be87372072b4c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a296d7723aa270f7cd8be87372072b4c0">&#9670;&#160;</a></span>MatMulBatched()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classDeep_1_1IComputeBackendT.html">Deep::IComputeBackendT</a>&lt; T, AccumT &gt;::MatMulBatched </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>transA</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>transB</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>M</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>N</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>K</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">AccumT</td>          <td class="paramname"><span class="paramname"><em>alpha</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *const *</td>          <td class="paramname"><span class="paramname"><em>A_array</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>lda</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *const *</td>          <td class="paramname"><span class="paramname"><em>B_array</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ldb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">AccumT</td>          <td class="paramname"><span class="paramname"><em>beta</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T *const *</td>          <td class="paramname"><span class="paramname"><em>C_array</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ldc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>batchCount</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Same operation as <a class="el" href="#a9f4449330235bf31cdc8ee0ea6d7e415" title="C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching...">MatMul()</a>, but performs <span class="tt">batchCount</span> independent GEMMs in one call, all sharing transA/transB/M/N/K/ alpha/beta/lda/ldb/ldc, each with its own A/B/C pointer. Exists so a caller with many same-shaped, cross-layer-independent GEMMs (one per layer in a network, say) can dispatch them as a single batched call instead of issuing <span class="tt">batchCount</span> separate <a class="el" href="#a9f4449330235bf31cdc8ee0ea6d7e415" title="C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching...">MatMul()</a> calls &ndash; which matters because, unlike <a class="el" href="#a9f4449330235bf31cdc8ee0ea6d7e415" title="C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching...">MatMul()</a> itself, nothing above this promises those calls are safe to simply parallelize with an outer thread loop (see <a class="el" href="DirectKPPCNetwork_8cpp.html">DirectKPPCNetwork.cpp</a>'s ForceSingleThreadedBlas() for why: this backend's own BLAS build can share a thread pool with such a loop and deadlock). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A_array,B_array,C_array</td><td><span class="tt">batchCount</span> pointers, one GEMM's worth of A/B/C each &ndash; same per-item shapes/strides as <a class="el" href="#a9f4449330235bf31cdc8ee0ea6d7e415" title="C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching...">MatMul()</a>'s own A/lda, B/ldb, C/ldc. </td></tr>
+    <tr><td class="paramname">batchCount</td><td>Number of independent GEMMs to perform. Default implementation is a plain loop over <a class="el" href="#a9f4449330235bf31cdc8ee0ea6d7e415" title="C = alpha * op(A) * op(B) + beta * C, the standard BLAS SGEMM convention (op(X) = X^T if the matching...">MatMul()</a>; <a class="el" href="classDeep_1_1CPUBackend.html" title="CPU implementation of IComputeBackend: SIMD (via Activations.h) for elementwise ops,...">CPUBackend</a> overrides this with a real cblas_sgemm_batch() call. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented in <a class="el" href="classDeep_1_1CPUBackend.html#aa1a8cad6c1e06cb1c4774cf8494007ee">Deep::CPUBackend</a>, and <a class="el" href="classDeep_1_1CUDABackend.html#a576db099581c54bca0d058ff7f0ee671">Deep::CUDABackend</a>.</p>
 
 </div>
 </div>
@@ -2805,6 +3173,109 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="afc055dee01279f72a295ebd65dd4d213" name="afc055dee01279f72a295ebd65dd4d213"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc055dee01279f72a295ebd65dd4d213">&#9670;&#160;</a></span>PrewarmBatchedGemmScratch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool <a class="el" href="classDeep_1_1IComputeBackendT.html">Deep::IComputeBackendT</a>&lt; T, AccumT &gt;::PrewarmBatchedGemmScratch </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>batchCount</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Call once, before the first <a class="el" href="#a1ffd07f8278cbdca5072f55cf2b7b9fb" title="Starts recording subsequent backend calls into a replayable graph instead of executing them immediate...">BeginGraphCapture()</a>, for any backend whose <a class="el" href="#a296d7723aa270f7cd8be87372072b4c0" title="Same operation as MatMul(), but performs batchCount independent GEMMs in one call,...">MatMulBatched()</a> needs device/pinned scratch sized to <code class="param">batchCount</code> layers. Device and pinned-host allocation (cudaMalloc/ cudaMallocHost) aren't capturable operations; without this, a backend that grows its scratch lazily on first use would try to do so mid-capture, on whichever call happens to need it first, and fail. No-op (returns true) on a backend with no such scratch. </p>
+<dl class="section return"><dt>Returns</dt><dd>false if the backend needed to grow and couldn't &ndash; the caller's first real <a class="el" href="#a296d7723aa270f7cd8be87372072b4c0" title="Same operation as MatMul(), but performs batchCount independent GEMMs in one call,...">MatMulBatched()</a> call will then itself fail or fall back, same as if this were never called. </dd></dl>
+
+<p>Implemented in <a class="el" href="classDeep_1_1CPUBackend.html#a00f8e5ab6bec3ee38b17ed0ede3e0965">Deep::CPUBackend</a>, <a class="el" href="classDeep_1_1CPUBackendT.html#aa6dc0b3c90862b3a05cd41705f00f189">Deep::CPUBackendT&lt; T, AccumT &gt;</a>, and <a class="el" href="classDeep_1_1CUDABackend.html#a7edd8f40aeccdb0d49ba78c42d72b0b0">Deep::CUDABackend</a>.</p>
+
+</div>
+</div>
+<a id="a0530c3d452fde280911a6a7948b1cd19" name="a0530c3d452fde280911a6a7948b1cd19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0530c3d452fde280911a6a7948b1cd19">&#9670;&#160;</a></span>PrewarmGroupedGemmScratch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool <a class="el" href="classDeep_1_1IComputeBackendT.html">Deep::IComputeBackendT</a>&lt; T, AccumT &gt;::PrewarmGroupedGemmScratch </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>transA</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>transB</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>M</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>N</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>K</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64_t</td>          <td class="paramname"><span class="paramname"><em>lda</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64_t</td>          <td class="paramname"><span class="paramname"><em>ldb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64_t</td>          <td class="paramname"><span class="paramname"><em>ldc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>batchCount</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Call once per distinct <a class="el" href="#a296d7723aa270f7cd8be87372072b4c0" title="Same operation as MatMul(), but performs batchCount independent GEMMs in one call,...">MatMulBatched()</a> shape a network will ever use, before that network's first <a class="el" href="#a1ffd07f8278cbdca5072f55cf2b7b9fb" title="Starts recording subsequent backend calls into a replayable graph instead of executing them immediate...">BeginGraphCapture()</a> &ndash; same capture-safety reasoning as <a class="el" href="#afc055dee01279f72a295ebd65dd4d213" title="Call once, before the first BeginGraphCapture(), for any backend whose MatMulBatched() needs device/p...">PrewarmBatchedGemmScratch()</a> just above, for a backend whose batched fast path needs its OWN separate device-side metadata/workspace scratch sized up front (e.g. a Grouped GEMM's per-item problem-size array and solver workspace, which depend on the shape (M,N,K,lda,ldb,ldc), not just batchCount). No-op (returns true) on a backend with no such scratch. </p>
+<dl class="section return"><dt>Returns</dt><dd>false if the backend needed to grow and couldn't. </dd></dl>
+
+<p>Implemented in <a class="el" href="classDeep_1_1CPUBackend.html#a8c6ec1a1f211f71177a51f2ad14ba492">Deep::CPUBackend</a>, <a class="el" href="classDeep_1_1CPUBackendT.html#a0ca9df95c4d5f994393d7e35df9595a0">Deep::CPUBackendT&lt; T, AccumT &gt;</a>, and <a class="el" href="classDeep_1_1CUDABackend.html#ad682b7e614a46d0a2fe242384450e174">Deep::CUDABackend</a>.</p>
+
+</div>
+</div>
 <a id="a39cb5e7c63bb696cc1cda7bec49cb096" name="a39cb5e7c63bb696cc1cda7bec49cb096"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a39cb5e7c63bb696cc1cda7bec49cb096">&#9670;&#160;</a></span>RandomizeNormal()</h2>
 
@@ -3200,6 +3671,56 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 <p>Same operation as <a class="el" href="#a4f84101640b86ed893d1cc99b1643ce3" title="dst[j] = sum over b in [0,batchSize) of src[b*width + j], for all j in [0,width).">SumRows()</a>, but writes into an AccumT* buffer instead of T*. </p>
 
 <p>Implemented in <a class="el" href="classDeep_1_1CPUBackend.html#a851ec97068402cd6e7540d73842801ce">Deep::CPUBackend</a>, and <a class="el" href="classDeep_1_1CUDABackend.html#a6172bbd213c187da63a722f0ff9cf46f">Deep::CUDABackend</a>.</p>
+
+</div>
+</div>
+<a id="a47aa053ea8d3d5b2316334e46ca5bdba" name="a47aa053ea8d3d5b2316334e46ca5bdba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47aa053ea8d3d5b2316334e46ca5bdba">&#9670;&#160;</a></span>SumRowsBatched()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classDeep_1_1IComputeBackendT.html">Deep::IComputeBackendT</a>&lt; T, AccumT &gt;::SumRowsBatched </td>
+          <td>(</td>
+          <td class="paramtype">T *</td>          <td class="paramname"><span class="paramname"><em>dst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T *</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>batchSize</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>numLayers</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Same as <a class="el" href="#a4f84101640b86ed893d1cc99b1643ce3" title="dst[j] = sum over b in [0,batchSize) of src[b*width + j], for all j in [0,width).">SumRows()</a>, but fused across numLayers independent (dst,src) pairs in one call: dst[l*width + j] = sum over b in [0,batchSize) of src[l*batchSize*width + b*width + j], for every l in [0,numLayers) and j in [0,width). Equivalent to calling SumRows(dst + l*width, src + l*batchSize*width, batchSize, width) for l in [0,numLayers), but as one dispatch instead of numLayers separate ones &ndash; see <a class="el" href="#a15027b271efbf2e4766bc3f17069636a" title="Same as AddBiasBroadcast(), but fused across numLayers independent (buf,bias) pairs in one call: buf[...">AddBiasBroadcastBatched()</a>'s own comment on why a per-layer C++ loop around this becomes launch-overhead-bound well before any realistic network depth. </p>
+
+<p>Implemented in <a class="el" href="classDeep_1_1CPUBackend.html#a921764ca48c8102ee8508f048f8117c1">Deep::CPUBackend</a>, <a class="el" href="classDeep_1_1CPUBackendT.html#a08be430ce33f83e2592847896aab60f7">Deep::CPUBackendT&lt; T, AccumT &gt;</a>, and <a class="el" href="classDeep_1_1CUDABackend.html#a7d284d7bb41d92b81db5caffb5e43098">Deep::CUDABackend</a>.</p>
 
 </div>
 </div>

@@ -147,6 +147,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a13ee219a4d43d58d6db0dd145e2ec627" id="r_a13ee219a4d43d58d6db0dd145e2ec627"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a13ee219a4d43d58d6db0dd145e2ec627">Clamp</a> (const std::vector&lt; T &gt; &amp;input)</td></tr>
 <tr class="memitem:aeb289011ab5bb1e518cd20e10f3c16cc" id="r_aeb289011ab5bb1e518cd20e10f3c16cc"><td class="memItemLeft">AccumT&#160;</td><td class="memItemRight"><a class="el" href="#aeb289011ab5bb1e518cd20e10f3c16cc">CalculateState</a> (bool needEnergy=true) noexcept</td></tr>
 <tr class="memitem:af3071c3c84971abe6d13619c02761036" id="r_af3071c3c84971abe6d13619c02761036"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af3071c3c84971abe6d13619c02761036">UpdateState</a> () noexcept</td></tr>
+<tr class="memitem:a20037ddbc8ec4e1c5ce8ab4d150ac413" id="r_a20037ddbc8ec4e1c5ce8ab4d150ac413"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a20037ddbc8ec4e1c5ce8ab4d150ac413">SetCenterWeights</a> (bool enabled) noexcept</td></tr>
+<tr class="memdesc:a20037ddbc8ec4e1c5ce8ab4d150ac413"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-centers every non-terminal layer's W rows after each <a class="el" href="#abe36877bda3b9ebb7dff7a28a5d7238c">UpdateWeights()</a>. Off by default.  <br /></td></tr>
 <tr class="memitem:abe36877bda3b9ebb7dff7a28a5d7238c" id="r_abe36877bda3b9ebb7dff7a28a5d7238c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abe36877bda3b9ebb7dff7a28a5d7238c">UpdateWeights</a> () noexcept</td></tr>
 <tr class="memitem:ac75598c7362568243f0d084629af6d68" id="r_ac75598c7362568243f0d084629af6d68"><td class="memItemLeft"><a class="el" href="classDeep_1_1SimplePCLayerT.html">SimplePCLayerT</a>&lt; T, AccumT &gt; *&#160;</td><td class="memItemRight"><a class="el" href="#ac75598c7362568243f0d084629af6d68">GetTerminalLayer</a> () noexcept</td></tr>
 <tr class="memitem:a0a9be307f189cf1dff94383e98b9cd9e" id="r_a0a9be307f189cf1dff94383e98b9cd9e"><td class="memItemLeft">std::vector&lt; std::unique_ptr&lt; <a class="el" href="classDeep_1_1SimplePCLayerT.html">SimplePCLayerT</a>&lt; T, AccumT &gt; &gt; &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a0a9be307f189cf1dff94383e98b9cd9e">GetLayers</a> () noexcept</td></tr>
@@ -733,6 +735,35 @@ template&lt;typename T, typename AccumT = T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a20037ddbc8ec4e1c5ce8ab4d150ac413" name="a20037ddbc8ec4e1c5ce8ab4d150ac413"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20037ddbc8ec4e1c5ce8ab4d150ac413">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDeep_1_1SimplePCNetworkT.html">Deep::SimplePCNetworkT</a>&lt; T, AccumT &gt;::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#abe36877bda3b9ebb7dff7a28a5d7238c">UpdateWeights()</a>. Off by default. </p>
 
 </div>
 </div>

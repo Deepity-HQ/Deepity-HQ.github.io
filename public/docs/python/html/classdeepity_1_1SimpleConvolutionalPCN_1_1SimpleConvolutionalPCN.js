@@ -1,0 +1,27 @@
+var classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN =
+[
+    [ "__init__", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#aed6261bfea8d004f1ad42c5298443292", null ],
+    [ "_build_backend", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#aad88dd81f9ba90c8bb69cea3fd806230", null ],
+    [ "_current_hyperparameters", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a8999992a712c1248a61821d25ff723c4", null ],
+    [ "_require_configured", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#adad8cca7d7fa5dd71f584fb83fe06f8a", null ],
+    [ "_validate_architecture", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a6cf07bdf343587b06e860bfcb474468a", null ],
+    [ "configure", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#acef5e47fb840b4bfa3e79901651143ce", null ],
+    [ "fit", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a56a0f62b69160d06d1f73131f6b36be5", null ],
+    [ "predict", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#aad5418a3bc1e0abbcdf84e1199a83b2a", null ],
+    [ "predict_with_projection", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#af790c00cd9723c42f88e2ddc0a2d37d6", null ],
+    [ "set_inference_rate", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a5476efd0d09137d4d49c987bea5ca292", null ],
+    [ "set_lambda", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a473b145b356403fd206a4d4a67630194", null ],
+    [ "set_learning_rate", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#af184bb11d9e7ba56e3e1880b3ff0983a", null ],
+    [ "set_optimizer", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a20f896a3cefa951de6ee871f85c5ec85", null ],
+    [ "train_step", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a5e18ee7a751245504fc3ec4de53ed929", null ],
+    [ "train_step_with_projection", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a1794350784e1c4afd3b79eed98205996", null ],
+    [ "_configured", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#ac3fd4fa4de7b2794fb49db2c9a66a789", null ],
+    [ "_inference_rate", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#af4b450f2db61f01a63368132d25cfb79", null ],
+    [ "_lambda", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a1bc0633cbbcbb378761e1fafd0eea26d", null ],
+    [ "_learning_rate", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a9a5bb724197490b3bc236d08108800cc", null ],
+    [ "_optimizer", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a4b89d71b82dda8d4b37d960e1f6e5b29", null ],
+    [ "architecture", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a2c7b8522fed92b51fc5d8ad74bff497f", null ],
+    [ "device", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a305715013db7f07f17996dbad589be6f", null ],
+    [ "input_shape", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a06a713f3ed382ad510605226ad56e9d7", null ],
+    [ "layers", "classdeepity_1_1SimpleConvolutionalPCN_1_1SimpleConvolutionalPCN.html#a6a6361878968fa5604830f66b03a29df", null ]
+];

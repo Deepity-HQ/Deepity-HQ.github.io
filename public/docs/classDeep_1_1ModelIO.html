@@ -128,14 +128,36 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classDeep_1_1M
 
 <p><code>#include &lt;<a class="el" href="ModelIO_8h_source.html">ModelIO.h</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:LoadReport" id="r_LoadReport"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structDeep_1_1ModelIO_1_1LoadReport.html">LoadReport</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which names did not line up in a <a class="el" href="#afccc10bacb1b30bebe639ee411561f4c" title="Loads weights from any safetensors file, for example one exported from PyTorch.">LoadWeights()</a> call.  <a href="structDeep_1_1ModelIO_1_1LoadReport.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a832d7f2172840c66b1d413bc3f23e1c8" id="r_a832d7f2172840c66b1d413bc3f23e1c8"><td class="memTemplParams" colspan="2">template&lt;typename NetworkType&gt; </td></tr>
-<tr class="memitem:a832d7f2172840c66b1d413bc3f23e1c8 template"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a832d7f2172840c66b1d413bc3f23e1c8">Save</a> (const NetworkType &amp;net, const std::string &amp;filepath)</td></tr>
-<tr class="memdesc:a832d7f2172840c66b1d413bc3f23e1c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes <span class="tt">net</span>'s weights to a single file at <span class="tt">filepath</span>: a JSON header (per-layer tensor shapes/offsets) followed by the raw float data, back to back.  <br /></td></tr>
+<tr class="memitem:a04e1f0563e66ed86ac842c5116406ee4" id="r_a04e1f0563e66ed86ac842c5116406ee4"><td class="memTemplParams" colspan="2">template&lt;typename NetworkType&gt; </td></tr>
+<tr class="memitem:a04e1f0563e66ed86ac842c5116406ee4 template"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a04e1f0563e66ed86ac842c5116406ee4">Save</a> (const NetworkType &amp;net, const std::string &amp;filepath, const std::map&lt; std::string, std::string &gt; &amp;metadata={})</td></tr>
+<tr class="memdesc:a04e1f0563e66ed86ac842c5116406ee4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes <span class="tt">net</span>'s weights to a single safetensors file at <span class="tt">filepath</span>, atomically, with a content hash and <span class="tt">deepity.*</span> metadata. Padded tensors are written without their padding.  <br /></td></tr>
+<tr class="memitem:af04113c9ec816b011da3b25149ecca01" id="r_af04113c9ec816b011da3b25149ecca01"><td class="memTemplParams" colspan="2">template&lt;typename NetworkType&gt; </td></tr>
+<tr class="memitem:af04113c9ec816b011da3b25149ecca01 template"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#af04113c9ec816b011da3b25149ecca01">SaveSharded</a> (const NetworkType &amp;net, const std::string &amp;indexPath, uint64_t maxShardBytes, const std::map&lt; std::string, std::string &gt; &amp;metadata={})</td></tr>
+<tr class="memdesc:af04113c9ec816b011da3b25149ecca01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Like <a class="el" href="#a04e1f0563e66ed86ac842c5116406ee4" title="Writes net&#39;s weights to a single safetensors file at filepath, atomically, with a content hash and de...">Save()</a>, but splits the file over several shards of at most <span class="tt">maxShardBytes</span> each (see SafeTensorsWriter::WriteSharded). <span class="tt">indexPath</span> must end in <span class="tt">.safetensors.index.json</span>; <a class="el" href="#abd61375b9ff2f82d2426bc00cf8ed763" title="Reads a file written by Save() (or by 0.1.0a8 and earlier) back into net&#39;s already-compiled weight ar...">Load()</a>, <a class="el" href="#a341ffa52a4a7ee51f2a5ac2aeb30491f" title="Loads a checkpoint written by SaveCheckpoint(): weights, then Adam/AdamW moments and step counters,...">LoadCheckpoint()</a> and <a class="el" href="#ac945c178dfb8a8ac9f4197a8362cf771" title="Returns the __metadata__ string map of a model file after validating it, without hashing the data....">ReadMetadata()</a> accept that index path as they do a file path.  <br /></td></tr>
+<tr class="memitem:a20a92c2c0716fab513ff9cf3f4062103" id="r_a20a92c2c0716fab513ff9cf3f4062103"><td class="memTemplParams" colspan="2">template&lt;typename NetworkType&gt; </td></tr>
+<tr class="memitem:a20a92c2c0716fab513ff9cf3f4062103 template"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a20a92c2c0716fab513ff9cf3f4062103">SaveCheckpointSharded</a> (const NetworkType &amp;net, const std::string &amp;indexPath, uint64_t maxShardBytes, const std::map&lt; std::string, std::string &gt; &amp;metadata={})</td></tr>
+<tr class="memdesc:a20a92c2c0716fab513ff9cf3f4062103"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sharded form of <a class="el" href="#af51d736a66ced5aeb4274d7c53d63ceb" title="Like Save(), but also writes everything needed to resume training: Adam/AdamW moments and step counte...">SaveCheckpoint()</a>.  <br /></td></tr>
+<tr class="memitem:af51d736a66ced5aeb4274d7c53d63ceb" id="r_af51d736a66ced5aeb4274d7c53d63ceb"><td class="memTemplParams" colspan="2">template&lt;typename NetworkType&gt; </td></tr>
+<tr class="memitem:af51d736a66ced5aeb4274d7c53d63ceb template"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#af51d736a66ced5aeb4274d7c53d63ceb">SaveCheckpoint</a> (const NetworkType &amp;net, const std::string &amp;filepath, const std::map&lt; std::string, std::string &gt; &amp;metadata={})</td></tr>
+<tr class="memdesc:af51d736a66ced5aeb4274d7c53d63ceb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Like <a class="el" href="#a04e1f0563e66ed86ac842c5116406ee4" title="Writes net&#39;s weights to a single safetensors file at filepath, atomically, with a content hash and de...">Save()</a>, but also writes everything needed to resume training: Adam/AdamW moments and step counters for every layer. The file has <span class="tt">deepity.kind = "checkpoint"</span>; <a class="el" href="#abd61375b9ff2f82d2426bc00cf8ed763" title="Reads a file written by Save() (or by 0.1.0a8 and earlier) back into net&#39;s already-compiled weight ar...">Load()</a> still reads its weights, <a class="el" href="#a341ffa52a4a7ee51f2a5ac2aeb30491f" title="Loads a checkpoint written by SaveCheckpoint(): weights, then Adam/AdamW moments and step counters,...">LoadCheckpoint()</a> restores the optimizer state too. Caller state (epoch, step, learning-rate position, RNG) goes in <span class="tt">metadata</span>.  <br /></td></tr>
+<tr class="memitem:ac945c178dfb8a8ac9f4197a8362cf771" id="r_ac945c178dfb8a8ac9f4197a8362cf771"><td class="memItemLeft">static std::map&lt; std::string, std::string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac945c178dfb8a8ac9f4197a8362cf771">ReadMetadata</a> (const std::string &amp;filepath)</td></tr>
+<tr class="memdesc:ac945c178dfb8a8ac9f4197a8362cf771"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <span class="tt">__metadata__</span> string map of a model file after validating it, without hashing the data. Use it to read the architecture before building a network.  <br /></td></tr>
 <tr class="memitem:abd61375b9ff2f82d2426bc00cf8ed763" id="r_abd61375b9ff2f82d2426bc00cf8ed763"><td class="memTemplParams" colspan="2">template&lt;typename NetworkType&gt; </td></tr>
 <tr class="memitem:abd61375b9ff2f82d2426bc00cf8ed763 template"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#abd61375b9ff2f82d2426bc00cf8ed763">Load</a> (NetworkType &amp;net, const std::string &amp;filepath)</td></tr>
-<tr class="memdesc:abd61375b9ff2f82d2426bc00cf8ed763"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a file written by <a class="el" href="#a832d7f2172840c66b1d413bc3f23e1c8" title="Writes net&#39;s weights to a single file at filepath: a JSON header (per-layer tensor shapes/offsets) fo...">Save()</a> back into <span class="tt">net</span>'s already-compiled weight arena, matching each tensor by the same "layer_N.name" key <a class="el" href="#a832d7f2172840c66b1d413bc3f23e1c8" title="Writes net&#39;s weights to a single file at filepath: a JSON header (per-layer tensor shapes/offsets) fo...">Save()</a> wrote it under.  <br /></td></tr>
+<tr class="memdesc:abd61375b9ff2f82d2426bc00cf8ed763"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a file written by <a class="el" href="#a04e1f0563e66ed86ac842c5116406ee4" title="Writes net&#39;s weights to a single safetensors file at filepath, atomically, with a content hash and de...">Save()</a> (or by 0.1.0a8 and earlier) back into <span class="tt">net</span>'s already-compiled weight arena. The whole file is validated first, including its hash. A checkpoint file loads too; its optimizer state is ignored.  <br /></td></tr>
+<tr class="memitem:afccc10bacb1b30bebe639ee411561f4c" id="r_afccc10bacb1b30bebe639ee411561f4c"><td class="memTemplParams" colspan="2">template&lt;typename NetworkType&gt; </td></tr>
+<tr class="memitem:afccc10bacb1b30bebe639ee411561f4c template"><td class="memItemLeft">static <a class="el" href="structDeep_1_1ModelIO_1_1LoadReport.html">LoadReport</a>&#160;</td><td class="memItemRight"><a class="el" href="#afccc10bacb1b30bebe639ee411561f4c">LoadWeights</a> (NetworkType &amp;net, const std::string &amp;filepath, bool strict=true, const std::function&lt; std::string(const std::string &amp;)&gt; &amp;rename={})</td></tr>
+<tr class="memdesc:afccc10bacb1b30bebe639ee411561f4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads weights from any safetensors file, for example one exported from PyTorch.  <br /></td></tr>
+<tr class="memitem:a341ffa52a4a7ee51f2a5ac2aeb30491f" id="r_a341ffa52a4a7ee51f2a5ac2aeb30491f"><td class="memTemplParams" colspan="2">template&lt;typename NetworkType&gt; </td></tr>
+<tr class="memitem:a341ffa52a4a7ee51f2a5ac2aeb30491f template"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a341ffa52a4a7ee51f2a5ac2aeb30491f">LoadCheckpoint</a> (NetworkType &amp;net, const std::string &amp;filepath)</td></tr>
+<tr class="memdesc:a341ffa52a4a7ee51f2a5ac2aeb30491f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads a checkpoint written by <a class="el" href="#af51d736a66ced5aeb4274d7c53d63ceb" title="Like Save(), but also writes everything needed to resume training: Adam/AdamW moments and step counte...">SaveCheckpoint()</a>: weights, then Adam/AdamW moments and step counters, so training continues as if it had never stopped.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Static save/load helpers for any network type exposing GetLayers(), templated so it works across every PC network variant without each one reimplementing serialization. </p>
@@ -169,13 +191,136 @@ template&lt;typename NetworkType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Reads a file written by <a class="el" href="#a832d7f2172840c66b1d413bc3f23e1c8" title="Writes net&#39;s weights to a single file at filepath: a JSON header (per-layer tensor shapes/offsets) fo...">Save()</a> back into <span class="tt">net</span>'s already-compiled weight arena, matching each tensor by the same "layer_N.name" key <a class="el" href="#a832d7f2172840c66b1d413bc3f23e1c8" title="Writes net&#39;s weights to a single file at filepath: a JSON header (per-layer tensor shapes/offsets) fo...">Save()</a> wrote it under. </p>
-<dl class="section return"><dt>Returns</dt><dd>false if <span class="tt">filepath</span> couldn't be opened for reading; true on success. </dd></dl>
+<p>Reads a file written by <a class="el" href="#a04e1f0563e66ed86ac842c5116406ee4" title="Writes net&#39;s weights to a single safetensors file at filepath, atomically, with a content hash and de...">Save()</a> (or by 0.1.0a8 and earlier) back into <span class="tt">net</span>'s already-compiled weight arena. The whole file is validated first, including its hash. A checkpoint file loads too; its optimizer state is ignored. </p>
+<dl class="section return"><dt>Returns</dt><dd>true. Failure is reported by exception, so the reason is never lost. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classDeep_1_1io_1_1SafeTensorsError.html" title="Thrown for any malformed, truncated or unsafe file, and for write failures.">io::SafeTensorsError</a></td><td>for a missing, malformed, truncated or corrupted file. </td></tr>
+    <tr><td class="paramname">std::runtime_error</td><td>for a dtype or shape that doesn't match the network. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="a832d7f2172840c66b1d413bc3f23e1c8" name="a832d7f2172840c66b1d413bc3f23e1c8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a832d7f2172840c66b1d413bc3f23e1c8">&#9670;&#160;</a></span>Save()</h2>
+<a id="a341ffa52a4a7ee51f2a5ac2aeb30491f" name="a341ffa52a4a7ee51f2a5ac2aeb30491f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a341ffa52a4a7ee51f2a5ac2aeb30491f">&#9670;&#160;</a></span>LoadCheckpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NetworkType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Deep::ModelIO::LoadCheckpoint </td>
+          <td>(</td>
+          <td class="paramtype">NetworkType &amp;</td>          <td class="paramname"><span class="paramname"><em>net</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Loads a checkpoint written by <a class="el" href="#af51d736a66ced5aeb4274d7c53d63ceb" title="Like Save(), but also writes everything needed to resume training: Adam/AdamW moments and step counte...">SaveCheckpoint()</a>: weights, then Adam/AdamW moments and step counters, so training continues as if it had never stopped. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the file is not a checkpoint, lacks optimizer state for a layer, or does not match the network, plus everything <a class="el" href="#abd61375b9ff2f82d2426bc00cf8ed763" title="Reads a file written by Save() (or by 0.1.0a8 and earlier) back into net&#39;s already-compiled weight ar...">Load()</a> throws. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afccc10bacb1b30bebe639ee411561f4c" name="afccc10bacb1b30bebe639ee411561f4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afccc10bacb1b30bebe639ee411561f4c">&#9670;&#160;</a></span>LoadWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NetworkType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structDeep_1_1ModelIO_1_1LoadReport.html">LoadReport</a> Deep::ModelIO::LoadWeights </td>
+          <td>(</td>
+          <td class="paramtype">NetworkType &amp;</td>          <td class="paramname"><span class="paramname"><em>net</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>strict</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::function&lt; std::string(const std::string &amp;)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rename</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Loads weights from any safetensors file, for example one exported from PyTorch. </p>
+<p><span class="tt">rename</span> maps each file tensor name to the Deepity name it should fill (<span class="tt">layers.0.weight</span>); it may be empty if the names already match. With <span class="tt">strict</span>, any missing or unexpected tensor throws, naming all of them. Without it, they are reported and the rest still loads. Dtype and shape must match either way. </p>
+
+</div>
+</div>
+<a id="ac945c178dfb8a8ac9f4197a8362cf771" name="ac945c178dfb8a8ac9f4197a8362cf771"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac945c178dfb8a8ac9f4197a8362cf771">&#9670;&#160;</a></span>ReadMetadata()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt; std::string, std::string &gt; Deep::ModelIO::ReadMetadata </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the <span class="tt">__metadata__</span> string map of a model file after validating it, without hashing the data. Use it to read the architecture before building a network. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classDeep_1_1io_1_1SafeTensorsError.html" title="Thrown for any malformed, truncated or unsafe file, and for write failures.">io::SafeTensorsError</a></td><td>for a missing, malformed or truncated file, or a file written with a newer <span class="tt">deepity.format_version</span> than this build understands. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a04e1f0563e66ed86ac842c5116406ee4" name="a04e1f0563e66ed86ac842c5116406ee4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04e1f0563e66ed86ac842c5116406ee4">&#9670;&#160;</a></span>Save()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -193,7 +338,12 @@ template&lt;typename NetworkType&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span>&#160;)</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::map&lt; std::string, std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>metadata</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -203,8 +353,150 @@ template&lt;typename NetworkType&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Writes <span class="tt">net</span>'s weights to a single file at <span class="tt">filepath</span>: a JSON header (per-layer tensor shapes/offsets) followed by the raw float data, back to back. </p>
-<dl class="section return"><dt>Returns</dt><dd>false if <span class="tt">filepath</span> couldn't be opened for writing; true on success. </dd></dl>
+<p>Writes <span class="tt">net</span>'s weights to a single safetensors file at <span class="tt">filepath</span>, atomically, with a content hash and <span class="tt">deepity.*</span> metadata. Padded tensors are written without their padding. </p>
+<dl class="section return"><dt>Returns</dt><dd>true. Failure is reported by exception, so the reason is never lost. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classDeep_1_1io_1_1SafeTensorsError.html" title="Thrown for any malformed, truncated or unsafe file, and for write failures.">io::SafeTensorsError</a></td><td>if the file can't be written (message names the path and cause). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">metadata</td><td>extra string entries stored in <span class="tt">__metadata__</span> (for example <span class="tt">deepity.model</span>, the architecture JSON). Keys must not collide with the ones <a class="el" href="#a04e1f0563e66ed86ac842c5116406ee4" title="Writes net&#39;s weights to a single safetensors file at filepath, atomically, with a content hash and de...">Save()</a> sets itself. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af51d736a66ced5aeb4274d7c53d63ceb" name="af51d736a66ced5aeb4274d7c53d63ceb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af51d736a66ced5aeb4274d7c53d63ceb">&#9670;&#160;</a></span>SaveCheckpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NetworkType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Deep::ModelIO::SaveCheckpoint </td>
+          <td>(</td>
+          <td class="paramtype">const NetworkType &amp;</td>          <td class="paramname"><span class="paramname"><em>net</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::map&lt; std::string, std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>metadata</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Like <a class="el" href="#a04e1f0563e66ed86ac842c5116406ee4" title="Writes net&#39;s weights to a single safetensors file at filepath, atomically, with a content hash and de...">Save()</a>, but also writes everything needed to resume training: Adam/AdamW moments and step counters for every layer. The file has <span class="tt">deepity.kind = "checkpoint"</span>; <a class="el" href="#abd61375b9ff2f82d2426bc00cf8ed763" title="Reads a file written by Save() (or by 0.1.0a8 and earlier) back into net&#39;s already-compiled weight ar...">Load()</a> still reads its weights, <a class="el" href="#a341ffa52a4a7ee51f2a5ac2aeb30491f" title="Loads a checkpoint written by SaveCheckpoint(): weights, then Adam/AdamW moments and step counters,...">LoadCheckpoint()</a> restores the optimizer state too. Caller state (epoch, step, learning-rate position, RNG) goes in <span class="tt">metadata</span>. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>for a layer without optimizer-state accessors. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a20a92c2c0716fab513ff9cf3f4062103" name="a20a92c2c0716fab513ff9cf3f4062103"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20a92c2c0716fab513ff9cf3f4062103">&#9670;&#160;</a></span>SaveCheckpointSharded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NetworkType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Deep::ModelIO::SaveCheckpointSharded </td>
+          <td>(</td>
+          <td class="paramtype">const NetworkType &amp;</td>          <td class="paramname"><span class="paramname"><em>net</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>indexPath</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>maxShardBytes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::map&lt; std::string, std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>metadata</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sharded form of <a class="el" href="#af51d736a66ced5aeb4274d7c53d63ceb" title="Like Save(), but also writes everything needed to resume training: Adam/AdamW moments and step counte...">SaveCheckpoint()</a>. </p>
+
+</div>
+</div>
+<a id="af04113c9ec816b011da3b25149ecca01" name="af04113c9ec816b011da3b25149ecca01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af04113c9ec816b011da3b25149ecca01">&#9670;&#160;</a></span>SaveSharded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename NetworkType&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Deep::ModelIO::SaveSharded </td>
+          <td>(</td>
+          <td class="paramtype">const NetworkType &amp;</td>          <td class="paramname"><span class="paramname"><em>net</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>indexPath</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>maxShardBytes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::map&lt; std::string, std::string &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>metadata</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Like <a class="el" href="#a04e1f0563e66ed86ac842c5116406ee4" title="Writes net&#39;s weights to a single safetensors file at filepath, atomically, with a content hash and de...">Save()</a>, but splits the file over several shards of at most <span class="tt">maxShardBytes</span> each (see SafeTensorsWriter::WriteSharded). <span class="tt">indexPath</span> must end in <span class="tt">.safetensors.index.json</span>; <a class="el" href="#abd61375b9ff2f82d2426bc00cf8ed763" title="Reads a file written by Save() (or by 0.1.0a8 and earlier) back into net&#39;s already-compiled weight ar...">Load()</a>, <a class="el" href="#a341ffa52a4a7ee51f2a5ac2aeb30491f" title="Loads a checkpoint written by SaveCheckpoint(): weights, then Adam/AdamW moments and step counters,...">LoadCheckpoint()</a> and <a class="el" href="#ac945c178dfb8a8ac9f4197a8362cf771" title="Returns the __metadata__ string map of a model file after validating it, without hashing the data....">ReadMetadata()</a> accept that index path as they do a file path. </p>
 
 </div>
 </div>

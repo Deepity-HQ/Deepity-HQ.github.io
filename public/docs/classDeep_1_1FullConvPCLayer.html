@@ -139,7 +139,7 @@ Inheritance diagram for Deep::FullConvPCLayer:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:afea1dff45f5ed9c7a48dbc16ad84cf8d" id="r_afea1dff45f5ed9c7a48dbc16ad84cf8d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afea1dff45f5ed9c7a48dbc16ad84cf8d">FullConvPCLayer</a> (int inChannels, int outChannels, int inHeight, int inWidth, int kernelH, int kernelW, int strideH, int strideW, int padH, int padW, int terminalSize, int batchSize, float learningRate, float inferenceRate, float feedback, float lmbda, <a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a> aType, <a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a> dType, int poolH=1, int poolW=1, int poolStrideH=1, int poolStrideW=1, <a class="el" href="namespaceDeep.html#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> *backend=nullptr)</td></tr>
+<tr class="memitem:afea1dff45f5ed9c7a48dbc16ad84cf8d" id="r_afea1dff45f5ed9c7a48dbc16ad84cf8d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afea1dff45f5ed9c7a48dbc16ad84cf8d">FullConvPCLayer</a> (int inChannels, int outChannels, int inHeight, int inWidth, int kernelH, int kernelW, int strideH, int strideW, int padH, int padW, int terminalSize, int batchSize, float learningRate, float inferenceRate, float feedback, float lmbda, <a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a> aType, <a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a> dType, int poolH=1, int poolW=1, int poolStrideH=1, int poolStrideW=1, <a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *backend=nullptr)</td></tr>
 <tr class="memitem:aef11b1098e1e769a7dc8a4a223a17dd8" id="r_aef11b1098e1e769a7dc8a4a223a17dd8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aef11b1098e1e769a7dc8a4a223a17dd8">~FullConvPCLayer</a> () override=default</td></tr>
 <tr class="memitem:a02a8544f6526918de4464af6768e37e3" id="r_a02a8544f6526918de4464af6768e37e3"><td class="memTemplParams" colspan="2">template&lt;typename ArenaT&gt; </td></tr>
 <tr class="memitem:a02a8544f6526918de4464af6768e37e3 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a02a8544f6526918de4464af6768e37e3">BindMemory</a> (ArenaT &amp;arena)</td></tr>
@@ -189,6 +189,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a331e44518f4e9f78cbfa5274c12a374d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the states after calculation.  <br /></td></tr>
 <tr class="memitem:a4f82276ccddb702abf61a768c2454b76" id="r_a4f82276ccddb702abf61a768c2454b76"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4f82276ccddb702abf61a768c2454b76">UpdateWeights</a> () noexcept override</td></tr>
 <tr class="memdesc:a4f82276ccddb702abf61a768c2454b76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates the weights after state updates.  <br /></td></tr>
+<tr class="memitem:a14b9f3d6be440fba0547b8d14c94365a" id="r_a14b9f3d6be440fba0547b8d14c94365a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a14b9f3d6be440fba0547b8d14c94365a">CenterWeights</a> () noexcept override</td></tr>
+<tr class="memdesc:a14b9f3d6be440fba0547b8d14c94365a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtracts each row's mean from W (see <a class="el" href="classDeep_1_1IComputeBackendT.html#a3b8d4085d109dcb17ff2dfb9e8d3a358">IComputeBackend::CenterRows()</a>).  <br /></td></tr>
 <tr class="memitem:aed4af7565e14ab375d03bd9446e03a69" id="r_aed4af7565e14ab375d03bd9446e03a69"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aed4af7565e14ab375d03bd9446e03a69">DirectFeedbackUpdate</a> () noexcept</td></tr>
 <tr class="memitem:a749d6047a8e610ceb6882d221f32e113" id="r_a749d6047a8e610ceb6882d221f32e113"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a749d6047a8e610ceb6882d221f32e113">PrepareConvWorkspace</a> () noexcept</td></tr>
 <tr class="memdesc:a749d6047a8e610ceb6882d221f32e113"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pre-grows the backend's cuDNN conv workspace for this layer's own shape. Must be called once per layer, after Compile() binds its memory but before the network's first BeginGraphCapture(). No-op when outChannels==0 (the terminal layer).  <br /></td></tr>
@@ -218,12 +220,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a6ac16314aa5ddc8da31e8fa24930d8bc" id="r_a6ac16314aa5ddc8da31e8fa24930d8bc"><td class="memItemLeft">const float *&#160;</td><td class="memItemRight"><a class="el" href="#a6ac16314aa5ddc8da31e8fa24930d8bc">GetBiases</a> () const noexcept</td></tr>
 <tr class="memitem:abf830311d365f100e4dfd177ddd1d76d" id="r_abf830311d365f100e4dfd177ddd1d76d"><td class="memItemLeft">float *&#160;</td><td class="memItemRight"><a class="el" href="#abf830311d365f100e4dfd177ddd1d76d">GetBiases</a> () noexcept</td></tr>
 <tr class="memdesc:abf830311d365f100e4dfd177ddd1d76d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mutable overload of <a class="el" href="#abf830311d365f100e4dfd177ddd1d76d" title="Mutable overload of GetBiases() above, needed so backend copies (e.g. CopyFromHost in set_biases bind...">GetBiases()</a> above, needed so backend copies (e.g. CopyFromHost in set_biases bindings) can write into b.  <br /></td></tr>
-<tr class="memitem:a2d526606e17b3a45e6322a78b20e6b46" id="r_a2d526606e17b3a45e6322a78b20e6b46"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a2d526606e17b3a45e6322a78b20e6b46">GetBackend</a> () const noexcept</td></tr>
+<tr class="memitem:a2d526606e17b3a45e6322a78b20e6b46" id="r_a2d526606e17b3a45e6322a78b20e6b46"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a2d526606e17b3a45e6322a78b20e6b46">GetBackend</a> () const noexcept</td></tr>
 <tr class="memdesc:a2d526606e17b3a45e6322a78b20e6b46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the compute backend this layer routes all math through, so Python bindings can safely copy device-resident buffers to the host instead of exposing a raw device pointer as if it were host memory (see LayerBindings.cpp's ViewOwnedBy / CopyFromBackend).  <br /></td></tr>
 <tr class="memitem:abde3668f1e55c73c8e2cddf91c3b679b" id="r_abde3668f1e55c73c8e2cddf91c3b679b"><td class="memItemLeft">std::vector&lt; float &gt;&#160;</td><td class="memItemRight"><a class="el" href="#abde3668f1e55c73c8e2cddf91c3b679b">GetDiagnosticStats</a> () const noexcept</td></tr>
 <tr class="memdesc:abde3668f1e55c73c8e2cddf91c3b679b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns {error mean, error RMS, weight L2 norm, fraction of mu elements exactly 0} for this layer's current state. Call right after TrainStep() for diagnostics on the state that drove the last weight update.  <br /></td></tr>
 <tr class="memitem:ae87f536acb67518a6b206a50747a3d4c" id="r_ae87f536acb67518a6b206a50747a3d4c"><td class="memItemLeft">std::map&lt; std::string, <a class="el" href="structDeep_1_1TensorDescriptor.html">TensorDescriptor</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae87f536acb67518a6b206a50747a3d4c">GetStateDict</a> () const override</td></tr>
 <tr class="memdesc:ae87f536acb67518a6b206a50747a3d4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns this layer's named, shaped weight/bias tensors, for <a class="el" href="classDeep_1_1ModelIO.html" title="Static save/load helpers for any network type exposing GetLayers(), templated so it works across ever...">ModelIO</a>'s save/load. Empty by default; override to expose a layer's actual parameters.     <br /></td></tr>
+<tr class="memitem:aa1fc8ed0169e11fdea1f5ebbdd033dd9" id="r_aa1fc8ed0169e11fdea1f5ebbdd033dd9"><td class="memItemLeft">std::map&lt; std::string, int * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa1fc8ed0169e11fdea1f5ebbdd033dd9">GetOptimizerCounters</a> () const override</td></tr>
+<tr class="memdesc:aa1fc8ed0169e11fdea1f5ebbdd033dd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adam/AdamW moments already travel inside <a class="el" href="#ae87f536acb67518a6b206a50747a3d4c" title="Returns this layer&#39;s named, shaped weight/bias tensors, for ModelIO&#39;s save/load. Empty by default; ov...">GetStateDict()</a> (m_W, v_W, ...), so only the step counters are extra for a checkpoint.  <br /></td></tr>
+<tr class="memitem:a79cac6eb127db94ac51109c41c40733d" id="r_a79cac6eb127db94ac51109c41c40733d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a79cac6eb127db94ac51109c41c40733d">SupportsCheckpoint</a> () const noexcept override</td></tr>
+<tr class="memdesc:a79cac6eb127db94ac51109c41c40733d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <a class="el" href="classDeep_1_1Layer.html#af7b95001ba04308a6dbbf96ba21b31aa" title="Optimizer state (Adam/AdamW moments) for a training checkpoint, keyed by &quot;weight.m&quot;,...">GetOptimizerStateDict()</a>/GetOptimizerCounters() describe all of this layer's optimizer state. <a class="el" href="classDeep_1_1ModelIO.html" title="Static save/load helpers for any network type exposing GetLayers(), templated so it works across ever...">ModelIO</a> refuses to write a checkpoint through a layer that returns false.  <br /></td></tr>
+<tr class="memitem:a796d3a9d3736d141e12f974c2b6087c9" id="r_a796d3a9d3736d141e12f974c2b6087c9"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a796d3a9d3736d141e12f974c2b6087c9">DeviceCounterBackend</a> () const noexcept override</td></tr>
+<tr class="memdesc:a796d3a9d3736d141e12f974c2b6087c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Like <a class="el" href="classDeep_1_1Layer.html#a0017b59b9cc6130959f35d29b590accf" title="The backend whose device memory holds this layer&#39;s GetStateDict() and GetOptimizerStateDict() tensors...">DeviceStateBackend()</a>, for the counters alone. A layer that stages its tensors itself (SyncStateDictFromDevice) overrides only this one.     <br /></td></tr>
 <tr class="memitem:ae887376028819f1b0d6bcff58c49951d" id="r_ae887376028819f1b0d6bcff58c49951d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae887376028819f1b0d6bcff58c49951d">SyncStateDictFromDevice</a> () const override</td></tr>
 <tr class="memdesc:ae887376028819f1b0d6bcff58c49951d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies this layer's parameters from device memory into the host-readable buffers <a class="el" href="#ae87f536acb67518a6b206a50747a3d4c" title="Returns this layer&#39;s named, shaped weight/bias tensors, for ModelIO&#39;s save/load. Empty by default; ov...">GetStateDict()</a> exposes, so a save can read them directly. No-op by default, for layers whose <a class="el" href="#ae87f536acb67518a6b206a50747a3d4c" title="Returns this layer&#39;s named, shaped weight/bias tensors, for ModelIO&#39;s save/load. Empty by default; ov...">GetStateDict()</a> already returns live host pointers.     <br /></td></tr>
 <tr class="memitem:abe18f810890acbcf74661841c49044e2" id="r_abe18f810890acbcf74661841c49044e2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abe18f810890acbcf74661841c49044e2">SyncStateDictToDevice</a> () override</td></tr>
@@ -248,10 +256,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a7345cceda85f2a8c845fc00db21c6d4d pub_methods_classDeep_1_1Layer" id="r_a7345cceda85f2a8c845fc00db21c6d4d"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1Layer.html#a7345cceda85f2a8c845fc00db21c6d4d">~Layer</a> ()=default</td></tr>
 <tr class="memitem:aa25f07b8ffa01f5de94cd96edbcd103d pub_methods_classDeep_1_1Layer" id="r_aa25f07b8ffa01f5de94cd96edbcd103d"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1Layer.html#aa25f07b8ffa01f5de94cd96edbcd103d">Flush</a> () noexcept</td></tr>
 <tr class="memdesc:aa25f07b8ffa01f5de94cd96edbcd103d pub_methods_classDeep_1_1Layer"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes remaining batches.  <br /></td></tr>
+<tr class="memitem:af7b95001ba04308a6dbbf96ba21b31aa pub_methods_classDeep_1_1Layer" id="r_af7b95001ba04308a6dbbf96ba21b31aa"><td class="memItemLeft">virtual std::map&lt; std::string, <a class="el" href="structDeep_1_1TensorDescriptor.html">TensorDescriptor</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1Layer.html#af7b95001ba04308a6dbbf96ba21b31aa">GetOptimizerStateDict</a> () const</td></tr>
+<tr class="memdesc:af7b95001ba04308a6dbbf96ba21b31aa pub_methods_classDeep_1_1Layer"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optimizer state (Adam/AdamW moments) for a training checkpoint, keyed by "weight.m", "weight.v", "bias.m", "bias.v", "psi.m", "psi.v". Empty for a layer that owns no weights. Only meaningful when <a class="el" href="classDeep_1_1Layer.html#ad9e2124d783c2290d7ae79021294d373" title="Whether GetOptimizerStateDict()/GetOptimizerCounters() describe all of this layer&#39;s optimizer state....">SupportsCheckpoint()</a> is true.  <br /></td></tr>
+<tr class="memitem:a0017b59b9cc6130959f35d29b590accf pub_methods_classDeep_1_1Layer" id="r_a0017b59b9cc6130959f35d29b590accf"><td class="memItemLeft">virtual <a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *&#160;</td><td class="memItemRight"><a class="el" href="classDeep_1_1Layer.html#a0017b59b9cc6130959f35d29b590accf">DeviceStateBackend</a> () const noexcept</td></tr>
+<tr class="memdesc:a0017b59b9cc6130959f35d29b590accf pub_methods_classDeep_1_1Layer"><td class="mdescLeft">&#160;</td><td class="mdescRight">The backend whose device memory holds this layer's <a class="el" href="classDeep_1_1Layer.html#a5ad7ffebc2a789ad47d2afa371f6225e" title="Returns this layer&#39;s named, shaped weight/bias tensors, for ModelIO&#39;s save/load. Empty by default; ov...">GetStateDict()</a> and <a class="el" href="classDeep_1_1Layer.html#af7b95001ba04308a6dbbf96ba21b31aa" title="Optimizer state (Adam/AdamW moments) for a training checkpoint, keyed by &quot;weight.m&quot;,...">GetOptimizerStateDict()</a> tensors and optimizer counters, or nullptr when they are host memory. <a class="el" href="classDeep_1_1ModelIO.html" title="Static save/load helpers for any network type exposing GetLayers(), templated so it works across ever...">ModelIO</a> stages device tensors through it, so a GPU layer needs no staging code of its own.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-types" class="groupheader"><a id="pro-types" name="pro-types"></a>
 Protected Types</h2></td></tr>
-<tr class="memitem:a7d22c5c22de3ffd519ffff29b7ec099b" id="r_a7d22c5c22de3ffd519ffff29b7ec099b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a7d22c5c22de3ffd519ffff29b7ec099b">BackendDeleter</a> = void (*)(<a class="el" href="namespaceDeep.html#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a>*)</td></tr>
+<tr class="memitem:a7d22c5c22de3ffd519ffff29b7ec099b" id="r_a7d22c5c22de3ffd519ffff29b7ec099b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a7d22c5c22de3ffd519ffff29b7ec099b">BackendDeleter</a> = void (*)(<a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a>*)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -306,7 +318,7 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a7fe658dcb43b3535e3b8d8f70798d782" id="r_a7fe658dcb43b3535e3b8d8f70798d782"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7fe658dcb43b3535e3b8d8f70798d782">derivativeType</a></td></tr>
 <tr class="memitem:aaa28ba7d54a94f25fa236589c982e189" id="r_aaa28ba7d54a94f25fa236589c982e189"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaa28ba7d54a94f25fa236589c982e189">opt</a> = <a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02a50ecf75f1077e1d250a781764b89cbc2">OptimizerType::SGD</a></td></tr>
 <tr class="memitem:aca569bc2e48774fec919cc94826df5d6" id="r_aca569bc2e48774fec919cc94826df5d6"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a>&#160;</td><td class="memItemRight"><a class="el" href="#aca569bc2e48774fec919cc94826df5d6">optPsi</a> = <a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02a50ecf75f1077e1d250a781764b89cbc2">OptimizerType::SGD</a></td></tr>
-<tr class="memitem:aed805c3b01bb0040b4c7374ad146dd48" id="r_aed805c3b01bb0040b4c7374ad146dd48"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="namespaceDeep.html#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a>, <a class="el" href="#a7d22c5c22de3ffd519ffff29b7ec099b">BackendDeleter</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aed805c3b01bb0040b4c7374ad146dd48">backend</a></td></tr>
+<tr class="memitem:aed805c3b01bb0040b4c7374ad146dd48" id="r_aed805c3b01bb0040b4c7374ad146dd48"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a>, <a class="el" href="#a7d22c5c22de3ffd519ffff29b7ec099b">BackendDeleter</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aed805c3b01bb0040b4c7374ad146dd48">backend</a></td></tr>
 <tr class="memitem:addac1248ba734132acf8f11524b6ac82" id="r_addac1248ba734132acf8f11524b6ac82"><td class="memItemLeft">float *&#160;</td><td class="memItemRight"><a class="el" href="#addac1248ba734132acf8f11524b6ac82">z</a> = nullptr</td></tr>
 <tr class="memitem:a6e4128b94f47c8c85c17f2aa47122792" id="r_a6e4128b94f47c8c85c17f2aa47122792"><td class="memItemLeft">float *&#160;</td><td class="memItemRight"><a class="el" href="#a6e4128b94f47c8c85c17f2aa47122792">e</a> = nullptr</td></tr>
 <tr class="memitem:a4c8df05a719d575d7f1926cd1b55e5ac" id="r_a4c8df05a719d575d7f1926cd1b55e5ac"><td class="memItemLeft">float *&#160;</td><td class="memItemRight"><a class="el" href="#a4c8df05a719d575d7f1926cd1b55e5ac">dz_dt</a> = nullptr</td></tr>
@@ -386,7 +398,7 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#a7d22c5c22de3ffd519ffff29b7ec099b">Deep::FullConvPCLayer::BackendDeleter</a> = void (*)(<a class="el" href="namespaceDeep.html#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a>*)</td>
+          <td class="memname">using <a class="el" href="#a7d22c5c22de3ffd519ffff29b7ec099b">Deep::FullConvPCLayer::BackendDeleter</a> = void (*)(<a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a>*)</td>
         </tr>
       </table>
   </td>
@@ -518,7 +530,7 @@ Protected Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespaceDeep.html#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> *</td>          <td class="paramname"><span class="paramname"><em>backend</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -628,6 +640,35 @@ template&lt;typename ArenaT&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a14b9f3d6be440fba0547b8d14c94365a" name="a14b9f3d6be440fba0547b8d14c94365a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14b9f3d6be440fba0547b8d14c94365a">&#9670;&#160;</a></span>CenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::FullConvPCLayer::CenterWeights </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Subtracts each row's mean from W (see <a class="el" href="classDeep_1_1IComputeBackendT.html#a3b8d4085d109dcb17ff2dfb9e8d3a358">IComputeBackend::CenterRows()</a>). </p>
+
+<p>Reimplemented from <a class="el" href="classDeep_1_1Layer.html#ad99d56594565d02cf3e9c3192ba787f0">Deep::Layer</a>.</p>
 
 </div>
 </div>
@@ -772,6 +813,35 @@ template&lt;typename ArenaT&gt; </div>
 
 </div>
 </div>
+<a id="a796d3a9d3736d141e12f974c2b6087c9" name="a796d3a9d3736d141e12f974c2b6087c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a796d3a9d3736d141e12f974c2b6087c9">&#9670;&#160;</a></span>DeviceCounterBackend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> * Deep::FullConvPCLayer::DeviceCounterBackend </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Like <a class="el" href="classDeep_1_1Layer.html#a0017b59b9cc6130959f35d29b590accf" title="The backend whose device memory holds this layer&#39;s GetStateDict() and GetOptimizerStateDict() tensors...">DeviceStateBackend()</a>, for the counters alone. A layer that stages its tensors itself (SyncStateDictFromDevice) overrides only this one.    </p>
+
+<p>Reimplemented from <a class="el" href="classDeep_1_1Layer.html#abe210906877464775d8efa4ff2a68531">Deep::Layer</a>.</p>
+
+</div>
+</div>
 <a id="aed4af7565e14ab375d03bd9446e03a69" name="aed4af7565e14ab375d03bd9446e03a69"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aed4af7565e14ab375d03bd9446e03a69">&#9670;&#160;</a></span>DirectFeedbackUpdate()</h2>
 
@@ -886,7 +956,7 @@ template&lt;typename ArenaT&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespaceDeep.html#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a> * Deep::FullConvPCLayer::GetBackend </td>
+          <td class="memname"><a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a> * Deep::FullConvPCLayer::GetBackend </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -1370,6 +1440,35 @@ template&lt;typename ArenaT&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa1fc8ed0169e11fdea1f5ebbdd033dd9" name="aa1fc8ed0169e11fdea1f5ebbdd033dd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1fc8ed0169e11fdea1f5ebbdd033dd9">&#9670;&#160;</a></span>GetOptimizerCounters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt; std::string, int * &gt; Deep::FullConvPCLayer::GetOptimizerCounters </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adam/AdamW moments already travel inside <a class="el" href="#ae87f536acb67518a6b206a50747a3d4c" title="Returns this layer&#39;s named, shaped weight/bias tensors, for ModelIO&#39;s save/load. Empty by default; ov...">GetStateDict()</a> (m_W, v_W, ...), so only the step counters are extra for a checkpoint. </p>
+
+<p>Reimplemented from <a class="el" href="classDeep_1_1Layer.html#a1fd0c5f0dd46c4be0ad8815049f7c204">Deep::Layer</a>.</p>
 
 </div>
 </div>
@@ -2390,6 +2489,35 @@ Digital Simulation", <a href="https://arxiv.org/abs/2505.20137">https://arxiv.or
 
 </div>
 </div>
+<a id="a79cac6eb127db94ac51109c41c40733d" name="a79cac6eb127db94ac51109c41c40733d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79cac6eb127db94ac51109c41c40733d">&#9670;&#160;</a></span>SupportsCheckpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Deep::FullConvPCLayer::SupportsCheckpoint </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether <a class="el" href="classDeep_1_1Layer.html#af7b95001ba04308a6dbbf96ba21b31aa" title="Optimizer state (Adam/AdamW moments) for a training checkpoint, keyed by &quot;weight.m&quot;,...">GetOptimizerStateDict()</a>/GetOptimizerCounters() describe all of this layer's optimizer state. <a class="el" href="classDeep_1_1ModelIO.html" title="Static save/load helpers for any network type exposing GetLayers(), templated so it works across ever...">ModelIO</a> refuses to write a checkpoint through a layer that returns false. </p>
+
+<p>Reimplemented from <a class="el" href="classDeep_1_1Layer.html#ad9e2124d783c2290d7ae79021294d373">Deep::Layer</a>.</p>
+
+</div>
+</div>
 <a id="ae887376028819f1b0d6bcff58c49951d" name="ae887376028819f1b0d6bcff58c49951d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae887376028819f1b0d6bcff58c49951d">&#9670;&#160;</a></span>SyncStateDictFromDevice()</h2>
 
@@ -2710,7 +2838,7 @@ Digital Simulation", <a href="https://arxiv.org/abs/2505.20137">https://arxiv.or
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::unique_ptr&lt;<a class="el" href="namespaceDeep.html#a24f44e5368f10174045be9658b125eb4">IComputeBackend</a>, <a class="el" href="#a7d22c5c22de3ffd519ffff29b7ec099b">BackendDeleter</a>&gt; Deep::FullConvPCLayer::backend</td>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="namespaceDeep.html#ab437dd37ef5f53101b387ae0c68e44b4">IComputeBackend</a>, <a class="el" href="#a7d22c5c22de3ffd519ffff29b7ec099b">BackendDeleter</a>&gt; Deep::FullConvPCLayer::backend</td>
         </tr>
       </table>
   </td>

@@ -25,12 +25,13 @@ var searchData=
   ['_7egaussseidelpcnetworkt_22',['~GaussSeidelPCNetworkT',['../classDeep_1_1GaussSeidelPCNetworkT.html#a25357875ad968940a99891e4573b7054',1,'Deep::GaussSeidelPCNetworkT']]],
   ['_7eicomputebackendt_23',['~IComputeBackendT',['../classDeep_1_1IComputeBackendT.html#a59839b469fd6de99dbb476b3d53644c2',1,'Deep::IComputeBackendT']]],
   ['_7elayer_24',['~Layer',['../classDeep_1_1Layer.html#a7345cceda85f2a8c845fc00db21c6d4d',1,'Deep::Layer']]],
-  ['_7ememoryarenat_25',['~MemoryArenaT',['../classDeep_1_1MemoryArenaT.html#a9d9fa49e27e26f587a2311b44b894180',1,'Deep::MemoryArenaT']]],
-  ['_7esimpleconvpclayert_26',['~SimpleConvPCLayerT',['../classDeep_1_1SimpleConvPCLayerT.html#a505a52cbc286933aae117a8b773124e5',1,'Deep::SimpleConvPCLayerT']]],
-  ['_7esimpleconvpcnetwork_27',['~SimpleConvPCNetwork',['../classDeep_1_1SimpleConvPCNetwork.html#a0d57b4f616137bfe453f971933f96e3d',1,'Deep::SimpleConvPCNetwork']]],
-  ['_7esimpleconvpcnetworkt_28',['~SimpleConvPCNetworkT',['../classDeep_1_1SimpleConvPCNetworkT.html#a8b584b4186cc3080c425bd48fc27169a',1,'Deep::SimpleConvPCNetworkT']]],
-  ['_7esimplepclayert_29',['~SimplePCLayerT',['../classDeep_1_1SimplePCLayerT.html#a514bdff79f1c4e3b54917f054362754b',1,'Deep::SimplePCLayerT']]],
-  ['_7esimplepcnetwork_30',['~SimplePCNetwork',['../classDeep_1_1SimplePCNetwork.html#adf1a0c39d6f5306e4014340d6f87334f',1,'Deep::SimplePCNetwork']]],
-  ['_7esimplepcnetworkt_31',['~SimplePCNetworkT',['../classDeep_1_1SimplePCNetworkT.html#ad310854bc495a3442b3d7d099786611d',1,'Deep::SimplePCNetworkT']]],
-  ['_7etensor_32',['~Tensor',['../classDeep_1_1Tensor.html#a3c4624c2ea76d88572577cb556deb776',1,'Deep::Tensor']]]
+  ['_7emappedfile_25',['~MappedFile',['../classDeep_1_1io_1_1MappedFile.html#aef28aa8cc59b8e178fc6f35b9e0dfcce',1,'Deep::io::MappedFile']]],
+  ['_7ememoryarenat_26',['~MemoryArenaT',['../classDeep_1_1MemoryArenaT.html#a9d9fa49e27e26f587a2311b44b894180',1,'Deep::MemoryArenaT']]],
+  ['_7esimpleconvpclayert_27',['~SimpleConvPCLayerT',['../classDeep_1_1SimpleConvPCLayerT.html#a505a52cbc286933aae117a8b773124e5',1,'Deep::SimpleConvPCLayerT']]],
+  ['_7esimpleconvpcnetwork_28',['~SimpleConvPCNetwork',['../classDeep_1_1SimpleConvPCNetwork.html#a0d57b4f616137bfe453f971933f96e3d',1,'Deep::SimpleConvPCNetwork']]],
+  ['_7esimpleconvpcnetworkt_29',['~SimpleConvPCNetworkT',['../classDeep_1_1SimpleConvPCNetworkT.html#a8b584b4186cc3080c425bd48fc27169a',1,'Deep::SimpleConvPCNetworkT']]],
+  ['_7esimplepclayert_30',['~SimplePCLayerT',['../classDeep_1_1SimplePCLayerT.html#a514bdff79f1c4e3b54917f054362754b',1,'Deep::SimplePCLayerT']]],
+  ['_7esimplepcnetwork_31',['~SimplePCNetwork',['../classDeep_1_1SimplePCNetwork.html#adf1a0c39d6f5306e4014340d6f87334f',1,'Deep::SimplePCNetwork']]],
+  ['_7esimplepcnetworkt_32',['~SimplePCNetworkT',['../classDeep_1_1SimplePCNetworkT.html#ad310854bc495a3442b3d7d099786611d',1,'Deep::SimplePCNetworkT']]],
+  ['_7etensor_33',['~Tensor',['../classDeep_1_1Tensor.html#a3c4624c2ea76d88572577cb556deb776',1,'Deep::Tensor']]]
 ];

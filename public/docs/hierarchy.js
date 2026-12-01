@@ -2,15 +2,17 @@ var hierarchy =
 [
     [ "Deep::AttentionOutputLayer", "classDeep_1_1AttentionOutputLayer.html", null ],
     [ "Deep::AttentionScoresLayer", "classDeep_1_1AttentionScoresLayer.html", null ],
+    [ "Deep::io::Blake3", "classDeep_1_1io_1_1Blake3.html", null ],
+    [ "Deep::io::detail::Blake3State", "structDeep_1_1io_1_1detail_1_1Blake3State.html", null ],
     [ "Deep::ConvPCLayerT&lt; T, AccumT &gt;", "classDeep_1_1ConvPCLayerT.html", null ],
     [ "Deep::ConvPCNetwork", "classDeep_1_1ConvPCNetwork.html", null ],
     [ "Deep::ConvPCNetworkT&lt; T, AccumT &gt;", "classDeep_1_1ConvPCNetworkT.html", null ],
-    [ "Deep::CUDABackendT&lt; T, AccumT &gt;", "classDeep_1_1CUDABackendT.html", null ],
     [ "Deep::DeviceMemoryArenaT&lt; T, AccumT &gt;", "classDeep_1_1DeviceMemoryArenaT.html", null ],
     [ "Deep::DirectKPPCLayerT&lt; T, AccumT &gt;", "classDeep_1_1DirectKPPCLayerT.html", null ],
     [ "Deep::DirectKPPCNetwork", "classDeep_1_1DirectKPPCNetwork.html", null ],
     [ "Deep::DirectKPPCNetworkT&lt; T, AccumT &gt;", "classDeep_1_1DirectKPPCNetworkT.html", null ],
     [ "Deep::DiscriminativePCNetwork", "classDeep_1_1DiscriminativePCNetwork.html", null ],
+    [ "Deep::io::DTypeInfo", "structDeep_1_1io_1_1DTypeInfo.html", null ],
     [ "Deep::DTypeTag&lt; T &gt;", "structDeep_1_1DTypeTag.html", null ],
     [ "Deep::DTypeTag&lt; double &gt;", "structDeep_1_1DTypeTag_3_01double_01_4.html", null ],
     [ "Deep::DTypeTag&lt; float &gt;", "structDeep_1_1DTypeTag_3_01float_01_4.html", null ],
@@ -19,6 +21,7 @@ var hierarchy =
     [ "Deep::DTypeTag&lt; Posit4_0Value &gt;", "structDeep_1_1DTypeTag_3_01Posit4__0Value_01_4.html", null ],
     [ "Deep::DTypeTag&lt; Posit4_1Value &gt;", "structDeep_1_1DTypeTag_3_01Posit4__1Value_01_4.html", null ],
     [ "Deep::DTypeTag&lt; Posit4_2Value &gt;", "structDeep_1_1DTypeTag_3_01Posit4__2Value_01_4.html", null ],
+    [ "Deep::DirectKPPCLayer::ExternalMemory", "structDeep_1_1DirectKPPCLayer_1_1ExternalMemory.html", null ],
     [ "Deep::Fp4E2M1Value", "structDeep_1_1Fp4E2M1Value.html", null ],
     [ "Deep::FullConvPCLayerT&lt; T, AccumT &gt;", "classDeep_1_1FullConvPCLayerT.html", null ],
     [ "Deep::FullConvPCNetwork", "classDeep_1_1FullConvPCNetwork.html", null ],
@@ -32,9 +35,7 @@ var hierarchy =
     [ "Deep::IComputeBackendT&lt; T, AccumT &gt;", "classDeep_1_1IComputeBackendT.html", null ],
     [ "Deep::IComputeBackendT&lt; float, float &gt;", "classDeep_1_1IComputeBackendT.html", [
       [ "Deep::CPUBackend", "classDeep_1_1CPUBackend.html", null ],
-      [ "Deep::CUDABackend", "classDeep_1_1CUDABackend.html", [
-        [ "Deep::CUDABackendT< float, float >", "classDeep_1_1CUDABackendT_3_01float_00_01float_01_4.html", null ]
-      ] ]
+      [ "Deep::CUDABackend", "classDeep_1_1CUDABackend.html", null ]
     ] ],
     [ "Deep::IComputeBackendT&lt; T, T &gt;", "classDeep_1_1IComputeBackendT.html", [
       [ "Deep::CPUBackendT< T, AccumT >", "classDeep_1_1CPUBackendT.html", null ]
@@ -49,6 +50,8 @@ var hierarchy =
       [ "Deep::SimpleConvPCLayer", "classDeep_1_1SimpleConvPCLayer.html", null ],
       [ "Deep::SimplePCLayer", "classDeep_1_1SimplePCLayer.html", null ]
     ] ],
+    [ "Deep::ModelIO::LoadReport", "structDeep_1_1ModelIO_1_1LoadReport.html", null ],
+    [ "Deep::io::MappedFile", "classDeep_1_1io_1_1MappedFile.html", null ],
     [ "Deep::MemoryArenaT&lt; T &gt;", "classDeep_1_1MemoryArenaT.html", null ],
     [ "Deep::ModelIO", "classDeep_1_1ModelIO.html", null ],
     [ "Deep::Posit4_0Value", "structDeep_1_1Posit4__0Value.html", null ],
@@ -56,6 +59,11 @@ var hierarchy =
     [ "Deep::Posit4_2Value", "structDeep_1_1Posit4__2Value.html", null ],
     [ "Deep::ProfileAccumulator", "structDeep_1_1ProfileAccumulator.html", null ],
     [ "Deep::ProfileEntry", "structDeep_1_1ProfileEntry.html", null ],
+    [ "std::runtime_error", null, [
+      [ "Deep::io::SafeTensorsError", "classDeep_1_1io_1_1SafeTensorsError.html", null ]
+    ] ],
+    [ "Deep::io::SafeTensorsReader", "classDeep_1_1io_1_1SafeTensorsReader.html", null ],
+    [ "Deep::io::SafeTensorsWriter", "classDeep_1_1io_1_1SafeTensorsWriter.html", null ],
     [ "Deep::ScopedTimer", "classDeep_1_1ScopedTimer.html", null ],
     [ "Deep::SimpleConvPCLayerT&lt; T, AccumT &gt;", "classDeep_1_1SimpleConvPCLayerT.html", null ],
     [ "Deep::SimpleConvPCNetwork", "classDeep_1_1SimpleConvPCNetwork.html", null ],
@@ -67,5 +75,6 @@ var hierarchy =
     [ "Deep::Tensor", "classDeep_1_1Tensor.html", null ],
     [ "Deep::TensorDescriptor", "structDeep_1_1TensorDescriptor.html", null ],
     [ "Deep::TensorDescriptorT&lt; T &gt;", "structDeep_1_1TensorDescriptorT.html", null ],
+    [ "Deep::io::TensorEntry", "structDeep_1_1io_1_1TensorEntry.html", null ],
     [ "Timer", "classTimer.html", null ]
 ];

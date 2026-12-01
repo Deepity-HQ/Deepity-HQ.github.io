@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['relu_0',['RELU',['../namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61ad346bb4679d29be241279f15d7795c1c',1,'Deep']]]
+  ['packed_0',['Packed',['../namespaceDeep_1_1io.html#acdc55c6a799f2d07c4118d7f9ffdf72faa1977c3f68d4d3bbfe14d0e51a575482',1,'Deep::io']]]
 ];

@@ -1,9 +1,26 @@
 var searchData=
 [
-  ['kernelh_0',['kernelH',['../classDeep_1_1FullConvPCLayer.html#aabf7285d4dc05915ff45b36a9c1798c2',1,'Deep::FullConvPCLayer::kernelH'],['../classDeep_1_1FullConvPCLayerT.html#a0d610e3e2ee44557d61f5e7c2f2dfffe',1,'Deep::FullConvPCLayerT::kernelH']]],
-  ['kernelw_1',['kernelW',['../classDeep_1_1FullConvPCLayer.html#a69701f7e53ea93174ae45906355d2fd1',1,'Deep::FullConvPCLayer::kernelW'],['../classDeep_1_1FullConvPCLayerT.html#af4751517e73dce9230774c353c9e8edc',1,'Deep::FullConvPCLayerT::kernelW']]],
-  ['kfp4e2m1magnitudes_2',['kFp4E2M1Magnitudes',['../namespaceDeep_1_1detail.html#ab6ef939eea4af694745bb386471d3fde',1,'Deep::detail']]],
-  ['kposit4_5f0magnitudes_3',['kPosit4_0Magnitudes',['../namespaceDeep_1_1detail.html#ab6d1af6f7255523b553a92007712f983',1,'Deep::detail']]],
-  ['kposit4_5f1magnitudes_4',['kPosit4_1Magnitudes',['../namespaceDeep_1_1detail.html#a7aa49ef8a7370bd9228d74aeb4037fdc',1,'Deep::detail']]],
-  ['kposit4_5f2magnitudes_5',['kPosit4_2Magnitudes',['../namespaceDeep_1_1detail.html#a3fddbe2c1badb3473bc7f4c65eb8deb3',1,'Deep::detail']]]
+  ['kalignment_0',['kAlignment',['../classDeep_1_1io_1_1SafeTensorsWriter.html#ab0c15a698729637c9b0a44cb6becdaf7',1,'Deep::io::SafeTensorsWriter']]],
+  ['kchunkend_1',['kChunkEnd',['../namespaceDeep_1_1io_1_1HWY__NAMESPACE.html#a77c949fe18809c3f723a830d0897a347',1,'Deep::io::HWY_NAMESPACE']]],
+  ['kchunkstart_2',['kChunkStart',['../namespaceDeep_1_1io_1_1HWY__NAMESPACE.html#ad067a752a7f1ae30a104f8be00728829',1,'Deep::io::HWY_NAMESPACE']]],
+  ['kdtypeskey_3',['kDTypesKey',['../namespaceDeep_1_1io.html#aa7298c0c7e50c7d2b980f15454740b13',1,'Deep::io']]],
+  ['kernelh_4',['kernelH',['../classDeep_1_1FullConvPCLayer.html#aabf7285d4dc05915ff45b36a9c1798c2',1,'Deep::FullConvPCLayer::kernelH'],['../classDeep_1_1FullConvPCLayerT.html#a0d610e3e2ee44557d61f5e7c2f2dfffe',1,'Deep::FullConvPCLayerT::kernelH']]],
+  ['kernelw_5',['kernelW',['../classDeep_1_1FullConvPCLayer.html#a69701f7e53ea93174ae45906355d2fd1',1,'Deep::FullConvPCLayer::kernelW'],['../classDeep_1_1FullConvPCLayerT.html#af4751517e73dce9230774c353c9e8edc',1,'Deep::FullConvPCLayerT::kernelW']]],
+  ['kformatversionkey_6',['kFormatVersionKey',['../namespaceDeep_1_1io.html#a27c22876a050626f358f1bd8b7351fe8',1,'Deep::io']]],
+  ['kfp4e2m1magnitudes_7',['kFp4E2M1Magnitudes',['../namespaceDeep_1_1detail.html#ab6ef939eea4af694745bb386471d3fde',1,'Deep::detail']]],
+  ['khashkey_8',['kHashKey',['../namespaceDeep_1_1io.html#ad6f73940c2c1abf48f31360e47fa49c0',1,'Deep::io']]],
+  ['kind_9',['kind',['../structDeep_1_1io_1_1DTypeInfo.html#a86b31d37a41c8376beb304af8dbaa889',1,'Deep::io::DTypeInfo']]],
+  ['kindexsuffix_10',['kIndexSuffix',['../namespaceDeep_1_1io.html#a821a82a7c0ee2e0ca49aac85ada24f3a',1,'Deep::io']]],
+  ['kiv_11',['kIv',['../namespaceDeep_1_1io_1_1HWY__NAMESPACE.html#a9c03f246281a02047f1a2c591f1f2280',1,'Deep::io::HWY_NAMESPACE']]],
+  ['kmaxbatches_12',['kMaxBatches',['../namespaceDeep_1_1io_1_1HWY__NAMESPACE.html#a62fda71f033a2d42d06956f83f71ab53',1,'Deep::io::HWY_NAMESPACE']]],
+  ['kmaxheaderbytes_13',['kMaxHeaderBytes',['../classDeep_1_1io_1_1SafeTensorsReader.html#a9de60f2502c3d692675aa500d543209c',1,'Deep::io::SafeTensorsReader']]],
+  ['kmaxlanes_14',['kMaxLanes',['../namespaceDeep_1_1io_1_1HWY__NAMESPACE.html#a0cc1b83859087d905770d243e66d2ed8',1,'Deep::io::HWY_NAMESPACE']]],
+  ['kmodelformatversion_15',['kModelFormatVersion',['../namespaceDeep_1_1io.html#ac76ed88598e28db485ee76fddd09a408',1,'Deep::io']]],
+  ['kparent_16',['kParent',['../namespaceDeep_1_1io_1_1HWY__NAMESPACE.html#ab4a100dae1dcc136d48d9f0305afe34e',1,'Deep::io::HWY_NAMESPACE']]],
+  ['kposit4_5f0magnitudes_17',['kPosit4_0Magnitudes',['../namespaceDeep_1_1detail.html#ab6d1af6f7255523b553a92007712f983',1,'Deep::detail']]],
+  ['kposit4_5f1magnitudes_18',['kPosit4_1Magnitudes',['../namespaceDeep_1_1detail.html#a7aa49ef8a7370bd9228d74aeb4037fdc',1,'Deep::detail']]],
+  ['kposit4_5f2magnitudes_19',['kPosit4_2Magnitudes',['../namespaceDeep_1_1detail.html#a3fddbe2c1badb3473bc7f4c65eb8deb3',1,'Deep::detail']]],
+  ['kroot_20',['kRoot',['../namespaceDeep_1_1io_1_1HWY__NAMESPACE.html#a1e106076a62abea1377aaafa3280d846',1,'Deep::io::HWY_NAMESPACE']]],
+  ['kschedule_21',['kSchedule',['../namespaceDeep_1_1io_1_1HWY__NAMESPACE.html#a81cbb300466ef5579ba60edb9ada8661',1,'Deep::io::HWY_NAMESPACE']]],
+  ['ktrainingtensorskey_22',['kTrainingTensorsKey',['../namespaceDeep_1_1io.html#a167ff0635a5d43292025ee61cec76f31',1,'Deep::io']]]
 ];

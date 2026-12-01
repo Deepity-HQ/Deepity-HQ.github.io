@@ -42,7 +42,7 @@ var NAVTREE =
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
       [ "Namespace Members", "namespacemembers.html", [
-        [ "All", "namespacemembers.html", null ],
+        [ "All", "namespacemembers.html", "namespacemembers_dup" ],
         [ "Functions", "namespacemembers_func.html", null ],
         [ "Variables", "namespacemembers_vars.html", null ],
         [ "Typedefs", "namespacemembers_type.html", null ],
@@ -75,24 +75,27 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ActivationDispatch_8h.html",
-"classDeep_1_1CPUBackend.html#a25d526e0867d536d413bc340f16241c7",
-"classDeep_1_1CPUBackendT.html#afac55a550f0454696e482667a8ac10a3",
-"classDeep_1_1ConvPCLayer.html#afee30e07ebd335ccb46344fe74ec4f09",
-"classDeep_1_1DirectKPPCLayer.html#a2a36933a1dda7672df0ba5212a4a79a8",
-"classDeep_1_1DirectKPPCLayerT.html#a88883cae6d1179f9f75b0000df2f7e30",
-"classDeep_1_1DiscriminativePCLayer.html#ae2c3689fdc9ad5e24a881d668fecf4db",
-"classDeep_1_1FullConvPCLayer.html#a7abc698e59d5a75ddde5baa4cbc6afe8",
-"classDeep_1_1FullConvPCLayerT.html#a3939ffc7f3556009b6ec7b5c4351b9b5",
-"classDeep_1_1FullConvPCNetwork.html",
-"classDeep_1_1FullPCLayer.html#a69bf2bf0bade00a00bdda253fa52e4ea",
-"classDeep_1_1FullPCLayerT.html#a9a9ab41cd596ce2968ef6a73e6ff4d2a",
-"classDeep_1_1GaussSeidelPCLayer.html#a00a67e3faab588cb2f2f4e7aeb2e7194",
-"classDeep_1_1GaussSeidelPCNetwork.html#a795672cbea690c6a4039b0f224010d8d",
-"classDeep_1_1MemoryArenaT.html#a97a5e9c5fa05a0bad656f4a56c57e78b",
-"classDeep_1_1SimpleConvPCNetwork.html#ad8051973a1f7dd181fdcf76138e4d881",
-"classDeep_1_1SimplePCLayerT.html#acca3718c34bc6f948bf9c85abb234409",
-"functions_i.html",
-"structDeep_1_1DTypeTag_3_01Posit4__2Value_01_4.html"
+"classDeep_1_1CPUBackend.html#a03c9b56f2e3b7b7ee70eb547cf2c4d84",
+"classDeep_1_1CPUBackendT.html#aab50ef780a938d02899309709f3aa468",
+"classDeep_1_1ConvPCLayer.html#a43f835d07822ece37137deda95500965",
+"classDeep_1_1ConvPCNetworkT.html#a5972afaf6f2c18c44a7c6dca468f6150",
+"classDeep_1_1DirectKPPCLayer.html#aebe1e3ae0780dbf28cfb98baaa89bb9d",
+"classDeep_1_1DirectKPPCNetwork.html#aec5a1fdf891b7b40c9a2ce941eb8c6fd",
+"classDeep_1_1FullConvPCLayer.html#a05470ea14f0054fb1b6600cc04110b2c",
+"classDeep_1_1FullConvPCLayer.html#ac647d423f3026bcd541a157859a700a1",
+"classDeep_1_1FullConvPCLayerT.html#a7c8b600fd0f2bed6aeced78f8d01c566",
+"classDeep_1_1FullConvPCNetworkT.html#a08a150c436d47a024755027ff4c2a90b",
+"classDeep_1_1FullPCLayer.html#ac7d6f8c0c530cf866e0048b4977c25d8",
+"classDeep_1_1FullPCLayerT.html#ab664fccbba9c175271184bc952a60dcc",
+"classDeep_1_1FullPCNetworkT.html#acb9d6f7a162bf4694c5361e17f68c673",
+"classDeep_1_1GaussSeidelPCLayerT.html#aefb022d6f446151e0ceb6a65602ba177",
+"classDeep_1_1IComputeBackendT.html#ae735dc61b233cb826eaddb9f1882cd26",
+"classDeep_1_1SimpleConvPCLayerT.html#a66c3023b4a8803ae69f03f92abadac6d",
+"classDeep_1_1SimplePCLayer.html#ad11de9700d2b1161f31bc38976cca37d",
+"classDeep_1_1SimplePCNetworkT.html#a5cabae9b7cf2062b9e783c518262a04f",
+"index.html",
+"namespacemembers_d.html",
+"structDeep_1_1io_1_1TensorEntry.html#a74d166ecece16cb2be64246587188fdf"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

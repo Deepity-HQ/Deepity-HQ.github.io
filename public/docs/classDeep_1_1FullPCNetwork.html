@@ -147,6 +147,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a850cd227f191abfaa4b58b89362ce443"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets each layer's state without touching learned weights.  <br /></td></tr>
 <tr class="memitem:ad2d6f995f08550e14a8493fbc750f86d" id="r_ad2d6f995f08550e14a8493fbc750f86d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad2d6f995f08550e14a8493fbc750f86d">Clamp</a> (const std::vector&lt; float &gt; &amp;input)</td></tr>
 <tr class="memdesc:ad2d6f995f08550e14a8493fbc750f86d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clamps the input to the first layer.  <br /></td></tr>
+<tr class="memitem:af0113f137a32498049a0ff3a97d8ccf6" id="r_af0113f137a32498049a0ff3a97d8ccf6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af0113f137a32498049a0ff3a97d8ccf6">ClampDevice</a> (const float *deviceSrc, size_t n)</td></tr>
+<tr class="memdesc:af0113f137a32498049a0ff3a97d8ccf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <a class="el" href="#ad2d6f995f08550e14a8493fbc750f86d" title="Clamps the input to the first layer.">Clamp()</a>, but <span class="tt">deviceSrc</span> is already a pointer on this network's own backend device. For GPU interop only &ndash; see <a class="el" href="classDeep_1_1FullPCLayer.html#adb39498c91b544f35918831fb4b3f400" title="Same as ClampState(), but deviceSrc is already a pointer on this layer&#39;s own backend device (copied v...">FullPCLayer::ClampStateDevice()</a>.  <br /></td></tr>
 <tr class="memitem:a9db6b1e49c225821865d25c367ef7015" id="r_a9db6b1e49c225821865d25c367ef7015"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9db6b1e49c225821865d25c367ef7015">ProjectForward</a> () noexcept</td></tr>
 <tr class="memdesc:a9db6b1e49c225821865d25c367ef7015"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seeds hidden layers from a genuine forward pass through current weights, instead of zero-init. Call after <a class="el" href="#ad2d6f995f08550e14a8493fbc750f86d" title="Clamps the input to the first layer.">Clamp()</a>, before the settling loop.  <br /></td></tr>
 <tr class="memitem:abd8a9f9d5c5b9c75b21616b0ea88284f" id="r_abd8a9f9d5c5b9c75b21616b0ea88284f"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#abd8a9f9d5c5b9c75b21616b0ea88284f">CalculateTerminalError</a> () noexcept</td></tr>
@@ -159,6 +161,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:abeca709546437b468e2040c0a15f81c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">ePC's settling step, used by <a class="el" href="#a4a0bb58b8bdab93c7971e4678b8b72a6" title="Full train step: reset, clamp input+target, run all four DKP-PC phases in order, unclamp.">TrainStep()</a> in place of <a class="el" href="#a160d0fc273800d0fde08cf1cbebdcf90" title="Runs one settling step on every layer.">Step()</a> when useEPC is set: a full forward sweep (bottom to top, every hidden layer's belief reconstructed from the layer below's fresh prediction) followed by a full backward sweep (the terminal's error chained all the way down through every hidden layer). See <a class="el" href="#accc29097d67cda0e86dec23a176a0de3" title="Enables ePC settling: each settling step becomes a full forward sweep (recompute every hidden layer&#39;s...">SetUseEPC()</a>.  <br /></td></tr>
 <tr class="memitem:a0dbc9ab7dda302b4842fd69edb079d92" id="r_a0dbc9ab7dda302b4842fd69edb079d92"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0dbc9ab7dda302b4842fd69edb079d92">UpdateWeights</a> () noexcept</td></tr>
 <tr class="memdesc:a0dbc9ab7dda302b4842fd69edb079d92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies weight updates to every layer.  <br /></td></tr>
+<tr class="memitem:a0a5cf26a4627f5b3e946ff0f30bcc02a" id="r_a0a5cf26a4627f5b3e946ff0f30bcc02a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0a5cf26a4627f5b3e946ff0f30bcc02a">SetCenterWeights</a> (bool enabled) noexcept</td></tr>
+<tr class="memdesc:a0a5cf26a4627f5b3e946ff0f30bcc02a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-centers every non-terminal layer's W rows after each <a class="el" href="#a0dbc9ab7dda302b4842fd69edb079d92" title="Applies weight updates to every layer.">UpdateWeights()</a>. Off by default.  <br /></td></tr>
 <tr class="memitem:a07e3c99dbb46807fdce2a6abb72e8ac8" id="r_a07e3c99dbb46807fdce2a6abb72e8ac8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a07e3c99dbb46807fdce2a6abb72e8ac8">SetOptimizer</a> (<a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a> o) noexcept</td></tr>
 <tr class="memdesc:a07e3c99dbb46807fdce2a6abb72e8ac8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the weight optimizer (W) on every layer.  <br /></td></tr>
 <tr class="memitem:a855c3fb83e19ee92ba826f1ae7e44f00" id="r_a855c3fb83e19ee92ba826f1ae7e44f00"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a855c3fb83e19ee92ba826f1ae7e44f00">SetPsiOptimizer</a> (<a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a> o) noexcept</td></tr>
@@ -177,10 +181,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a17590113989845a903dc40df18b98626"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the batch size given at construction.  <br /></td></tr>
 <tr class="memitem:ada2fec265e2cd80559576b2c0c1106a6" id="r_ada2fec265e2cd80559576b2c0c1106a6"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#a79fb20681fc8065313ded67ba70f02f3">DeviceType</a>&#160;</td><td class="memItemRight"><a class="el" href="#ada2fec265e2cd80559576b2c0c1106a6">GetDevice</a> () const noexcept</td></tr>
 <tr class="memdesc:ada2fec265e2cd80559576b2c0c1106a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns which device this network's layers run on.  <br /></td></tr>
+<tr class="memitem:ab3fa9549ed587ad7d246e8d2bcebc613" id="r_ab3fa9549ed587ad7d246e8d2bcebc613"><td class="memItemLeft">std::uintptr_t&#160;</td><td class="memItemRight"><a class="el" href="#ab3fa9549ed587ad7d246e8d2bcebc613">GetStreamHandle</a> () const noexcept</td></tr>
+<tr class="memdesc:ab3fa9549ed587ad7d246e8d2bcebc613"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns this network's backend compute stream as an opaque integer handle (0 on a backend with no stream concept, e.g. CPU). For cross-framework GPU interop only &ndash; see <a class="el" href="classDeep_1_1IComputeBackendT.html#ab340b8148a847de24f98c1f992a8de5b">IComputeBackend::GetStreamHandle()</a>.  <br /></td></tr>
 <tr class="memitem:a4a0bb58b8bdab93c7971e4678b8b72a6" id="r_a4a0bb58b8bdab93c7971e4678b8b72a6"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a4a0bb58b8bdab93c7971e4678b8b72a6">TrainStep</a> (const std::vector&lt; float &gt; &amp;x, const std::vector&lt; float &gt; &amp;y, int inferenceSteps=1)</td></tr>
 <tr class="memdesc:a4a0bb58b8bdab93c7971e4678b8b72a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Full train step: reset, clamp input+target, run all four DKP-PC phases in order, unclamp.  <br /></td></tr>
+<tr class="memitem:a4061af86dfe5250a9c02c23f2fcccaf3" id="r_a4061af86dfe5250a9c02c23f2fcccaf3"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a4061af86dfe5250a9c02c23f2fcccaf3">TrainStepDevice</a> (const float *xDevice, size_t xN, const float *yDevice, size_t yN, int inferenceSteps=1)</td></tr>
+<tr class="memdesc:a4061af86dfe5250a9c02c23f2fcccaf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <a class="el" href="#a4a0bb58b8bdab93c7971e4678b8b72a6" title="Full train step: reset, clamp input+target, run all four DKP-PC phases in order, unclamp.">TrainStep()</a>, but x/y are already pointers on this network's own backend device. For GPU interop only: the caller is responsible for both being safe to read on this backend's stream (see <a class="el" href="#ab3fa9549ed587ad7d246e8d2bcebc613" title="Returns this network&#39;s backend compute stream as an opaque integer handle (0 on a backend with no str...">GetStreamHandle()</a>).  <br /></td></tr>
 <tr class="memitem:ac55e27526862eba9ebaf09061743f218" id="r_ac55e27526862eba9ebaf09061743f218"><td class="memItemLeft">std::vector&lt; float &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac55e27526862eba9ebaf09061743f218">Predict</a> (const std::vector&lt; float &gt; &amp;x, int inferenceSteps)</td></tr>
 <tr class="memdesc:ac55e27526862eba9ebaf09061743f218"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forward prediction: clamp input, settle with no DFA perturbation and no target clamped, read the terminal's beliefs.  <br /></td></tr>
+<tr class="memitem:a4573ad6b3673de48cf0c63abbe65df15" id="r_a4573ad6b3673de48cf0c63abbe65df15"><td class="memItemLeft">std::vector&lt; float &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4573ad6b3673de48cf0c63abbe65df15">PredictDevice</a> (const float *xDevice, size_t xN, int inferenceSteps)</td></tr>
+<tr class="memdesc:a4573ad6b3673de48cf0c63abbe65df15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same as <a class="el" href="#ac55e27526862eba9ebaf09061743f218" title="Forward prediction: clamp input, settle with no DFA perturbation and no target clamped,...">Predict()</a>, but xDevice is already a pointer on this network's own backend device. For GPU interop only &ndash; see <a class="el" href="#a4061af86dfe5250a9c02c23f2fcccaf3" title="Same as TrainStep(), but x/y are already pointers on this network&#39;s own backend device....">TrainStepDevice()</a>. Still returns a host vector: this is the input side of GPU interop only, not the output side.  <br /></td></tr>
 <tr class="memitem:a35697a64777588e996b46c0367d1f1fc" id="r_a35697a64777588e996b46c0367d1f1fc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a35697a64777588e996b46c0367d1f1fc">Compile</a> ()</td></tr>
 <tr class="memdesc:a35697a64777588e996b46c0367d1f1fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads all layers into one contiguous block of memory and wires layerAbove/layerBelow/terminalLayer across every layer. If useMuPCScaling, computes and applies each layer's <span class="tt">a</span> and enables unit-variance init. If useResidualConnections, applies SetResidual(true) to every middle hidden layer after checking width match (throws std::invalid_argument on mismatch).  <br /></td></tr>
 <tr class="memitem:a96c536c77e0d673421f497fdb9ed50d1" id="r_a96c536c77e0d673421f497fdb9ed50d1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a96c536c77e0d673421f497fdb9ed50d1">SetUseIPC</a> (bool enabled) noexcept</td></tr>
@@ -409,6 +419,29 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="af0113f137a32498049a0ff3a97d8ccf6" name="af0113f137a32498049a0ff3a97d8ccf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0113f137a32498049a0ff3a97d8ccf6">&#9670;&#160;</a></span>ClampDevice()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::FullPCNetwork::ClampDevice </td>
+          <td>(</td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>deviceSrc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Same as <a class="el" href="#ad2d6f995f08550e14a8493fbc750f86d" title="Clamps the input to the first layer.">Clamp()</a>, but <span class="tt">deviceSrc</span> is already a pointer on this network's own backend device. For GPU interop only &ndash; see <a class="el" href="classDeep_1_1FullPCLayer.html#adb39498c91b544f35918831fb4b3f400" title="Same as ClampState(), but deviceSrc is already a pointer on this layer&#39;s own backend device (copied v...">FullPCLayer::ClampStateDevice()</a>. </p>
+
+</div>
+</div>
 <a id="a35697a64777588e996b46c0367d1f1fc" name="a35697a64777588e996b46c0367d1f1fc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a35697a64777588e996b46c0367d1f1fc">&#9670;&#160;</a></span>Compile()</h2>
 
@@ -590,6 +623,33 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ab3fa9549ed587ad7d246e8d2bcebc613" name="ab3fa9549ed587ad7d246e8d2bcebc613"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3fa9549ed587ad7d246e8d2bcebc613">&#9670;&#160;</a></span>GetStreamHandle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uintptr_t Deep::FullPCNetwork::GetStreamHandle </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns this network's backend compute stream as an opaque integer handle (0 on a backend with no stream concept, e.g. CPU). For cross-framework GPU interop only &ndash; see <a class="el" href="classDeep_1_1IComputeBackendT.html#ab340b8148a847de24f98c1f992a8de5b">IComputeBackend::GetStreamHandle()</a>. </p>
+
+</div>
+</div>
 <a id="ab21f0b3fb10ded1ace17d1266e03af73" name="ab21f0b3fb10ded1ace17d1266e03af73"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab21f0b3fb10ded1ace17d1266e03af73">&#9670;&#160;</a></span>GetTerminalLayer()</h2>
 
@@ -662,6 +722,34 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Forward prediction: clamp input, settle with no DFA perturbation and no target clamped, read the terminal's beliefs. </p>
+
+</div>
+</div>
+<a id="a4573ad6b3673de48cf0c63abbe65df15" name="a4573ad6b3673de48cf0c63abbe65df15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4573ad6b3673de48cf0c63abbe65df15">&#9670;&#160;</a></span>PredictDevice()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; float &gt; Deep::FullPCNetwork::PredictDevice </td>
+          <td>(</td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>xDevice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>xN</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>inferenceSteps</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Same as <a class="el" href="#ac55e27526862eba9ebaf09061743f218" title="Forward prediction: clamp input, settle with no DFA perturbation and no target clamped,...">Predict()</a>, but xDevice is already a pointer on this network's own backend device. For GPU interop only &ndash; see <a class="el" href="#a4061af86dfe5250a9c02c23f2fcccaf3" title="Same as TrainStep(), but x/y are already pointers on this network&#39;s own backend device....">TrainStepDevice()</a>. Still returns a host vector: this is the input side of GPU interop only, not the output side. </p>
 
 </div>
 </div>
@@ -746,6 +834,33 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Resets each layer's state without touching learned weights. </p>
+
+</div>
+</div>
+<a id="a0a5cf26a4627f5b3e946ff0f30bcc02a" name="a0a5cf26a4627f5b3e946ff0f30bcc02a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a5cf26a4627f5b3e946ff0f30bcc02a">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::FullPCNetwork::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#a0dbc9ab7dda302b4842fd69edb079d92" title="Applies weight updates to every layer.">UpdateWeights()</a>. Off by default. </p>
 
 </div>
 </div>
@@ -1096,6 +1211,44 @@ Networks", <a href="https://arxiv.org/abs/2505.13124">https://arxiv.org/abs/2505
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The final settling step's total energy, before weight updates. </dd></dl>
+
+</div>
+</div>
+<a id="a4061af86dfe5250a9c02c23f2fcccaf3" name="a4061af86dfe5250a9c02c23f2fcccaf3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4061af86dfe5250a9c02c23f2fcccaf3">&#9670;&#160;</a></span>TrainStepDevice()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float Deep::FullPCNetwork::TrainStepDevice </td>
+          <td>(</td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>xDevice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>xN</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>yDevice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>yN</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>inferenceSteps</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Same as <a class="el" href="#a4a0bb58b8bdab93c7971e4678b8b72a6" title="Full train step: reset, clamp input+target, run all four DKP-PC phases in order, unclamp.">TrainStep()</a>, but x/y are already pointers on this network's own backend device. For GPU interop only: the caller is responsible for both being safe to read on this backend's stream (see <a class="el" href="#ab3fa9549ed587ad7d246e8d2bcebc613" title="Returns this network&#39;s backend compute stream as an opaque integer handle (0 on a backend with no str...">GetStreamHandle()</a>). </p>
 
 </div>
 </div>

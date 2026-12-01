@@ -1,0 +1,27 @@
+var classdeepity_1_1SimplePCN_1_1SimplePCN =
+[
+    [ "__init__", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a76fb1f0a16ffb39ae15c9b0d4a7a60ca", null ],
+    [ "_build_backend", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#ac52f033dd907c264c1e9a97623e38c4a", null ],
+    [ "_current_hyperparameters", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#aea6b336a58e019a2990e25046945f69a", null ],
+    [ "_require_configured", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#af586f8f2991179cfe2bec8c121912543", null ],
+    [ "_validate_architecture", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a22cd492af3c01ae30f051ac396488ce6", null ],
+    [ "compile", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a2db2e4813c602f781745da83825a0e3c", null ],
+    [ "configure", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a7c299671b542e312fed25ffae026f6e7", null ],
+    [ "fit", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#ab5fbf0a835c8153fe98fc515f1431cd4", null ],
+    [ "fit_iavg", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a1784f6caa26f56d1009c8c8f4bb905b7", null ],
+    [ "predict", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#abf69a6e1fff6c9c54c51033b8510d666", null ],
+    [ "randomize_weights", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a3020ff960036d1e80fe14bc2e134bdec", null ],
+    [ "set_inference_rate", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a6fd705f0cfc0b34d5aec28ceae792f05", null ],
+    [ "set_learning_rate", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a9ac7f4cf16aeca79d2bc3c8c4932d85a", null ],
+    [ "set_mu_cache_threshold", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a9e4932c2bcc7cd487fabb7f1eea5d752", null ],
+    [ "set_optimizer", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a091fa5cada6f3b1dd83d95c98fbc4c00", null ],
+    [ "train_step", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a3e5f90e5bb77cdf78316f6937c8ec08c", null ],
+    [ "_configured", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#ac6dee9668795bd849c6948aeddff0d24", null ],
+    [ "_inference_rate", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#ac6526e41a2dc850dd9e8bb0de9c48c0f", null ],
+    [ "_lambda", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a67127d8af2f8bfa5bf649c7ec2eeb693", null ],
+    [ "_learning_rate", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a4dd95aa4904e97d3fb6597adc82c9e90", null ],
+    [ "_optimizer", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#afd24e9a77840abb4a0658e85fb501286", null ],
+    [ "architecture", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a16606093ca7682cbf161a942a5647642", null ],
+    [ "device", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#a0064ebb6f7b2fe7c9c26fbf4ec9313a1", null ],
+    [ "layers", "classdeepity_1_1SimplePCN_1_1SimplePCN.html#ac6c18e69ddfd5a9a888d192ad2342d4d", null ]
+];

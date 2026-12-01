@@ -147,6 +147,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a64142c4d15a9e740bb3221b834dda906" id="r_a64142c4d15a9e740bb3221b834dda906"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a64142c4d15a9e740bb3221b834dda906">Clamp</a> (const std::vector&lt; T &gt; &amp;input) noexcept</td></tr>
 <tr class="memitem:a6f67c6739134ad0b78adf07b2bd44855" id="r_a6f67c6739134ad0b78adf07b2bd44855"><td class="memItemLeft">AccumT&#160;</td><td class="memItemRight"><a class="el" href="#a6f67c6739134ad0b78adf07b2bd44855">CalculateState</a> (bool needEnergy=true) noexcept</td></tr>
 <tr class="memitem:ad60778f378baa755142dd17943c7dd2e" id="r_ad60778f378baa755142dd17943c7dd2e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad60778f378baa755142dd17943c7dd2e">UpdateState</a> () noexcept</td></tr>
+<tr class="memitem:af590fef2498afa352748097c2905afbc" id="r_af590fef2498afa352748097c2905afbc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af590fef2498afa352748097c2905afbc">SetCenterWeights</a> (bool enabled) noexcept</td></tr>
+<tr class="memdesc:af590fef2498afa352748097c2905afbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-centers every non-terminal layer's W rows after each <a class="el" href="#a04ace82b44e43c4ae5c9c04b2d9c1cb2">UpdateWeights()</a>. Off by default.  <br /></td></tr>
 <tr class="memitem:a04ace82b44e43c4ae5c9c04b2d9c1cb2" id="r_a04ace82b44e43c4ae5c9c04b2d9c1cb2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a04ace82b44e43c4ae5c9c04b2d9c1cb2">UpdateWeights</a> () noexcept</td></tr>
 <tr class="memitem:a7772b964a28d368d2a048163ca5c3acb" id="r_a7772b964a28d368d2a048163ca5c3acb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7772b964a28d368d2a048163ca5c3acb">UpdatePrecision</a> () noexcept</td></tr>
 <tr class="memdesc:a7772b964a28d368d2a048163ca5c3acb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies precision updates to every non-terminal layer. Not called automatically by <a class="el" href="#abb83b7e8d0adf4befb7bc5de8e0255e6">TrainStep()</a>; the caller invokes this explicitly when desired.  <br /></td></tr>
@@ -702,6 +704,35 @@ template&lt;typename T, typename AccumT = T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="af590fef2498afa352748097c2905afbc" name="af590fef2498afa352748097c2905afbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af590fef2498afa352748097c2905afbc">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDeep_1_1ConvPCNetworkT.html">Deep::ConvPCNetworkT</a>&lt; T, AccumT &gt;::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#a04ace82b44e43c4ae5c9c04b2d9c1cb2">UpdateWeights()</a>. Off by default. </p>
 
 </div>
 </div>

@@ -147,6 +147,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab7a0f41ffa8816789e87e704242dc0a6" id="r_ab7a0f41ffa8816789e87e704242dc0a6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab7a0f41ffa8816789e87e704242dc0a6">EPCStep</a> () noexcept</td></tr>
 <tr class="memdesc:ab7a0f41ffa8816789e87e704242dc0a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">ePC's settling step: full forward sweep (bottom to top) then full backward sweep (top to bottom), see <a class="el" href="classDeep_1_1FullPCNetwork.html#abeca709546437b468e2040c0a15f81c1" title="ePC&#39;s settling step, used by TrainStep() in place of Step() when useEPC is set: a full forward sweep ...">FullPCNetwork::EPCStep()</a> for the identical dense-side structure this mirrors.  <br /></td></tr>
 <tr class="memitem:a9135a152d3ce723c28c87abd35e6fd60" id="r_a9135a152d3ce723c28c87abd35e6fd60"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9135a152d3ce723c28c87abd35e6fd60">UpdateWeights</a> () noexcept</td></tr>
+<tr class="memitem:af2b4b87ec49f88c1d40801bfd34b0346" id="r_af2b4b87ec49f88c1d40801bfd34b0346"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af2b4b87ec49f88c1d40801bfd34b0346">SetCenterWeights</a> (bool enabled) noexcept</td></tr>
+<tr class="memdesc:af2b4b87ec49f88c1d40801bfd34b0346"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-centers every non-terminal layer's W rows after each <a class="el" href="#a9135a152d3ce723c28c87abd35e6fd60">UpdateWeights()</a>. Off by default.  <br /></td></tr>
 <tr class="memitem:ac69c41651e8d3d7c34ac0907a42a7e6b" id="r_ac69c41651e8d3d7c34ac0907a42a7e6b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac69c41651e8d3d7c34ac0907a42a7e6b">SetOptimizer</a> (<a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a> o) noexcept</td></tr>
 <tr class="memitem:a54b96b111ab5472a39490683dbc5fb01" id="r_a54b96b111ab5472a39490683dbc5fb01"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a54b96b111ab5472a39490683dbc5fb01">SetPsiOptimizer</a> (<a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a> o) noexcept</td></tr>
 <tr class="memitem:a6d5e98a99df97e28afafc26f883b7c52" id="r_a6d5e98a99df97e28afafc26f883b7c52"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6d5e98a99df97e28afafc26f883b7c52">SetLearningRate</a> (float lr) noexcept</td></tr>
@@ -160,10 +162,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a53d2e9231bfdd94232bf1b1997b4659a" id="r_a53d2e9231bfdd94232bf1b1997b4659a"><td class="memItemLeft">const std::vector&lt; std::unique_ptr&lt; <a class="el" href="classDeep_1_1FullConvPCLayer.html">FullConvPCLayer</a> &gt; &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a53d2e9231bfdd94232bf1b1997b4659a">GetLayers</a> () const noexcept</td></tr>
 <tr class="memitem:adba6be5786c37af62b71466663a0bf9c" id="r_adba6be5786c37af62b71466663a0bf9c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#adba6be5786c37af62b71466663a0bf9c">GetBatchSize</a> () const noexcept</td></tr>
 <tr class="memitem:a888569d7998f0f016b89e02dc894e4fa" id="r_a888569d7998f0f016b89e02dc894e4fa"><td class="memItemLeft"><a class="el" href="namespaceDeep.html#a79fb20681fc8065313ded67ba70f02f3">DeviceType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a888569d7998f0f016b89e02dc894e4fa">GetDevice</a> () const noexcept</td></tr>
-<tr class="memitem:a5e3062a08d678074ebbba8b9e015ef3c" id="r_a5e3062a08d678074ebbba8b9e015ef3c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5e3062a08d678074ebbba8b9e015ef3c">Save</a> (const std::string &amp;filepath) const noexcept</td></tr>
-<tr class="memdesc:a5e3062a08d678074ebbba8b9e015ef3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves every layer's weights and Adam moments (see <a class="el" href="classDeep_1_1FullConvPCLayer.html#ae87f536acb67518a6b206a50747a3d4c" title="Returns this layer&#39;s named, shaped weight/bias tensors, for ModelIO&#39;s save/load. Empty by default; ov...">FullConvPCLayer::GetStateDict()</a>) to <span class="tt">filepath</span>, as a single safetensors-format file (see <a class="el" href="ModelIO_8h.html" title="Saves/loads a network&#39;s compiled weight arena to/from disk, as a JSON header (per-layer shapes/offset...">ModelIO.h</a>). Safe under any backend: syncs device-resident parameters to host first.  <br /></td></tr>
-<tr class="memitem:a850fa0eb5e8aa78e000f34bae23449d4" id="r_a850fa0eb5e8aa78e000f34bae23449d4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a850fa0eb5e8aa78e000f34bae23449d4">Load</a> (const std::string &amp;filepath) noexcept</td></tr>
-<tr class="memdesc:a850fa0eb5e8aa78e000f34bae23449d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The reverse of <a class="el" href="#a5e3062a08d678074ebbba8b9e015ef3c" title="Saves every layer&#39;s weights and Adam moments (see FullConvPCLayer::GetStateDict()) to filepath,...">Save()</a>: loads weights and Adam moments from <span class="tt">filepath</span> into this (already-compiled) network, pushing them back to device memory afterward if this network's backend needs that.  <br /></td></tr>
+<tr class="memitem:a28fa95430e67a0ffd8125dbe1171b5f2" id="r_a28fa95430e67a0ffd8125dbe1171b5f2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a28fa95430e67a0ffd8125dbe1171b5f2">Save</a> (const std::string &amp;filepath) const</td></tr>
+<tr class="memdesc:a28fa95430e67a0ffd8125dbe1171b5f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves every layer's weights and Adam moments (see <a class="el" href="classDeep_1_1FullConvPCLayer.html#ae87f536acb67518a6b206a50747a3d4c" title="Returns this layer&#39;s named, shaped weight/bias tensors, for ModelIO&#39;s save/load. Empty by default; ov...">FullConvPCLayer::GetStateDict()</a>) to <span class="tt">filepath</span>, as a single safetensors-format file (see <a class="el" href="ModelIO_8h.html" title="Saves/loads a network&#39;s weights to/from a safetensors file (see docs/model-format....">ModelIO.h</a>). Safe under any backend: syncs device-resident parameters to host first.  <br /></td></tr>
+<tr class="memitem:a36ce1c9f231d54129ac91ffe91ac2c68" id="r_a36ce1c9f231d54129ac91ffe91ac2c68"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a36ce1c9f231d54129ac91ffe91ac2c68">Load</a> (const std::string &amp;filepath)</td></tr>
+<tr class="memdesc:a36ce1c9f231d54129ac91ffe91ac2c68"><td class="mdescLeft">&#160;</td><td class="mdescRight">The reverse of <a class="el" href="#a28fa95430e67a0ffd8125dbe1171b5f2" title="Saves every layer&#39;s weights and Adam moments (see FullConvPCLayer::GetStateDict()) to filepath,...">Save()</a>: loads weights and Adam moments from <span class="tt">filepath</span> into this (already-compiled) network, pushing them back to device memory afterward if this network's backend needs that.  <br /></td></tr>
 <tr class="memitem:af8e6c3dacfd9d86ea77fa0ad1c12f8b6" id="r_af8e6c3dacfd9d86ea77fa0ad1c12f8b6"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#af8e6c3dacfd9d86ea77fa0ad1c12f8b6">TrainStep</a> (const std::vector&lt; float &gt; &amp;x, const std::vector&lt; float &gt; &amp;y, int inferenceSteps=1, bool computeEnergy=true)</td></tr>
 <tr class="memdesc:af8e6c3dacfd9d86ea77fa0ad1c12f8b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs one training step.  <br /></td></tr>
 <tr class="memitem:af2010179f378a1a39716c88280dd4f22" id="r_af2010179f378a1a39716c88280dd4f22"><td class="memItemLeft">std::vector&lt; float &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af2010179f378a1a39716c88280dd4f22">Predict</a> (const std::vector&lt; float &gt; &amp;x, int inferenceSteps)</td></tr>
@@ -644,14 +646,11 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a850fa0eb5e8aa78e000f34bae23449d4" name="a850fa0eb5e8aa78e000f34bae23449d4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a850fa0eb5e8aa78e000f34bae23449d4">&#9670;&#160;</a></span>Load()</h2>
+<a id="a36ce1c9f231d54129ac91ffe91ac2c68" name="a36ce1c9f231d54129ac91ffe91ac2c68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36ce1c9f231d54129ac91ffe91ac2c68">&#9670;&#160;</a></span>Load()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool Deep::FullConvPCNetwork::Load </td>
@@ -660,15 +659,10 @@ Public Member Functions</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>The reverse of <a class="el" href="#a5e3062a08d678074ebbba8b9e015ef3c" title="Saves every layer&#39;s weights and Adam moments (see FullConvPCLayer::GetStateDict()) to filepath,...">Save()</a>: loads weights and Adam moments from <span class="tt">filepath</span> into this (already-compiled) network, pushing them back to device memory afterward if this network's backend needs that. </p>
-<dl class="section return"><dt>Returns</dt><dd>false if <span class="tt">filepath</span> couldn't be opened for reading. </dd></dl>
+<p>The reverse of <a class="el" href="#a28fa95430e67a0ffd8125dbe1171b5f2" title="Saves every layer&#39;s weights and Adam moments (see FullConvPCLayer::GetStateDict()) to filepath,...">Save()</a>: loads weights and Adam moments from <span class="tt">filepath</span> into this (already-compiled) network, pushing them back to device memory afterward if this network's backend needs that. </p>
+<dl class="section return"><dt>Returns</dt><dd>true. Failures (unwritable path, missing or corrupt file, shape or dtype mismatch) throw with the reason. </dd></dl>
 
 </div>
 </div>
@@ -795,14 +789,11 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a5e3062a08d678074ebbba8b9e015ef3c" name="a5e3062a08d678074ebbba8b9e015ef3c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5e3062a08d678074ebbba8b9e015ef3c">&#9670;&#160;</a></span>Save()</h2>
+<a id="a28fa95430e67a0ffd8125dbe1171b5f2" name="a28fa95430e67a0ffd8125dbe1171b5f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28fa95430e67a0ffd8125dbe1171b5f2">&#9670;&#160;</a></span>Save()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool Deep::FullConvPCNetwork::Save </td>
@@ -811,15 +802,10 @@ Public Member Functions</h2></td></tr>
           <td> const</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>Saves every layer's weights and Adam moments (see <a class="el" href="classDeep_1_1FullConvPCLayer.html#ae87f536acb67518a6b206a50747a3d4c" title="Returns this layer&#39;s named, shaped weight/bias tensors, for ModelIO&#39;s save/load. Empty by default; ov...">FullConvPCLayer::GetStateDict()</a>) to <span class="tt">filepath</span>, as a single safetensors-format file (see <a class="el" href="ModelIO_8h.html" title="Saves/loads a network&#39;s compiled weight arena to/from disk, as a JSON header (per-layer shapes/offset...">ModelIO.h</a>). Safe under any backend: syncs device-resident parameters to host first. </p>
-<dl class="section return"><dt>Returns</dt><dd>false if <span class="tt">filepath</span> couldn't be opened for writing. </dd></dl>
+<p>Saves every layer's weights and Adam moments (see <a class="el" href="classDeep_1_1FullConvPCLayer.html#ae87f536acb67518a6b206a50747a3d4c" title="Returns this layer&#39;s named, shaped weight/bias tensors, for ModelIO&#39;s save/load. Empty by default; ov...">FullConvPCLayer::GetStateDict()</a>) to <span class="tt">filepath</span>, as a single safetensors-format file (see <a class="el" href="ModelIO_8h.html" title="Saves/loads a network&#39;s weights to/from a safetensors file (see docs/model-format....">ModelIO.h</a>). Safe under any backend: syncs device-resident parameters to host first. </p>
+<dl class="section return"><dt>Returns</dt><dd>true. Failures (unwritable path, missing or corrupt file, shape or dtype mismatch) throw with the reason. </dd></dl>
 
 </div>
 </div>
@@ -845,6 +831,33 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="af2b4b87ec49f88c1d40801bfd34b0346" name="af2b4b87ec49f88c1d40801bfd34b0346"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2b4b87ec49f88c1d40801bfd34b0346">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::FullConvPCNetwork::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#a9135a152d3ce723c28c87abd35e6fd60">UpdateWeights()</a>. Off by default. </p>
 
 </div>
 </div>

@@ -151,6 +151,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a7dead28868c2df0a25844d72c724fb03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates each layer's state.  <br /></td></tr>
 <tr class="memitem:a37cef4fd66daf8a0fe188e8d68f1fd16" id="r_a37cef4fd66daf8a0fe188e8d68f1fd16"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a37cef4fd66daf8a0fe188e8d68f1fd16">UpdateWeights</a> ()</td></tr>
 <tr class="memdesc:a37cef4fd66daf8a0fe188e8d68f1fd16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates each layer's weights.  <br /></td></tr>
+<tr class="memitem:ade8c10cfe79215fc544a1aa493efee3b" id="r_ade8c10cfe79215fc544a1aa493efee3b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ade8c10cfe79215fc544a1aa493efee3b">SetCenterWeights</a> (bool enabled) noexcept</td></tr>
+<tr class="memdesc:ade8c10cfe79215fc544a1aa493efee3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-centers every non-terminal layer's W rows after each <a class="el" href="#a37cef4fd66daf8a0fe188e8d68f1fd16" title="Updates each layer&#39;s weights.">UpdateWeights()</a>. Off by default.  <br /></td></tr>
 <tr class="memitem:a005cc58fff7ac41f673df3a17d779b5c" id="r_a005cc58fff7ac41f673df3a17d779b5c"><td class="memItemLeft"><a class="el" href="classDeep_1_1SimplePCLayer.html">SimplePCLayer</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a005cc58fff7ac41f673df3a17d779b5c">GetTerminalLayer</a> () noexcept</td></tr>
 <tr class="memdesc:a005cc58fff7ac41f673df3a17d779b5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the network's terminal (final) layer.  <br /></td></tr>
 <tr class="memitem:abb259c8752958c2b6876fc0fe364b119" id="r_abb259c8752958c2b6876fc0fe364b119"><td class="memItemLeft">std::vector&lt; std::unique_ptr&lt; <a class="el" href="classDeep_1_1SimplePCLayer.html">SimplePCLayer</a> &gt; &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abb259c8752958c2b6876fc0fe364b119">GetLayers</a> () noexcept</td></tr>
@@ -768,6 +770,33 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Resets each layer's state without touching learned weights. </p>
+
+</div>
+</div>
+<a id="ade8c10cfe79215fc544a1aa493efee3b" name="ade8c10cfe79215fc544a1aa493efee3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade8c10cfe79215fc544a1aa493efee3b">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Deep::SimplePCNetwork::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#a37cef4fd66daf8a0fe188e8d68f1fd16" title="Updates each layer&#39;s weights.">UpdateWeights()</a>. Off by default. </p>
 
 </div>
 </div>

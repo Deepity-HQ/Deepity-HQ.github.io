@@ -146,6 +146,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a2042e7ff74a1e5196519e18ef5520ab7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables each layer's forward-scaling factor <span class="tt">a</span> and unit-variance weight init. Must be called before <a class="el" href="#ac36f1cced7cbf5b4bbad392b51d99d74" title="Loads all layers into one contiguous block of memory and wires layerAbove/layerBelow/terminalLayer ac...">Compile()</a> and <a class="el" href="#a07aefc406141e3f730b836ec3eba5220" title="Randomizes the weights (W and Psi) of each layer.">RandomizeWeights()</a>.  <br /></td></tr>
 <tr class="memitem:acb9d6f7a162bf4694c5361e17f68c673" id="r_acb9d6f7a162bf4694c5361e17f68c673"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acb9d6f7a162bf4694c5361e17f68c673">SetUseResidualConnections</a> (bool enabled) noexcept</td></tr>
 <tr class="memdesc:acb9d6f7a162bf4694c5361e17f68c673"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables residual/skip connections on middle hidden layers. Requires every middle hidden layer to have the same width as its neighbor; <a class="el" href="#ac36f1cced7cbf5b4bbad392b51d99d74" title="Loads all layers into one contiguous block of memory and wires layerAbove/layerBelow/terminalLayer ac...">Compile()</a> throws std::invalid_argument otherwise.  <br /></td></tr>
+<tr class="memitem:ab4035428174d10e2de0f0bf70267f70f" id="r_ab4035428174d10e2de0f0bf70267f70f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab4035428174d10e2de0f0bf70267f70f">SetUseBidirectional</a> (bool enabled, AccumT alphaGen=AccumT(0.01), AccumT alphaDisc=AccumT(1), <a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a> inputActivation=<a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61a143c8c6f51b9bb893ce71e38702e3cc1">ActivationType::TANH</a>)</td></tr>
+<tr class="memdesc:ab4035428174d10e2de0f0bf70267f70f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables bidirectional PC (bPC, Oliviers, Tang &amp; Bogacz, arXiv 2505.23415): every layer also learns top-down weights that predict its own state from the layer above, and the bottom-up and top-down errors are weighted by alphaDisc and alphaGen. Replaces DKP's direct feedback. CPU only; incompatible with muPC scaling, residual connections, ePC and cross-entropy. Must be set before <a class="el" href="#ac36f1cced7cbf5b4bbad392b51d99d74" title="Loads all layers into one contiguous block of memory and wires layerAbove/layerBelow/terminalLayer ac...">Compile()</a>. OFF by default.  <br /></td></tr>
 <tr class="memitem:a07aefc406141e3f730b836ec3eba5220" id="r_a07aefc406141e3f730b836ec3eba5220"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a07aefc406141e3f730b836ec3eba5220">RandomizeWeights</a> (std::mt19937 &amp;rng, const char *distribution=&quot;normal&quot;)</td></tr>
 <tr class="memdesc:a07aefc406141e3f730b836ec3eba5220"><td class="mdescLeft">&#160;</td><td class="mdescRight">Randomizes the weights (W and Psi) of each layer.  <br /></td></tr>
 <tr class="memitem:ac2ed25dde78130dcfa071a62e687d816" id="r_ac2ed25dde78130dcfa071a62e687d816"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac2ed25dde78130dcfa071a62e687d816">ResetState</a> () noexcept</td></tr>
@@ -162,8 +164,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a326e317dfae1d7af1fe4477a64dc73e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs one settling step on every layer.  <br /></td></tr>
 <tr class="memitem:a9e850f4e09b1db2fad1c18443cf38b2a" id="r_a9e850f4e09b1db2fad1c18443cf38b2a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9e850f4e09b1db2fad1c18443cf38b2a">EPCStep</a> () noexcept</td></tr>
 <tr class="memdesc:a9e850f4e09b1db2fad1c18443cf38b2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">ePC's settling step: a full forward sweep followed by a full backward sweep chaining the terminal's error down through every hidden layer.  <br /></td></tr>
+<tr class="memitem:a94b83eb9176bcab608bb1f2336dfda0e" id="r_a94b83eb9176bcab608bb1f2336dfda0e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a94b83eb9176bcab608bb1f2336dfda0e">SetCenterWeights</a> (bool enabled) noexcept</td></tr>
+<tr class="memdesc:a94b83eb9176bcab608bb1f2336dfda0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies weight updates to every layer.  <br /></td></tr>
 <tr class="memitem:aeb41abbf150efbdd326094b0b5ba73dd" id="r_aeb41abbf150efbdd326094b0b5ba73dd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aeb41abbf150efbdd326094b0b5ba73dd">UpdateWeights</a> () noexcept</td></tr>
-<tr class="memdesc:aeb41abbf150efbdd326094b0b5ba73dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies weight updates to every layer.  <br /></td></tr>
 <tr class="memitem:a98d78edadca10bc2386c1b558bd39be5" id="r_a98d78edadca10bc2386c1b558bd39be5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a98d78edadca10bc2386c1b558bd39be5">SetOptimizer</a> (<a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a> o) noexcept</td></tr>
 <tr class="memitem:a443b1124f7808d935d01d51c6b276220" id="r_a443b1124f7808d935d01d51c6b276220"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a443b1124f7808d935d01d51c6b276220">SetPsiOptimizer</a> (<a class="el" href="namespaceDeep.html#a76c7b5d078cce2bed29f6f592560bf02">OptimizerType</a> o) noexcept</td></tr>
 <tr class="memitem:a4cb7553d4f67998118b909782ef70e9f" id="r_a4cb7553d4f67998118b909782ef70e9f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4cb7553d4f67998118b909782ef70e9f">SetLearningRate</a> (AccumT lr) noexcept</td></tr>
@@ -177,12 +180,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ad227ed8e109366a615a7418f5d093ffd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Full train step: reset, clamp input+target, run all four DKP-PC phases in order, unclamp.  <br /></td></tr>
 <tr class="memitem:a6f8a0ad5173b0bb6f7c37c36f9eb4682" id="r_a6f8a0ad5173b0bb6f7c37c36f9eb4682"><td class="memItemLeft">std::vector&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6f8a0ad5173b0bb6f7c37c36f9eb4682">Predict</a> (const std::vector&lt; T &gt; &amp;x, int inferenceSteps)</td></tr>
 <tr class="memdesc:a6f8a0ad5173b0bb6f7c37c36f9eb4682"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forward prediction: clamp input, settle with no DFA perturbation and no target clamped, read the terminal's beliefs.  <br /></td></tr>
+<tr class="memitem:a3759c487b747225a377c467f559fbf68" id="r_a3759c487b747225a377c467f559fbf68"><td class="memItemLeft">std::vector&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3759c487b747225a377c467f559fbf68">Generate</a> (const std::vector&lt; T &gt; &amp;y, int inferenceSteps)</td></tr>
+<tr class="memdesc:a3759c487b747225a377c467f559fbf68"><td class="mdescLeft">&#160;</td><td class="mdescRight">bPC generation: clamps the terminal layer to <span class="tt">y</span>, leaves the input layer free, starts from a top-down sweep and settles, then returns the input layer's beliefs.  <br /></td></tr>
 <tr class="memitem:ac36f1cced7cbf5b4bbad392b51d99d74" id="r_ac36f1cced7cbf5b4bbad392b51d99d74"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac36f1cced7cbf5b4bbad392b51d99d74">Compile</a> ()</td></tr>
 <tr class="memdesc:ac36f1cced7cbf5b4bbad392b51d99d74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads all layers into one contiguous block of memory and wires layerAbove/layerBelow/terminalLayer across every layer. If useMuPCScaling, computes and applies each layer's <span class="tt">a</span> and enables unit-variance init. If useResidualConnections, applies SetResidual(true) to every middle hidden layer after checking width match (throws std::invalid_argument on mismatch).  <br /></td></tr>
 <tr class="memitem:afa42485017a82eb7428aa1d21dd46027" id="r_afa42485017a82eb7428aa1d21dd46027"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afa42485017a82eb7428aa1d21dd46027">SetUseIPC</a> (bool enabled) noexcept</td></tr>
 <tr class="memitem:a53c9d400367552e909635cdda22aba14" id="r_a53c9d400367552e909635cdda22aba14"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a53c9d400367552e909635cdda22aba14">SetUseMomentum</a> (bool enabled, AccumT beta=AccumT(0.9)) noexcept</td></tr>
-<tr class="memitem:a49e70360377cbb15073e43fb1ecc59ad" id="r_a49e70360377cbb15073e43fb1ecc59ad"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a49e70360377cbb15073e43fb1ecc59ad">SetUseCrossEntropy</a> (bool enabled) noexcept</td></tr>
-<tr class="memitem:a47ca50fe87f5b31c7d150c466dad9146" id="r_a47ca50fe87f5b31c7d150c466dad9146"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a47ca50fe87f5b31c7d150c466dad9146">SetUseEPC</a> (bool enabled) noexcept</td></tr>
+<tr class="memitem:a28cece2914c263f16bf92908273f0d5f" id="r_a28cece2914c263f16bf92908273f0d5f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a28cece2914c263f16bf92908273f0d5f">SetUseCrossEntropy</a> (bool enabled)</td></tr>
+<tr class="memitem:a0685c77d337c6912393335a6356b4979" id="r_a0685c77d337c6912393335a6356b4979"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0685c77d337c6912393335a6356b4979">SetUseEPC</a> (bool enabled)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, typename AccumT = T&gt;<br />
@@ -515,6 +520,45 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a3759c487b747225a377c467f559fbf68" name="a3759c487b747225a377c467f559fbf68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3759c487b747225a377c467f559fbf68">&#9670;&#160;</a></span>Generate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; T &gt; <a class="el" href="classDeep_1_1FullPCNetworkT.html">Deep::FullPCNetworkT</a>&lt; T, AccumT &gt;::Generate </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>inferenceSteps</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>bPC generation: clamps the terminal layer to <span class="tt">y</span>, leaves the input layer free, starts from a top-down sweep and settles, then returns the input layer's beliefs. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::logic_error</td><td>if bPC is off. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ade52cd49cfe6175ee8d70647568c71dd" name="ade52cd49cfe6175ee8d70647568c71dd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ade52cd49cfe6175ee8d70647568c71dd">&#9670;&#160;</a></span>GetBatchSize()</h2>
 
@@ -801,6 +845,36 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
+<a id="a94b83eb9176bcab608bb1f2336dfda0e" name="a94b83eb9176bcab608bb1f2336dfda0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94b83eb9176bcab608bb1f2336dfda0e">&#9670;&#160;</a></span>SetCenterWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDeep_1_1FullPCNetworkT.html">Deep::FullPCNetworkT</a>&lt; T, AccumT &gt;::SetCenterWeights </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Applies weight updates to every layer. </p>
+<p>Re-centers every non-terminal layer's W rows after each <a class="el" href="#aeb41abbf150efbdd326094b0b5ba73dd">UpdateWeights()</a>. Off by default. </p>
+
+</div>
+</div>
 <a id="af3b994e513c32705f46171897e959432" name="af3b994e513c32705f46171897e959432"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af3b994e513c32705f46171897e959432">&#9670;&#160;</a></span>SetFeedbackRate()</h2>
 
@@ -909,8 +983,57 @@ template&lt;typename T, typename AccumT = T&gt; </div>
 
 </div>
 </div>
-<a id="a49e70360377cbb15073e43fb1ecc59ad" name="a49e70360377cbb15073e43fb1ecc59ad"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a49e70360377cbb15073e43fb1ecc59ad">&#9670;&#160;</a></span>SetUseCrossEntropy()</h2>
+<a id="ab4035428174d10e2de0f0bf70267f70f" name="ab4035428174d10e2de0f0bf70267f70f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4035428174d10e2de0f0bf70267f70f">&#9670;&#160;</a></span>SetUseBidirectional()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename AccumT = T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classDeep_1_1FullPCNetworkT.html">Deep::FullPCNetworkT</a>&lt; T, AccumT &gt;::SetUseBidirectional </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">AccumT</td>          <td class="paramname"><span class="paramname"><em>alphaGen</em></span><span class="paramdefsep"> = </span><span class="paramdefval">AccumT(0.01)</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">AccumT</td>          <td class="paramname"><span class="paramname"><em>alphaDisc</em></span><span class="paramdefsep"> = </span><span class="paramdefval">AccumT(1)</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61">ActivationType</a></td>          <td class="paramname"><span class="paramname"><em>inputActivation</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespaceDeep.html#a4b7606ca838be34029bd134f319e0f61a143c8c6f51b9bb893ce71e38702e3cc1">ActivationType::TANH</a></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Enables bidirectional PC (bPC, Oliviers, Tang &amp; Bogacz, arXiv 2505.23415): every layer also learns top-down weights that predict its own state from the layer above, and the bottom-up and top-down errors are weighted by alphaDisc and alphaGen. Replaces DKP's direct feedback. CPU only; incompatible with muPC scaling, residual connections, ePC and cross-entropy. Must be set before <a class="el" href="#ac36f1cced7cbf5b4bbad392b51d99d74" title="Loads all layers into one contiguous block of memory and wires layerAbove/layerBelow/terminalLayer ac...">Compile()</a>. OFF by default. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inputActivation</td><td>Activation of the top-down prediction of the input layer (tanh for data in [-1, 1], linear for unbounded data). Deeper edges reuse the bottom-up activation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a28cece2914c263f16bf92908273f0d5f" name="a28cece2914c263f16bf92908273f0d5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28cece2914c263f16bf92908273f0d5f">&#9670;&#160;</a></span>SetUseCrossEntropy()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -929,15 +1052,15 @@ template&lt;typename T, typename AccumT = T&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a47ca50fe87f5b31c7d150c466dad9146" name="a47ca50fe87f5b31c7d150c466dad9146"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a47ca50fe87f5b31c7d150c466dad9146">&#9670;&#160;</a></span>SetUseEPC()</h2>
+<a id="a0685c77d337c6912393335a6356b4979" name="a0685c77d337c6912393335a6356b4979"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0685c77d337c6912393335a6356b4979">&#9670;&#160;</a></span>SetUseEPC()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -956,7 +1079,7 @@ template&lt;typename T, typename AccumT = T&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1179,8 +1302,6 @@ template&lt;typename T, typename AccumT = T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Applies weight updates to every layer. </p>
 
 </div>
 </div>
